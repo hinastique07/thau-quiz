@@ -4,19 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Thấu: không còn hộp đen</title>
-<meta name="description" content="Trò chơi 3D ôn tập cho sinh viên công nghệ thông tin: một bộ phận sáng lên, bạn gọi tên nó. 247 phần về máy tính, cấu trúc dữ liệu và mạng.">
+<meta name="description" content="Trò chơi 3D ôn tập cho sinh viên công nghệ thông tin: một bộ phận sáng lên, bạn gọi tên nó. 310 phần về máy tính, cấu trúc dữ liệu và mạng.">
 <meta name="theme-color" content="#071321">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071321'/%3E%3Crect x='6' y='6' width='20' height='20' rx='4' fill='none' stroke='%23a9d8ff' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1.5' fill='%23ffcb47'/%3E%3C/svg%3E">
+<meta property="og:title" content="Thấu: không còn hộp đen">
+<meta property="og:description" content="Một bộ phận 3D sáng lên, bạn gọi tên nó. Trò chơi ôn tập cho sinh viên công nghệ thông tin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hinastique07.github.io/thau-quiz/">
+<meta property="og:image" content="https://hinastique07.github.io/thau-quiz/docs/xem-truoc.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2038'/%3E%3Cg transform='translate(3.500 3.500) scale(.78)'%3E%3Cpath d='M2 4h14v24h-6V12H2z' fill='%23ffcb47'/%3E%3Cpath d='M16 5.200h12.800v5.600h-8v16H16' fill='none' stroke='%23a9d8ff' stroke-width='2.400'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Mona+Sans:wdth,wght@125,600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --night: #050c16; --deep: #071321; --film: #a9d8ff; --text: #eaf5ff; --soft: #a5bfd5; --gold: #ffcb47; --mint: #6df2b8; --coral: #ff8474; --line: #a9d8ff2e;
-  --display: "Unbounded", "Be Vietnam Pro", sans-serif; --edge: clamp(20px, 4.6vw, 72px); --bar: 72px;
+  --night: #050c16; --deep: #071321; --film: #a9d8ff; --text: #eaf5ff; --soft: #a5bfd5; --gold: #ffcb47; --mint: #6df2b8; --coral: #ff8474; --line: color-mix(in srgb, var(--film) 20%, transparent);
+  --display: "Mona Sans", "Be Vietnam Pro", sans-serif; --edge: clamp(20px, 4.4vw, 76px); --bar: 76px;
 }
+/* mỗi môn một màu nền, riêng màu vàng luôn dành cho phần đang sáng */
+[data-world=dsa] { --night: #03100f; --deep: #061b1a; --film: #93ead3; --soft: #a3cbc2; }
+[data-world=net] { --night: #11070e; --deep: #1c0d18; --film: #ffbfd6; --soft: #d9b8c8; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { background: var(--night); scrollbar-color: #35516d var(--night); }
+html { background: var(--night); scrollbar-color: color-mix(in srgb, var(--film) 34%, var(--night)) var(--night); }
 body { min-height: 100svh; color: var(--text); font: 400 17px/1.6 "Be Vietnam Pro", system-ui, sans-serif; overflow-x: hidden; }
 body:not([data-view=home]) { overflow: hidden; height: 100svh; }
 canvas { position: fixed; inset: 0; display: block; cursor: grab; }
@@ -25,13 +34,13 @@ button, input { font: inherit; color: inherit; } button { background: none; bord
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; padding: 0; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
-h1 { font-size: clamp(44px, 7.3vw, 124px); line-height: 1.1; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 7.4vw, 138px); line-height: 1.06; }
 p { text-wrap: pretty; }
-h2 { font-size: clamp(30px, 3.5vw, 54px); line-height: 1.22; }
-.play { display: inline-block; background: var(--gold); color: #2a1c00; font-weight: 600; font-size: 18px; padding: 15px 34px; border-radius: 999px; transition: background .2s; }
+h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
+.play { display: inline-block; background: var(--gold); color: #2a1c00; font-weight: 600; font-size: 18px; padding: 15px 32px; border-radius: 4px; transition: background .2s; }
 .play:hover { background: #ffdc85; }
-.link { color: var(--text); text-decoration: underline; text-decoration-color: #a9d8ff77; text-underline-offset: 6px; padding: 10px 0; transition: text-decoration-color .2s; }
+.link { color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--film) 47%, transparent); text-underline-offset: 6px; padding: 10px 0; transition: text-decoration-color .2s; }
 .link:hover { text-decoration-color: var(--gold); }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
 
@@ -39,136 +48,149 @@ h2 { font-size: clamp(30px, 3.5vw, 54px); line-height: 1.22; }
 #leader { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; fill: none; stroke: var(--gold); stroke-width: 1.5; transition: opacity .25s; }
 
 /* Thanh trên cùng */
-.top { position: fixed; z-index: 5; inset: 0 0 auto; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; gap: 34px; transition: background .3s; }
-.top.solid { background: #071321e6; box-shadow: 0 1px var(--line); }
-.brand { display: flex; align-items: center; gap: 12px; font: 500 18px/1 var(--display); letter-spacing: -.02em; margin-right: auto; }
-.brand svg { width: 28px; height: 28px; }
+.top { position: fixed; z-index: 5; inset: 0 0 auto; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; gap: 34px; transition: background .3s; background: linear-gradient(color-mix(in srgb, var(--night) 78%, transparent), transparent); }
+.top.solid { background: color-mix(in srgb, var(--night) 82%, transparent); backdrop-filter: blur(14px); }
+.brand { display: flex; align-items: center; gap: 12px; font: 600 21px/1 var(--display); letter-spacing: -.02em; margin-right: auto; }
+.mark { width: 25px; height: 25px; }
 .top nav { display: flex; gap: 30px; }
 .top nav a { color: var(--soft); padding: 10px 0; border-bottom: 2px solid transparent; transition: color .2s; }
 .top nav a:hover { color: var(--text); } .top nav a[aria-current] { color: var(--text); border-color: var(--gold); }
-.langs { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.langs button { color: var(--soft); font-size: 14px; font-weight: 500; line-height: 1; padding: 8px 12px; border-radius: 999px; }
-.langs button[aria-pressed=true] { background: #a9d8ff26; color: var(--text); }
+.langs { display: flex; }
+.langs button { color: var(--soft); font-size: 14px; font-weight: 500; line-height: 1; padding: 9px 11px; border-radius: 4px; }
+.langs button[aria-pressed=true] { background: color-mix(in srgb, var(--film) 15%, transparent); color: var(--text); }
 
-/* Trang chủ: chữ một bên, mô hình 3D một bên */
+/* Trang chủ: ô .stage là chỗ dành cho mô hình 3D, phần JS tự canh mô hình vừa khít ô đó */
 #home { position: relative; z-index: 2; pointer-events: none; }
 #home a, #home button, #home label { pointer-events: auto; }
-.scene { position: relative; min-height: 100svh; padding: calc(var(--bar) + 24px) var(--edge) 64px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-.scene > .text { width: min(600px, 47vw); }
-.scene.flip { align-items: flex-end; }
+.scene { position: relative; min-height: 100svh; padding: calc(var(--bar) + 4.5vh) var(--edge) 5vh; display: grid; grid-template: auto minmax(240px, 1fr) auto / minmax(0, 1fr); }
 .scene p { color: var(--soft); max-width: 46ch; }
-.scene h2 + p { margin-top: 20px; } .scene .acts { margin-top: 34px; }
-.hero .text { width: min(820px, 58vw); }
-.hero .lead { font-size: 19px; margin: 24px 0 32px; max-width: 42ch; }
-.topics { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-@media (min-width: 761px) { .hero .topics { max-width: 46vw; } }
-.topics label { position: relative; cursor: pointer; }
+
+.hero { grid-template: minmax(0, 1fr) auto / minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 2vw; padding-bottom: 0; }
+.hero .text { align-self: center; } .hero .lead { font-size: 20px; margin-top: 28px; max-width: 40ch; }
+.show { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .show .stage { flex: 1; min-height: 0; }
+.callout { min-height: 96px; padding: 24px 0 0; } .hero .slots { justify-content: flex-start; padding-left: 12%; }
+.dock { grid-column: 1 / -1; margin: 0 calc(-1 * var(--edge)); display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--deep) 55%, transparent); }
+.topics { border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, auto); }
+.topics label { position: relative; cursor: pointer; padding: 26px 24px 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; }
+.topics label:first-child { padding-left: var(--edge); }
 .topics input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.topics b { display: block; font-weight: 500; color: var(--soft); border: 1px solid var(--line); background: #0713218c; border-radius: 12px; padding: 10px 18px; transition: border-color .2s, color .2s; }
-.topics label:hover b { color: var(--text); border-color: #a9d8ff77; }
-.topics :checked + b { color: var(--text); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
-.topics :focus-visible + b { outline: 2px solid var(--gold); outline-offset: 4px; }
-.callout { position: absolute; right: var(--edge); bottom: 11vh; width: min(35vw, 480px); }
-.callout .slots { justify-content: flex-start; }
+.topics b { font-weight: 600; font-size: 18px; line-height: 1.35; color: var(--soft); transition: color .2s; } .topics span { color: var(--soft); font-size: 15px; }
+.topics label:hover b, .topics :checked + b { color: var(--text); }
+.topics label::before { content: ""; position: absolute; inset: -2px 0 auto; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+.topics label:has(:checked)::before { transform: none; } .topics label:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: -4px; }
+.dock .play { border-radius: 0; padding: 0 clamp(36px, 5vw, 84px); font-size: 21px; }
 
-.steps { display: grid; gap: 4px; margin-top: 34px; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; padding: 16px 0; border-top: 1px solid var(--line); opacity: .62; transition: opacity .35s; }
-.steps li::before { content: counter(s); font: 500 26px/1.35 var(--display); color: var(--soft); transition: color .35s; }
-.steps b { font-weight: 600; font-size: 20px; } .steps p { grid-column: 2; font-size: 16px; margin-top: 4px; }
-.steps li.on { opacity: 1; } .steps li.on::before { color: var(--gold); }
+.how { text-align: center; } .how h2 { margin: 0 auto; max-width: 18ch; } .how .callout { padding: 0 0 5vh; min-height: 0; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(20px, 3vw, 48px); counter-reset: s; text-align: left; }
+.steps li { counter-increment: s; position: relative; border-top: 2px solid var(--line); padding: 20px 0 0 44px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; font: 600 26px/1.25 var(--display); color: var(--soft); transition: color .35s; }
+.steps li::after { content: ""; position: absolute; inset: -2px 0 auto; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .6s; }
+.steps li.on::before { color: var(--gold); } .steps li.on::after { transform: none; }
+.steps b { font-weight: 600; font-size: 20px; } .steps p { font-size: 16px; margin-top: 4px; }
 
-.chapters { margin-top: 28px; columns: 2; column-gap: 36px; }
-.chapters button { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 10px 0; border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 16px; line-height: 1.4; color: var(--text); transition: border-color .2s; }
-.chapters button:hover { border-color: var(--gold); }
-.chapters span { color: var(--soft); font-variant-numeric: tabular-nums; }
+.subject header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 40px; align-items: end; }
+.subject h2 { font-size: clamp(34px, 5.6vw, 96px); line-height: 1.1; } .subject header p { max-width: 34ch; padding-bottom: 1.2vh; }
+.subject .stage { margin: -4vh 0 -1vh; }
+#sys header { grid-template-columns: 1fr; } #sys .stage { margin: -20vh 0 -3vh 36%; } /* dàn máy cao nên lấn lên cạnh tiêu đề */
+.subject footer { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
+.chapters { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 0 28px; } #dsa { --cols: 3; } #net { --cols: 5; }
+.chapters button { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 11px 0; font-size: 16px; line-height: 1.4; border-top: 1px solid var(--line); transition: border-color .2s; }
+.chapters button:hover { border-color: var(--gold); } .chapters span { color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; margin-left: auto; }
 
-.names { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 28px; }
-.names button { font-size: clamp(18px, 1.55vw, 23px); font-weight: 500; line-height: 1.3; color: var(--soft); padding: 6px 0; border-bottom: 2px solid transparent; transition: color .2s; }
-.names button:hover, .names button.on { color: var(--text); border-color: var(--gold); }
+.wall { grid-template: auto auto 1fr / minmax(0, 1.55fr) minmax(0, 1fr); gap: 0 3vw; align-content: center; }
+.wall .stage { grid-area: 1 / 2 / -1; } .wall p { margin-top: 18px; } .wall .acts { margin-top: 34px; }
+.names { display: flex; flex-wrap: wrap; gap: 0 .85em; margin: 26px 0 0; font: 600 clamp(22px, 2.75vw, 46px)/1.2 var(--display); letter-spacing: -.03em; }
+.names button { letter-spacing: inherit; padding: .16em 0; color: color-mix(in srgb, var(--film) 52%, transparent); transition: color .25s; }
+.names button:hover { color: var(--text); } .names button.on { color: var(--gold); }
 
-.versus { margin-top: 32px; display: grid; gap: 18px; }
-.versus > div { display: grid; grid-template-columns: 92px 1fr; align-items: end; } .versus .slots { justify-content: flex-start; }
-.soon { display: inline-block; color: var(--gold); font-weight: 600; margin-top: 30px; }
+.duel { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); text-align: center; }
+.duel h2, .duel .foot { grid-column: 1 / -1; } .duel h2 { max-width: 20ch; margin: 0 auto; }
+.duel .side { align-self: center; } .duel .side > span:first-child { display: block; font: 600 24px/1.3 var(--display); margin-bottom: 22px; }
+.duel .foot p { margin: 0 auto; } .soon { display: inline-block; color: var(--gold); font-weight: 600; margin-top: 12px; }
 
-footer { position: relative; background: var(--deep); border-top: 1px solid var(--line); padding: 60px var(--edge) 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; pointer-events: auto; }
-footer p { color: var(--soft); max-width: 52ch; margin-top: 14px; font-size: 16px; }
-footer nav { display: grid; justify-content: end; align-content: start; gap: 6px; } footer nav a { padding: 5px 0; color: var(--soft); } footer nav a:hover { color: var(--text); }
+.end { position: relative; background: var(--night); border-top: 1px solid var(--line); padding: 64px var(--edge) 48px; display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 40px 6vw; align-items: start; pointer-events: auto; transition: background .6s; }
+.end .brand { font-size: 44px; gap: 18px; } .end .mark { width: 48px; height: 48px; }
+.end p { color: var(--soft); max-width: 46ch; font-size: 16px; } .end p + p { margin-top: 14px; }
+.end nav { display: grid; align-content: start; gap: 4px; } .end nav a { padding: 4px 0; color: var(--soft); } .end nav a:hover { color: var(--text); }
 
 /* Đang chơi */
 .hud { position: fixed; z-index: 3; inset: 22px var(--edge) auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; pointer-events: none; }
 .hud b { font-weight: 600; display: block; } .hud span { color: var(--soft); font-size: 16px; }
 .hud button { pointer-events: auto; justify-self: end; color: var(--soft); padding: 8px 0; } .hud button:hover { color: var(--text); }
-.clock { text-align: center; } #time { font: 500 46px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--text); }
-#track { display: flex; gap: 5px; margin-top: 14px; } #track i { width: 18px; height: 4px; border-radius: 2px; background: #a9d8ff33; }
+.clock { text-align: center; } #time { font: 600 46px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--text); }
+#track { display: flex; gap: 5px; margin-top: 14px; } #track i { width: 18px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--film) 20%, transparent); }
 #track .ok { background: var(--mint); } #track .no { background: var(--coral); } #track .now { background: var(--gold); }
 .late #time { color: var(--coral); }
-.answer { position: fixed; z-index: 3; inset: auto 0 0; padding: 70px 16px 28px; pointer-events: none; background: linear-gradient(transparent, #050c16d9 55%); text-align: center; }
+#fuse { position: fixed; z-index: 4; inset: 0 0 auto; height: 4px; background: var(--gold); transform-origin: left; transition: transform 1s linear; } .late #fuse { background: var(--coral); }
+.answer { position: fixed; z-index: 3; inset: auto 0 0; padding: 70px 16px 28px; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 85%, transparent) 55%); text-align: center; }
 .answer label, .tip button { pointer-events: auto; }
 .answer label { position: relative; display: inline-block; padding: 8px 16px; }
 .answer input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
 .slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; }
 .word { display: flex; gap: 6px; }
-.slot { width: 30px; height: 50px; font-size: 32px; line-height: 44px; font-weight: 500; text-align: center; border-bottom: 2px solid #a9d8ff66; transition: border-color .15s; }
+.slot { width: 34px; height: 56px; font-size: 37px; line-height: 50px; font-weight: 500; text-align: center; border-bottom: 2px solid color-mix(in srgb, var(--film) 40%, transparent); transition: border-color .15s; }
 .slot.fixed { width: auto; border-color: transparent; color: var(--soft); }
-.slot.hint { color: #a9d8ff88; } .slot.now { border-color: var(--gold); }
+.slot.hint { color: color-mix(in srgb, var(--film) 53%, transparent); } .slot.now { border-color: var(--gold); }
 .slot.bad { color: var(--coral); border-color: var(--coral); }
 .slot.right { color: var(--mint); border-color: var(--mint); } .slot.skip { color: var(--coral); border-color: var(--coral); }
-.callout .slot, .versus .slot { width: 24px; height: 40px; font-size: 25px; line-height: 36px; }
+.callout .slot, .duel .slot { width: 24px; height: 40px; font-size: 25px; line-height: 36px; }
 .tip { color: var(--soft); font-size: 15px; margin-top: 8px; }
 .tip button { color: var(--text); text-decoration: underline; text-underline-offset: 4px; padding: 6px; }
 
 /* Kết quả */
 #result { position: fixed; z-index: 2; inset: 0 auto 0 0; width: min(560px, 47vw); padding: calc(var(--bar) + 20px) 0 40px var(--edge); display: flex; flex-direction: column; justify-content: center; }
 #verdict { font-size: clamp(38px, 4.6vw, 72px); } #summary { color: var(--soft); margin: 16px 0; max-width: 42ch; }
-.review { overflow-y: auto; margin-bottom: 26px; scrollbar-width: thin; scrollbar-color: #35516d transparent; }
+.review { overflow-y: auto; margin-bottom: 26px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--film) 34%, var(--night)) transparent; }
 .review button { display: block; width: 100%; padding: 13px 14px 13px 0; color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); }
 .review b { color: var(--text); font-weight: 600; font-size: 18px; } .review i { font-style: normal; margin-left: 10px; } .review span { display: block; margin-top: 2px; }
 .review button[aria-pressed=true] b { color: var(--gold); }
 
 /* Thư viện */
 #library { position: fixed; z-index: 2; inset: 0; pointer-events: none; }
-.shelf { position: absolute; inset: 0 auto 0 0; width: 420px; padding: calc(var(--bar) + 14px) 0 0 var(--edge); background: #071321d9; border-right: 1px solid var(--line); display: flex; flex-direction: column; pointer-events: auto; }
+.shelf { position: absolute; inset: 0 auto 0 0; width: 420px; padding: calc(var(--bar) + 14px) 0 0 var(--edge); background: color-mix(in srgb, var(--deep) 85%, transparent); border-right: 1px solid var(--line); display: flex; flex-direction: column; pointer-events: auto; }
 .shelf > :not(#list) { margin-right: 24px; }
 .shelf h1 { font-size: 30px; }
-#search { width: calc(100% - 24px); margin: 16px 24px 12px 0; background: #a9d8ff14; border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; font-size: 16px; } #search::placeholder { color: var(--soft); }
+#search { width: calc(100% - 24px); margin: 16px 24px 12px 0; background: color-mix(in srgb, var(--film) 8%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; font-size: 16px; } #search::placeholder { color: var(--soft); }
 .tabs { display: grid; gap: 0; }
 .tabs button { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; color: var(--soft); font-size: 16px; }
 .tabs button[aria-pressed=true] { color: var(--gold); font-weight: 600; } .tabs button:hover { color: var(--text); } .tabs span { font-weight: 400; font-variant-numeric: tabular-nums; }
-#list { flex: 1; overflow-y: auto; margin: 12px 0 0 -12px; padding: 0 16px 40px 12px; border-top: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: #35516d transparent; }
+#list { flex: 1; overflow-y: auto; margin: 12px 0 0 -12px; padding: 0 16px 40px 12px; border-top: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--film) 34%, var(--night)) transparent; }
 #list h2 { font: 600 15px/1.4 "Be Vietnam Pro", sans-serif; letter-spacing: 0; color: var(--soft); padding: 22px 0 6px; }
-#list button { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 8px 12px; margin-left: -12px; border-radius: 10px; font-size: 17px; width: calc(100% + 12px); }
-#list button span { color: var(--soft); font-size: 14px; } #list button:hover { background: #a9d8ff14; }
+#list button { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 8px 28px 8px 12px; margin-left: -12px; border-radius: 10px; font-size: 17px; width: calc(100% + 12px); }
+#list button span { color: var(--soft); font-size: 14px; } #list button:hover { background: color-mix(in srgb, var(--film) 8%, transparent); }
 #list button[aria-current] { background: #ffcb4726; color: var(--gold); }
-#list button.known::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); margin-left: auto; flex: none; align-self: center; }
+#list button.known::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); position: absolute; right: 12px; top: calc(50% - 4px); }
 .legend { color: var(--soft); font-size: 14px; margin-top: 6px; }
 #none { color: var(--soft); padding-top: 24px; }
-.sheet { position: absolute; left: 420px; right: 0; bottom: 0; padding: 90px var(--edge) 36px 48px; background: linear-gradient(transparent, #050c16e6 45%); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 40px; }
+.sheet { position: absolute; left: 420px; right: 0; bottom: 0; padding: 90px var(--edge) 36px 48px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 90%, transparent) 45%); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 40px; }
 .sheet h2 { font-size: clamp(26px, 2.7vw, 42px); } .sheet h2 + p { color: var(--film); font-size: 18px; } #note { max-width: 62ch; margin-top: 10px; }
-.sheet .acts { pointer-events: auto; gap: 10px; } .sheet .acts button { border: 1px solid var(--line); background: #0713218c; border-radius: 12px; padding: 11px 18px; } .sheet .acts button:hover { border-color: var(--gold); }
+.sheet .acts { pointer-events: auto; gap: 10px; } .sheet .acts button { border: 1px solid var(--line); background: color-mix(in srgb, var(--deep) 55%, transparent); border-radius: 12px; padding: 11px 18px; } .sheet .acts button:hover { border-color: var(--gold); }
 #back { display: none; }
 
 #noGl { position: fixed; z-index: 9; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; background: var(--night); }
-@media (max-width: 1100px) { .chapters { columns: 1; } .top nav { gap: 20px; } .top { gap: 22px; } }
+@media (max-width: 1100px) { .top nav { gap: 20px; } .top { gap: 22px; } .topics label { padding: 20px 16px; } .topics b { font-size: 16px; } }
+@media (max-width: 1100px) and (orientation: portrait) { #sys .stage { margin: 0; } .subject footer { grid-template-columns: 1fr; } .subject .play { justify-self: start; } }
 @media (max-width: 760px) {
   :root { --bar: 60px; } body { font-size: 16px; }
-  .top { gap: 16px; } .top nav { gap: 0; } .top nav a:not([href="#library"]) { display: none; } .brand { font-size: 16px; gap: 9px; }
+  .top { gap: 16px; } .top nav { gap: 0; } .top nav a:not([href="#library"]) { display: none; } .brand { font-size: 19px; gap: 9px; } .mark { width: 22px; height: 22px; }
   .langs button { padding: 7px 9px; font-size: 13px; }
-  /* mỗi phần chừa một khung trống phía trên để thấy mô hình, chữ nằm bên dưới */
-  .scene, .scene.flip { min-height: 0; padding: 48svh 0 0; align-items: stretch; }
-  .scene > .text { width: auto; padding: 56px var(--edge) 48px; background: linear-gradient(transparent, #050c16f2 56px); }
-  .hero { padding-top: 45svh; } .hero .lead { font-size: 17px; margin: 14px 0 20px; } .hero .text { padding-bottom: 60px; }
-  .topics { gap: 8px; } .topics b { padding: 8px 14px; font-size: 15px; } .hero .play { width: 100%; text-align: center; }
-  .scene .acts { margin-top: 22px; }
-  .callout { inset: 38svh var(--edge) auto; width: auto; bottom: auto; } .callout .slots { justify-content: center; } .callout .slot { width: 18px; height: 30px; font-size: 19px; line-height: 27px; }
-  .versus > div { grid-template-columns: 74px 1fr; } .versus .slot { width: 20px; height: 34px; font-size: 21px; line-height: 30px; }
-  footer { grid-template-columns: 1fr; padding-top: 40px; } footer nav { justify-content: start; }
+  .scene { padding: calc(var(--bar) + 16px) var(--edge) 48px; grid-template: none / minmax(0, 1fr); align-content: start; } .scene .stage { flex: none; height: 40svh; min-height: 0; } #sys .stage, .subject .stage { margin: 0; }
+  .hero { padding-bottom: 0; grid-template-rows: auto 1fr auto; } .hero .lead { font-size: 17px; margin-top: 14px; } .hero .stage { flex: 1; height: auto; min-height: 26svh; }
+  .hero .slots { justify-content: center; padding: 0; } .callout { min-height: 62px; padding: 10px 0; } .callout .slot, .duel .slot { width: 19px; height: 31px; font-size: 20px; line-height: 28px; }
+  .dock { grid-template-columns: 1fr; } .topics { grid-template-columns: 1fr; } .topics label, .topics label:first-child { padding: 12px var(--edge); border: 0; border-bottom: 1px solid var(--line); flex-direction: row; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .topics label::before { inset: 0 auto 0 0; width: 4px; height: auto; transform: scaleY(0); } .dock .play { padding: 18px; text-align: center; }
+  .steps { grid-template-columns: 1fr; gap: 22px; } .how .callout { padding: 0 0 28px; }
+  .subject header, .subject footer { grid-template-columns: 1fr; } .chapters { grid-template-columns: 1fr 1fr; gap: 0 18px; } .chapters button { font-size: 15px; } .subject .play, .wall .play { width: 100%; text-align: center; }
+  .wall .stage { grid-area: auto; order: 1; } .wall .names { order: 2; } .wall .acts { order: 3; } .names { gap: 0 .7em; }
+  .duel { grid-template-columns: 1fr 1fr; } .duel .stage { grid-column: 1 / -1; order: 1; } .duel .side { order: 2; } .duel .foot { order: 3; margin-top: 28px; } .duel h2 { order: 0; }
+  .end { grid-template-columns: 1fr; padding-top: 44px; }
   .hud { inset: 14px 18px auto; } #time { font-size: 34px; } #track { gap: 3px; } #track i { width: 9px; } .hud span, .hud b { font-size: 14px; } #subject { display: none; }
   .answer { padding-bottom: 16px; } .answer .slot { width: 21px; height: 38px; font-size: 23px; line-height: 34px; } .answer .slot.fixed { width: auto; } .word { gap: 4px; } .slots { gap: 8px 18px; }
-  #result { inset: auto 0 0; width: auto; max-height: 68%; padding: 70px var(--edge) 22px; background: linear-gradient(transparent, #050c16f2 60px); } #result .play { flex: 1; text-align: center; }
+  #result { inset: auto 0 0; width: auto; max-height: 68%; padding: 70px var(--edge) 22px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 95%, transparent) 60px); } #result .play { flex: 1; text-align: center; }
   .shelf { width: 100%; border: 0; padding-left: var(--edge); background: var(--deep); } .sheet { left: 0; padding: 70px var(--edge) 22px; grid-template-columns: 1fr; } .sheet .acts button { flex: 1; text-align: center; }
   #library.open .shelf { display: none; } #library:not(.open) .sheet { display: none; } #back { display: block; }
 }
-@media (max-height: 760px) and (min-width: 761px) { h1 { font-size: clamp(44px, 7vw, 92px); } .steps li { padding: 11px 0; } .steps { margin-top: 22px; } .chapters button { padding: 8px 0; } .hero .lead { margin: 18px 0 24px; } }
+@media (max-height: 760px) and (min-width: 761px) { h1 { font-size: clamp(44px, 6.4vw, 96px); } .subject h2 { font-size: clamp(34px, 4.6vw, 68px); } .names { font-size: clamp(20px, 2.3vw, 32px); } .chapters button { padding: 7px 0; } .topics label { padding-block: 16px; } .callout { min-height: 72px; padding-top: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before { transition: none !important; } }
 </style>
 <script type="importmap">{"imports": {
@@ -177,58 +199,74 @@ footer nav { display: grid; justify-content: end; align-content: start; gap: 6px
 }}</script>
 </head>
 <body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 32 32"><path d="M2 4h14v24h-6V12H2z" fill="var(--gold)"/><path d="M16 4h14v8h-8v16h-6z" fill="var(--film)" opacity=".22"/><path d="M16 5h13v6h-8v16h-5" fill="none" stroke="var(--film)" stroke-width="2"/></symbol></svg>
 <svg id="leader" aria-hidden="true"><path/><circle r="5"/></svg>
 
 <header class="top" id="top">
-  <a class="brand" href="#top"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" stroke="#a9d8ff" stroke-width="2"/><rect x="8.5" y="8.5" width="15" height="15" rx="3" stroke="#a9d8ff" stroke-opacity=".5" stroke-width="1.5"/><rect x="13" y="13" width="6" height="6" rx="1.2" fill="#ffcb47"/></svg>Thấu</a>
+  <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>Thấu</a>
   <nav id="menu"><a href="#how" data-t="how"></a><a href="#sys" data-t="topics"></a><a href="#library" data-t="library"></a><a href="#duel" data-t="duel"></a></nav>
   <div class="langs" id="langs"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button data-lang="en" lang="en" aria-label="English">EN</button></div>
 </header>
 
 <main id="home">
   <section class="scene hero" data-scene="top">
-    <div class="text">
-      <h1 data-t="title"></h1>
-      <p class="lead" data-t="lead"></p>
+    <div class="text"><h1 data-t="title"></h1><p class="lead" data-t="lead"></p></div>
+    <div class="show" aria-hidden="true"><div class="stage"></div><div class="callout"><span class="slots"></span></div></div>
+    <div class="dock">
       <fieldset class="topics" id="topics">
-        <label><input type="radio" name="topic" value="sys" checked><b data-t="sys"></b></label>
-        <label><input type="radio" name="topic" value="dsa"><b data-t="dsa"></b></label>
-        <label><input type="radio" name="topic" value="net"><b data-t="net"></b></label>
+        <label><input type="radio" name="topic" value="sys" checked><b data-t="sys"></b><span data-n="sys"></span></label>
+        <label><input type="radio" name="topic" value="dsa"><b data-t="dsa"></b><span data-n="dsa"></span></label>
+        <label><input type="radio" name="topic" value="net"><b data-t="net"></b><span data-n="net"></span></label>
       </fieldset>
-      <div class="acts"><button class="play" data-play data-t="play"></button></div>
+      <button class="play" data-play data-t="play"></button>
     </div>
-    <div class="callout" aria-hidden="true"><span class="slots"></span></div>
   </section>
 
-  <section class="scene" id="how" data-scene="how">
-    <div class="text">
-      <h2 data-t="howTitle"></h2>
-      <ol class="steps" id="steps">
-        <li><b data-t="s1"></b><p data-t="s1p"></p></li>
-        <li><b data-t="s2"></b><p data-t="s2p"></p></li>
-        <li><b data-t="s3"></b><p data-t="s3p"></p></li>
-      </ol>
-    </div>
-    <div class="callout" aria-hidden="true"><span class="slots"></span></div>
+  <section class="scene how" id="how" data-scene="how">
+    <h2 data-t="howTitle"></h2>
+    <div class="show" aria-hidden="true"><div class="stage"></div><div class="callout"><span class="slots"></span></div></div>
+    <ol class="steps" id="steps">
+      <li><b data-t="s1"></b><p data-t="s1p"></p></li>
+      <li><b data-t="s2"></b><p data-t="s2p"></p></li>
+      <li><b data-t="s3"></b><p data-t="s3p"></p></li>
+    </ol>
   </section>
 
-  <section class="scene flip" id="sys" data-scene="sys"><div class="text"><h2 data-t="sys"></h2><p data-t="sysText"></p><ul class="chapters"></ul><div class="acts"><button class="play" data-play="sys" data-t="playThis"></button></div></div></section>
-  <section class="scene" id="dsa" data-scene="dsa"><div class="text"><h2 data-t="dsa"></h2><p data-t="dsaText"></p><ul class="chapters"></ul><div class="acts"><button class="play" data-play="dsa" data-t="playThis"></button></div></div></section>
-  <section class="scene flip" id="net" data-scene="net"><div class="text"><h2 data-t="net"></h2><p data-t="netText"></p><ul class="chapters"></ul><div class="acts"><button class="play" data-play="net" data-t="playThis"></button></div></div></section>
-
-  <section class="scene" id="shelf" data-scene="shelf">
-    <div class="text"><h2 data-t="libTitle"></h2><p data-t="libText"></p><div class="names" id="names"></div><div class="acts"><a class="play" href="#library" data-t="libOpen"></a></div></div>
+  <section class="scene subject" id="sys" data-scene="sys">
+    <header><h2 data-t="sys"></h2><p data-t="sysText"></p></header>
+    <div class="stage"></div>
+    <footer><ul class="chapters"></ul><button class="play" data-play="sys" data-t="playThis"></button></footer>
+  </section>
+  <section class="scene subject" id="dsa" data-scene="dsa">
+    <header><h2 data-t="dsa"></h2><p data-t="dsaText"></p></header>
+    <div class="stage"></div>
+    <footer><ul class="chapters"></ul><button class="play" data-play="dsa" data-t="playThis"></button></footer>
+  </section>
+  <section class="scene subject" id="net" data-scene="net">
+    <header><h2 data-t="net"></h2><p data-t="netText"></p></header>
+    <div class="stage"></div>
+    <footer><ul class="chapters"></ul><button class="play" data-play="net" data-t="playThis"></button></footer>
   </section>
 
-  <section class="scene flip" id="duel" data-scene="duel">
-    <div class="text"><h2 data-t="duelTitle"></h2><p data-t="duelText"></p>
-      <div class="versus" aria-hidden="true"><div><span data-t="you"></span><span class="slots" id="mine"></span></div><div><span data-t="rival"></span><span class="slots" id="theirs"></span></div></div>
-      <span class="soon" data-t="soon"></span></div>
+  <section class="scene wall" id="shelf" data-scene="shelf">
+    <div><h2 data-t="libTitle"></h2><p data-t="libText"></p></div>
+    <div class="names" id="names"></div>
+    <div class="acts"><a class="play" href="#library" data-t="libOpen"></a></div>
+    <div class="stage"></div>
   </section>
 
-  <footer>
-    <div><span class="brand">Thấu</span><p data-t="about"></p><p data-t="differ"></p></div>
-    <nav><a href="#top" data-t="toTop"></a><a href="#how" data-t="how"></a><a href="#library" data-t="library"></a><a href="#duel" data-t="duel"></a></nav>
+  <section class="scene duel" id="duel" data-scene="duel">
+    <h2 data-t="duelTitle"></h2>
+    <div class="side" aria-hidden="true"><span data-t="you"></span><span class="slots" id="mine"></span></div>
+    <div class="stage"></div>
+    <div class="side" aria-hidden="true"><span data-t="rival"></span><span class="slots" id="theirs"></span></div>
+    <div class="foot"><p data-t="duelText"></p><span class="soon" data-t="soon"></span></div>
+  </section>
+
+  <footer class="end">
+    <span class="brand"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>Thấu</span>
+    <div><p data-t="about"></p><p data-t="differ"></p></div>
+    <nav><a href="#top" data-t="toTop"></a><a href="#how" data-t="how"></a><a href="#library" data-t="library"></a><a href="#duel" data-t="duel"></a><a href="https://github.com/hinastique07/thau-quiz" data-t="code"></a></nav>
   </footer>
 </main>
 
@@ -244,6 +282,7 @@ footer nav { display: grid; justify-content: end; align-content: start; gap: 6px
 </main>
 
 <main id="play" hidden>
+  <div id="fuse" aria-hidden="true"></div>
   <div class="hud"><div><b id="subject"></b><span id="points"></span></div><div class="clock"><span id="time"></span><div id="track" aria-hidden="true"></div></div><button id="quit" data-t="quit"></button></div>
   <div class="answer">
     <label><span class="slots" id="slots" aria-hidden="true"></span>
@@ -294,15 +333,20 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 const key = new THREE.DirectionalLight("#fff1d8", 2.4); key.position.set(-9, 14, 18); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .03;
 Object.assign(key.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 50 }); scene.add(key);
+// Nền: mỗi môn một màu, thêm một luồng sáng chéo xuyên qua chỗ đặt mô hình
+const WORLD = { sys: ["#081726", "#2a6690", "#8fc9f7"], dsa: ["#05191a", "#1c7264", "#7fe6cb"], net: ["#190b16", "#7c3354", "#ffa9c8"] }; // nền tối, quầng sáng, màu X-quang
+const sky = { base: { value: new THREE.Color(WORLD.sys[0]) }, halo: { value: new THREE.Color(WORLD.sys[1]) }, at: { value: new THREE.Vector2(.5, .5) }, aspect: { value: 1 } };
 {
-  const c = document.createElement("canvas"); c.width = c.height = 512;
-  const g = c.getContext("2d"), r = g.createRadialGradient(290, 230, 10, 256, 256, 380);
-  r.addColorStop(0, "#2a5f86"); r.addColorStop(.5, "#143350"); r.addColorStop(1, "#0a1a2b");
-  g.fillStyle = r; g.fillRect(0, 0, 512, 512);
-  const d = g.getImageData(0, 0, 512, 512);
-  for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - .5) * 5; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; }
-  g.putImageData(d, 0, 0);
-  scene.background = new THREE.CanvasTexture(c); scene.background.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: sky, depthTest: false, depthWrite: false,
+    vertexShader: "varying vec2 p; void main() { p = uv; gl_Position = vec4(position.xy, 1., 1.); }",
+    fragmentShader: `uniform vec3 base, halo; uniform vec2 at; uniform float aspect; varying vec2 p;
+      void main() {
+        vec2 d = (p - at) * vec2(aspect, 1.); float along = dot(d, vec2(.78, -.62)), off = dot(d, vec2(.62, .78)), wide = .16 + .16 * smoothstep(-.9, .9, along);
+        float beam = exp(-off * off / (wide * wide)) * smoothstep(1.5, -.5, along) * .3, glow = exp(-dot(d, d) * 4.2) * .5;
+        float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
+        gl_FragColor = vec4(base + halo * (glow + beam) + grain * .006, 1.);
+      }` }));
+  m.frustumCulled = false; m.renderOrder = -10; scene.add(m);
 }
 const controls = new OrbitControls(camera, renderer.domElement);
 Object.assign(controls, { enableDamping: true, enablePan: false, autoRotate: !calm, autoRotateSpeed: .9, minDistance: 5, maxDistance: 160 });
@@ -312,10 +356,10 @@ composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .38, .55, .95));
 composer.addPass(new OutputPass());
 
 /* ---------- Chất liệu ---------- */
-const fx = { fade: { value: 1 }, scan: { value: 1e3 }, accent: { value: new THREE.Color("#ffc258") } };
+const fx = { tint: { value: new THREE.Color(WORLD.sys[2]) }, fade: { value: 1 }, scan: { value: 1e3 }, accent: { value: new THREE.Color("#ffc258") } };
 // Kiểu X-quang: mặt nhìn thẳng thì trong suốt, mép nghiêng thì sáng lên.
 const xray = k => new THREE.ShaderMaterial({
-  uniforms: { tint: { value: new THREE.Color("#8fc9f7") }, k: { value: k }, fade: fx.fade },
+  uniforms: { tint: fx.tint, k: { value: k }, fade: fx.fade },
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: `varying vec3 n, v; void main() { vec4 p = modelViewMatrix * vec4(position, 1.); n = normalMatrix * normal; v = -p.xyz; gl_Position = projectionMatrix * p; }`,
   fragmentShader: `uniform vec3 tint; uniform float k, fade; varying vec3 n, v; void main() { float rim = clamp(1. - abs(dot(n / max(length(n), 1e-4), normalize(v))), 0., 1.); gl_FragColor = vec4(tint, (.022 + .5 * pow(rim, 2.4)) * k * fade); }`,
@@ -778,13 +822,13 @@ function adder() {
   return model(g, all, [-.2, .2, 1], { xor: up(x1), and: up(a1), or: up(or), all: some(all) });
 }
 
-/* ---------- Đường dữ liệu MIPS một chu kỳ ---------- */
+/* ---------- Đường dữ liệu một chu kỳ ---------- */
 function datapath() {
   const g = new THREE.Group(), mk = () => new Unit(g), pc = mk(), imem = mk(), regs = mk(), alu = mk(), dmem = mk(), mux = mk(), plus = mk(), w = mk();
-  pc.box("body", 3, 1.3, .7, -8.2, 0, 0, .14).box("chip", 2.66, .92, .78, -8.2, 0, 0, .06); num(pc, "00400000", -8.2, 0, 0, .38, .41); // địa chỉ bắt đầu của chương trình MIPS
+  pc.box("body", 3, 1.3, .7, -8.2, 0, 0, .14).box("chip", 2.66, .92, .78, -8.2, 0, 0, .06); num(pc, "00400000", -8.2, 0, 0, .38, .41); // địa chỉ lệnh đầu tiên
 
-  imem.box("body", 3.4, 4.8, 1, -3.9, -.6, 0, .16).box("chip", 3.06, 4.46, 1.08, -3.9, -.6, 0, .06); // mỗi hàng là một lệnh 32 bit, chia trường 6-5-5-5-5-6
-  range(9).forEach(i => { let x = -5.3; [6, 5, 5, 5, 5, 6].forEach((b, k) => { const s = b * .0875; imem.box((i * 5 + k * 3) % 4 ? "dark" : i === 4 ? "glow" : "body", s - .06, .3, .06, x + s / 2, 1.3 - i * .475, .55, .02); x += s; }); });
+  imem.box("body", 3.4, 4.8, 1, -3.9, -.6, 0, .16).box("chip", 3.06, 4.46, 1.08, -3.9, -.6, 0, .06); // mỗi hàng là một lệnh 32 bit, chia trường 11-5-6-5-5
+  range(9).forEach(i => { let x = -5.3; [11, 5, 6, 5, 5].forEach((b, k) => { const s = b * .0875; imem.box((i * 5 + k * 3) % 4 ? "dark" : i === 4 ? "glow" : "body", s - .06, .3, .06, x + s / 2, 1.3 - i * .475, .55, .02); x += s; }); });
 
   regs.box("body", 2.6, 4, 1, .3, -.4, 0, .16);
   range(8).forEach(i => regs.box("chip", 2.2, .34, .1, .3, 1.24 - i * .468, .5, .04).box(i % 3 ? "dark" : "glow", 1.4, .06, .05, .5, 1.24 - i * .468, .56));
@@ -988,7 +1032,7 @@ const PEN = {
   J: "46 41 30 10 01", K: "00 06|46 03 40", L: "06 00 40", M: "00 06 23 46 40", N: "00 06 40 46", O: "16 05 01 10 30 41 45 36 16", P: "00 06 36 45 44 33 03", Q: "16 05 01 10 30 41 45 36 16|22 40", R: "00 06 36 45 44 33 03|23 40", S: "45 36 16 05 04 13 33 42 41 30 10 01",
   T: "06 46|26 20", U: "06 01 10 30 41 46", V: "06 20 46", W: "06 10 23 30 46", X: "00 46|06 40", Y: "06 23 46|23 20", Z: "06 46 00 40",
   0: "16 05 01 10 30 41 45 36 16", 1: "15 26 20|10 30", 2: "05 16 36 45 44 00 40", 3: "05 16 36 45 44 33 42 41 30 10 01|13 33", 4: "30 36 02 42", 5: "46 06 03 33 42 41 30 10 01", 6: "45 36 16 05 01 10 30 41 42 33 03", 7: "06 46 10", 8: "13 04 05 16 36 45 44 33 13 02 01 10 30 41 42 33", 9: "01 10 30 41 45 36 16 05 04 13 43",
-  ".": "20 21", ":": "21 22|24 25", ",": "21 10", "-": "13 33", "+": "03 43|25 21", "=": "02 42|04 44", "/": "00 46", "<": "45 03 41", ">": "05 43 01", $: "45 36 16 05 04 13 33 42 41 30 10 01|26 20", "?": "05 16 36 45 44 23 22|20 21", "!": "26 22|20 21", "(": "36 14 12 30", ")": "16 34 32 10", "^": "04 26 44", "#": "10 16|30 36|02 42|04 44",
+  ".": "20 21", ":": "21 22|24 25", ",": "21 10", "-": "13 33", "+": "03 43|25 21", "=": "02 42|04 44", "/": "00 46", "<": "45 03 41", ">": "05 43 01", $: "45 36 16 05 04 13 33 42 41 30 10 01|26 20", "?": "05 16 36 45 44 23 22|20 21", "!": "26 22|20 21", "(": "36 14 12 30", ")": "16 34 32 10", "^": "04 26 44", "#": "10 16|30 36|02 42|04 44", "*": "01 45|05 41|03 43", "[": "36 16 10 30", "]": "16 36 30 10",
 };
 function txt(u, text, x, y, z, h, mat = "glow") {
   const k = h / 6, t = h * .13, wide = c => ".:,!1I()".includes(c) ? 3.8 : 5.7, s = [...String(text).toUpperCase()]; let at = -s.reduce((a, c) => a + wide(c), 0) / 2;
@@ -1094,8 +1138,8 @@ const linearSearch = () => solo(u => { [4, 9, 2, 7, 5, 8].forEach((k, i) => tag(
 const binarySearch = () => solo(u => { [1, 3, 4, 6, 8, 9, 12].forEach((k, i) => tag(u, k, (i - 3) * 1.6, .5, 1.45, 1.45, i < 3 ? "dark" : i === 3 ? "red" : "body")); [["L", -4.8], ["M", 0], ["R", 4.8]].forEach(([s, x]) => { arrow(u, "alu", x, -.75, 0, true, .2); txt(u, s, x, -1.6, 0, .8); }); txt(u, "9?", 0, 2.6, 0, .9, "green"); go(u, [[.9, 2.4], [3.2, 1.5]], "green"); });
 const recursion = () => solo(u => ["F(4)", "F(3)", "F(2)", "F(1)"].forEach((s, i) => { const w = 10 - i * 2.4, h = 7 - i * 1.7, y = -i * .28, z = i * .5; for (const k of [-1, 1]) u.box("body", w, .22, .5, 0, y + k * h / 2, z, .06).box("body", .22, h, .5, k * w / 2, y, z, .06); txt(u, s, i === 3 ? 0 : -w / 2 + 1.3, i === 3 ? y : y + h / 2 - .55, z, i === 3 ? .6 : .5, i === 3 ? "green" : "glow"); }), { dir: [.35, .25, 1] });
 function growth() { // trục ngang là cỡ dữ liệu, trục đứng là số bước phải làm
-  const f = { one: [() => .9, "O(1)", 5.6], log: [t => .4 + 2.3 * Math.log2(1 + t * 7) / 3, "O(LOG N)", 5.6], lin: [t => t * 4.6, "O(N)", 5.6], sq: [t => t * t * 16, "O(N^2)", 5], exp: [t => .3 * (2 ** (t * 13) - 1) * .5, "O(2^N)", 3] }, draw = { _axis: u => { go(u, [[-5, -3.5], [6, -3.5]], "alu"); go(u, [[-5, -3.5], [-5, 4.4]], "alu"); txt(u, "N", 6.4, -3.5, 0, .6, "alu"); } };
-  for (const k in f) draw[k] = u => { const pts = range(80).map(i => i / 79).map(t => [-5 + t * 9.4, -3.5 + f[k][0](t), 0]).filter(p => p[1] < 3.6), e = pts.at(-1); u.tube("body", pts, .1, 80); txt(u, f[k][1], k === "exp" ? e[0] - 1.4 : k === "sq" ? e[0] + .6 : e[0] + 1.3 + (k === "log" ? .6 : 0), k === "exp" ? 4 : k === "sq" ? 4.2 : e[1], 0, .5); };
+  const f = { one: [() => .9, "O(1)", 5.6], log: [t => .4 + 2.3 * Math.log2(1 + t * 7) / 3, "O(LOG N)", 5.6], lin: [t => t * 4.6, "O(N)", 5.6], nlog: [t => 3 * t * Math.log2(1 + t * 7), "O(N LOG N)"], sq: [t => t * t * 16, "O(N^2)", 5], exp: [t => .3 * (2 ** (t * 13) - 1) * .5, "O(2^N)", 3] }, draw = { _axis: u => { go(u, [[-5, -3.5], [6, -3.5]], "alu"); go(u, [[-5, -3.5], [-5, 4.4]], "alu"); txt(u, "N", 6.4, -3.5, 0, .6, "alu"); } };
+  for (const k in f) draw[k] = u => { const pts = range(80).map(i => i / 79).map(t => [-5 + t * 9.4, -3.5 + f[k][0](t), 0]).filter(p => p[1] < 3.6), e = pts.at(-1); u.tube("body", pts, .1, 80); txt(u, f[k][1], k === "exp" ? e[0] - 1.4 : k === "sq" ? e[0] + .6 : e[0] + 1.3 + ({ log: .6, nlog: 1.3 }[k] ?? 0), k === "exp" ? 4 : k === "sq" ? 4.2 : e[1], 0, .5); };
   return kit(draw, { show: Object.fromEntries(Object.keys(f).map(k => [k, ["_axis"]])) });
 }
 
@@ -1115,8 +1159,8 @@ const probing = () => solo(u => { range(7).forEach(i => { const y = 3.6 - i * 1.
 // Biểu diễn dữ liệu
 const cells = (u, s, x, y, mat = "body", w = 1.05, ink) => [...s].forEach((c, i) => tag(u, c, x + (i - (s.length - 1) / 2) * (w + .08), y, w, w * 1.15, typeof mat === "function" ? mat(i) : mat, w * .58, ink));
 const byte = () => kit({ _rest: u => [1, 0, 1, 1, 0, 1, 0].forEach((b, i) => { const k = i > 2 ? i + 1 : i; tag(u, b, (k - 3.5) * 1.35, 0, 1.25, 1.5); }), bit: u => tag(u, 1, -.5 * 1.35, 0, 1.25, 1.5) });
-function float() { // số thực 32 bit: 1 bit dấu, 8 bit mũ, 23 bit trị
-  const W = .46, b = "11000001010110000000000000000000", part = (a, n, mat) => u => { range(n).forEach(i => { const x = (a + i - 15.5) * W; u.box(mat, W - .05, 1.1, .5, x, 0, 0, .06).box("chip", W - .16, .92, .56, x, 0, 0, .03); txt(u, b[a + i], x, 0, .3, .36); }); const x = (a + (n - 1) / 2 - 15.5) * W, w = n * W - .1; u.box(mat, w, .08, .1, x, -1, 0).box(mat, .08, .4, .1, x - w / 2, -.82, 0).box(mat, .08, .4, .1, x + w / 2, -.82, 0); txt(u, n, x, -1.7, 0, .7, "milk"); };
+function float(b = "11000001010110000000000000000000") { // số thực 32 bit: 1 bit dấu, 8 bit mũ, 23 bit trị
+  const W = .46, part = (a, n, mat) => u => { range(n).forEach(i => { const x = (a + i - 15.5) * W; u.box(mat, W - .05, 1.1, .5, x, 0, 0, .06).box("chip", W - .16, .92, .56, x, 0, 0, .03); txt(u, b[a + i], x, 0, .3, .36); }); const x = (a + (n - 1) / 2 - 15.5) * W, w = n * W - .1; u.box(mat, w, .08, .1, x, -1, 0).box(mat, .08, .4, .1, x - w / 2, -.82, 0).box(mat, .08, .4, .1, x + w / 2, -.82, 0); txt(u, n, x, -1.7, 0, .7, "milk"); };
   return kit({ sign: part(0, 1, "red"), exp: part(1, 8, "blue"), frac: part(9, 23, "body") });
 }
 const twos = () => solo(u => { cells(u, "00000101", 0, 3); txt(u, "5", 6, 3, 0, .9, "milk"); go(u, [[0, 2.2], [0, 1]], "alu"); cells(u, "11111010", 0, .2, "blue"); go(u, [[0, -.6], [0, -1.8]], "alu"); txt(u, "+1", 1.2, -1.2, 0, .7, "green"); cells(u, "11111011", 0, -2.6, "green"); txt(u, "-5", 6, -2.6, 0, .9, "milk"); });
@@ -1143,18 +1187,18 @@ const flipflop = () => solo(u => { u.box("body", 4, 5, 1.2, 0, 0, 0, .2).box("ch
 function halfAdder() { const g = new THREE.Group(), x = gate(g, "xor", 1, 1.6), a = gate(g, "and", 1, -1.6), w = new Unit(g), z = -.05; for (const p of [[[-4, 2], [.2, 2]], [[-4, 1.2], [.2, 1.2]], [[-2.8, 2], [-2.8, -1.2], [.1, -1.2]], [[-1.7, 1.2], [-1.7, -2], [.1, -2]], [[2, 1.6], [4, 1.6]], [[1.9, -1.6], [4, -1.6]]]) wire(w, p.map(([a, b]) => [a, b, z]), .06); ball(w, "glow", .14, -2.8, 2, z); ball(w, "glow", .14, -1.7, 1.2, z); [["A", -4.6, 2.1], ["B", -4.6, 1], ["S", 4.6, 1.6], ["C", 4.6, -1.6]].forEach(([s, x, y]) => txt(w, s, x, y, 0, .7, "milk")); return model(g, [x, a, w], [-.2, .2, 1], { all: some([x, a, w]) }); }
 const karnaugh = () => solo(u => { const v = ["0110", "0110", "1000", "1000"], q = ["00", "01", "11", "10"]; v.forEach((r, i) => { txt(u, q[i], -3.9, 2.1 - i * 1.4, 0, .5, "alu"); txt(u, q[i], (i - 1.5) * 1.4, 3.4, 0, .5, "alu"); [...r].forEach((b, j) => tag(u, b, (j - 1.5) * 1.4, 2.1 - i * 1.4, 1.3, 1.3, b === "1" ? "body" : "dark", .65, b === "1" ? "glow" : "alu")); }); const loop = (x, y, w, h, m) => { for (const s of [-1, 1]) u.box(m, w, .14, .2, x, y + s * h / 2, .5, .06).box(m, .14, h, .2, x + s * w / 2, y, .5, .06); }; loop(0, 1.4, 2.8, 2.8, "green"); loop(-2.1, -1.4, 1.4, 2.8, "blue"); });
 
-// Khuôn lệnh MIPS 32 bit: bề rộng ô tỉ lệ với số bit
+// Khuôn lệnh LEGv8 32 bit: bề rộng ô tỉ lệ với số bit
 function format(fields) {
   const W = .44, draw = {}; let at = -16; fields.forEach(([k, n, s, mat = "body", label]) => { const x = (at + n / 2) * W, w = n * W - .08; at += n; draw[k] = u => { tag(u, s, x, 0, w, 1.5, mat, Math.min(.55, w / s.length / .95 * .9)); txt(u, n, x, -1.5, 0, .55, "alu"); if (label) txt(u, label, x, 1.5, 0, .6, "milk"); }; });
   return kit(draw, { dir: [-.1, .12, 1] });
 }
-const rType = () => format([["op", 6, "000000", "red"], ["_rs", 5, "10001", "body", "RS"], ["_rt", 5, "10010", "body", "RT"], ["_rd", 5, "01000", "body", "RD"], ["shamt", 5, "00000", "blue"], ["funct", 6, "100000", "green"]]);
-const iType = () => format([["op", 6, "001000", "red"], ["_rs", 5, "10001", "body", "RS"], ["_rt", 5, "01000", "body", "RT"], ["imm", 16, "0000000000000101", "orange"]]);
-const jType = () => format([["_op", 6, "000010", "red"], ["_ad", 26, "00000100000000000000001010", "blue"]]);
+const rType = () => format([["op", 11, "10001011000", "red"], ["_rm", 5, "10101", "body", "RM"], ["shamt", 6, "000000", "blue"], ["_rn", 5, "10100", "body", "RN"], ["rd", 5, "01001", "green", "RD"]]);
+const iType = () => format([["_op", 10, "1001000100", "red"], ["imm", 12, "000000000101", "orange"], ["_rn", 5, "10100", "body", "RN"], ["_rd", 5, "01001", "body", "RD"]]);
+const bType = () => format([["_op", 6, "000101", "red"], ["_ad", 26, "00000000000000000000001010", "blue", "ADDR"]]);
 const pageOf = (u, x, y, lines, mat = "chip", ink = "glow", w = 2.6, h = 3) => { u.put("body", plate(w, h, .3, .2), x, y, 0).put(mat, plate(w - .25, h - .25, .36, .14), x, y, 0); lines.forEach((s, i) => txt(u, s, x, y + h / 2 - .6 - i * .62, .21, Math.min(.4, (w - .5) / s.length / .95), ink)); return u; };
 function toolchain() { // từ mã nguồn tới lúc chạy: hàng trên rồi vòng xuống hàng dưới
   const mill = (x, y) => u => { u.box("body", 2.2, 2.4, 1.4, x, y, 0, .24).box("chip", 1.8, 2, 1.46, x, y, 0, .12).ring("glow", .5, .09, x, y, .76).cyl("glow", .15, .1, x, y, .74); range(8).forEach(i => { const a = i / 8 * 6.283; u.box("glow", .2, .16, .08, x + Math.cos(a) * .66, y + Math.sin(a) * .66, .76, 0, a); }); };
-  return kit({ src: u => pageOf(u, -7.6, 2.2, ["A=B+C;"]), comp: mill(-4.2, 2.2), asm: u => pageOf(u, -.8, 2.2, ["LW $T0", "LW $T1", "ADD $S0", "SW $S0"]), assem: mill(2.6, 2.2), obj: u => pageOf(u, 6, 2.2, ["100011", "100011", "000000", "101011"], "chip", "glow"), link: mill(6, -2.2), lib: u => pageOf(u, 9.2, -2.2, ["LIB"], "chip", "glow", 1.8, 2), exe: u => pageOf(u, 2.6, -2.2, ["EXE"], "chip", "green"), load: mill(-.8, -2.2), mem: u => { u.box("pcb", 5, 1.8, .2, -5.4, -2.2, 0, .06); range(4).forEach(i => u.box("chip", .9, 1.1, .2, -7.1 + i * 1.13, -2.05, .15, .04)); range(18).forEach(i => u.box("gold", .18, .3, .06, -7.75 + i * .275, -2.95, .1)); },
+  return kit({ src: u => pageOf(u, -7.6, 2.2, ["A=B+C;"]), comp: mill(-4.2, 2.2), asm: u => pageOf(u, -.8, 2.2, ["LDUR X9", "LDUR X10", "ADD X11", "STUR X11"]), assem: mill(2.6, 2.2), obj: u => pageOf(u, 6, 2.2, ["111110", "111110", "100010", "111110"], "chip", "glow"), link: mill(6, -2.2), lib: u => pageOf(u, 9.2, -2.2, ["LIB"], "chip", "glow", 1.8, 2), exe: u => pageOf(u, 2.6, -2.2, ["EXE"], "chip", "green"), load: mill(-.8, -2.2), mem: u => { u.box("pcb", 5, 1.8, .2, -5.4, -2.2, 0, .06); range(4).forEach(i => u.box("chip", .9, 1.1, .2, -7.1 + i * 1.13, -2.05, .15, .04)); range(18).forEach(i => u.box("gold", .18, .3, .06, -7.75 + i * .275, -2.95, .1)); },
     a1: u => go(u, [[-6.2, 2.2], [-5.4, 2.2]]), a2: u => go(u, [[-3, 2.2], [-2.2, 2.2]]), a3: u => go(u, [[.6, 2.2], [1.4, 2.2]]), a4: u => go(u, [[3.8, 2.2], [4.6, 2.2]]), a5: u => { go(u, [[6, .6], [6, -.9]]); go(u, [[8.2, -2.2], [7.2, -2.2]]); }, a6: u => go(u, [[4.8, -2.2], [4, -2.2]]), a7: u => go(u, [[1.2, -2.2], [.4, -2.2]]), a8: u => go(u, [[-2, -2.2], [-2.8, -2.2]]) },
   { show: { comp: ["src", "asm", "a1", "a2"], assem: ["asm", "obj", "a3", "a4"], link: ["obj", "lib", "exe", "a5", "a6"], load: ["exe", "mem", "a7", "a8"] } });
 }
@@ -1163,11 +1207,11 @@ const stage5 = () => { // năm bước chạy một lệnh
   return kit({ fetch: box(0, "IF", (u, x) => { range(3).forEach(i => u.box("dark", 1.5, .22, .06, x, -.1 - i * .4, .56, .03)); u.box("glow", 1.5, .22, .08, x, -.5, .57, .03); }), decode: box(1, "ID", (u, x) => { txt(u, "1010", x, -.2, .56, .4); txt(u, "ADD", x, -.95, .56, .45, "green"); }), exec: box(2, "EX", (u, x) => u.put("glow", slab([[-.8, .5], [-.2, .5], [0, .2], [.2, .5], [.8, .5], [.45, -.5], [-.45, -.5]], .1), x, -.5, .58)), mem: box(3, "MEM", (u, x) => range(9).forEach(i => u.box(i === 4 ? "glow" : "dark", .4, .3, .06, x + (i % 3 - 1) * .5, -.1 - (i / 3 | 0) * .4, .56, .03))), wb: box(4, "WB", (u, x) => { go(u, [[x, .4, .6], [x, -.3, .6]], "glow", .06); range(2).forEach(i => u.box("glow", 1.4, .25, .06, x, -.65 - i * .4, .56, .03)); }), _w: u => range(4).forEach(i => go(u, [[x(i) + 1.35, 0], [x(i + 1) - 1.35, 0]], "alu", .08)) }, { dir: [-.2, .15, 1] });
 };
 const pipeline = () => solo(u => range(4).forEach(r => { txt(u, r + 1, -7.4, 2.4 - r * 1.6, 0, .7, "alu"); ["IF", "ID", "EX", "ME", "WB"].forEach((s, i) => tag(u, s, -5.6 + (i + r) * 1.65, 2.4 - r * 1.6, 1.55, 1.4, ["blue", "green", "red", "orange", "body"][i], .55)); }));
-const spPointer = () => solo(u => { range(6).forEach(i => { const on = i < 4, y = 3 - i * 1.15; tag(u, on ? [12, 7, 30, 5][i] : "", 0, y, 3, 1.05, on ? "body" : "dark"); }); txt(u, "$SP", -5, -.45, 0, .9, "green"); go(u, [[-3.6, -.45], [-1.7, -.45]], "green", .11); go(u, [[2.6, 2.6], [2.6, -2.4]], "alu"); }, { dir: [.2, .15, 1] });
-const returnAddr = () => solo(u => { pageOf(u, -4, 0, ["ADDI", "JAL F", "SW", "J END"], "chip", "glow", 3.6, 4.2); pageOf(u, 4, 0, ["F:", "ADD", "JR $RA"], "chip", "glow", 3.6, 4.2); go(u, [[-2, .9], [2, 1.5]], "body", .09); go(u, [[2, .2], [-2, .3]], "green", .12); u.box("green", 3.2, .1, .1, -4, -.02, .24).box("green", 3.2, .1, .1, -4, .57, .24); });
+const spPointer = () => solo(u => { range(6).forEach(i => { const on = i < 4, y = 3 - i * 1.15; tag(u, on ? [12, 7, 30, 5][i] : "", 0, y, 3, 1.05, on ? "body" : "dark"); }); txt(u, "SP", -5, -.45, 0, .9, "green"); go(u, [[-3.6, -.45], [-1.7, -.45]], "green", .11); go(u, [[2.6, 2.6], [2.6, -2.4]], "alu"); }, { dir: [.2, .15, 1] });
+const returnAddr = () => solo(u => { pageOf(u, -4, 0, ["ADDI", "BL F", "STUR", "B END"], "chip", "glow", 3.6, 4.2); pageOf(u, 4, 0, ["F:", "ADD", "BR LR"], "chip", "glow", 3.6, 4.2); go(u, [[-2, .9], [2, 1.5]], "body", .09); go(u, [[2, .2], [-2, .3]], "green", .12); u.box("green", 3.2, .1, .1, -4, -.02, .24).box("green", 3.2, .1, .1, -4, .57, .24); });
 function segments() { // bản đồ bộ nhớ của một chương trình đang chạy, địa chỉ cao ở trên
   const blk = (y, h, mat, draw) => u => { u.box(mat, 5, h, 1.6, 0, y, 0, .12).box("chip", 4.6, h - .3, 1.66, 0, y, 0, .06); draw(u, y); };
-  return kit({ stack: blk(3.6, 1.6, "blue", (u, y) => { range(2).forEach(i => txt(u, ["MAIN()", "F()"][i], 0, y + .35 - i * .7, .86, .4)); go(u, [[0, y - .9, .3], [0, y - 2, .3]], "blue", .12); }), heap: blk(-.6, 1.4, "green", (u, y) => { txt(u, "NEW", 0, y, .86, .55); go(u, [[0, y + .8, .3], [0, y + 1.8, .3]], "green", .12); }), data: blk(-2.2, 1.4, "orange", (u, y) => txt(u, "INT X=5", 0, y, .86, .5)), text: blk(-4, 1.8, "body", (u, y) => { txt(u, "ADD SUB", 0, y + .4, .86, .45); txt(u, "LW BEQ", 0, y - .4, .86, .45); }), _rim: u => { for (const s of [-1, 1]) u.box("alu", .14, 9.8, 1.8, s * 2.7, -.2, 0, .05); } }, { dir: [.3, .15, 1] });
+  return kit({ stack: blk(3.6, 1.6, "blue", (u, y) => { range(2).forEach(i => txt(u, ["MAIN()", "F()"][i], 0, y + .35 - i * .7, .86, .4)); go(u, [[0, y - .9, .3], [0, y - 2, .3]], "blue", .12); }), heap: blk(-.6, 1.4, "green", (u, y) => { txt(u, "NEW", 0, y, .86, .55); go(u, [[0, y + .8, .3], [0, y + 1.8, .3]], "green", .12); }), data: blk(-2.2, 1.4, "orange", (u, y) => txt(u, "INT X=5", 0, y, .86, .5)), text: blk(-4, 1.8, "body", (u, y) => { txt(u, "ADD SUB", 0, y + .4, .86, .45); txt(u, "LDUR CBZ", 0, y - .4, .86, .45); }), _rim: u => { for (const s of [-1, 1]) u.box("alu", .14, 9.8, 1.8, s * 2.7, -.2, 0, .05); } }, { dir: [.3, .15, 1] });
 }
 
 // Bộ nhớ
@@ -1200,7 +1244,7 @@ function diskParts() {
   return kit({ _disk: u => { u.cyl("alu", 3.8, .2, 0, 0, 0, "z", 3.8, 96); for (const r of [1.3, 1.9, 3.1]) u.ring("dark", r, .025, 0, 0, .12); range(8).forEach(i => { const a = i * Math.PI / 4; u.bar("dark", V(Math.cos(a) * .9, Math.sin(a) * .9, .12), V(Math.cos(a) * 3.7, Math.sin(a) * 3.7, .12), .02); }); u.cyl("dark", .7, .4, 0, 0, .1, "z", .7, 56).cyl("body", .4, .5, 0, 0, .15); },
     track: u => u.put("body", band(0, Math.PI * 2), 0, 0, .12), sector: u => { u.put("body", band(Math.PI * .5, Math.PI * .75), 0, 0, .12); txt(u, "512 B", -1.5, 4.7, .2, .8); go(u, [[-1.4, 4.1, .3], [-1, 3.2, .3]], "body", .07); }, head: u => { u.cyl("body", .6, .8, 5, -3, .3).bar("body", V(5, -3, .6), V(2.4, -.5, .5), .17).box("body", .8, .5, .24, 2.2, -.3, .45, .06, -.76).cyl("glow", .14, .3, 2.2, -.3, .4); } }, { dir: [-.3, .5, 1], out: [0, 0, .5] });
 }
-const isa = risc => solo(u => (risc ? [["LW T0,0(S0)", 4], ["LW T1,0(S1)", 4], ["ADD T2,T0,T1", 4], ["SW T2,0(S2)", 4]] : [["RET", 1], ["JMP L1", 2], ["MOV EAX,5", 5], ["ADD X,EAX", 6]]).forEach(([s, n], r) => { // mỗi dòng một lệnh, dài đúng theo số byte
+const isa = risc => solo(u => (risc ? [["LDUR X1,[X5]", 4], ["LDUR X2,[X6]", 4], ["ADD X3,X1,X2", 4], ["STUR X3,[X7]", 4]] : [["RET", 1], ["JMP L1", 2], ["MOV EAX,5", 5], ["ADD X,EAX", 6]]).forEach(([s, n], r) => { // mỗi dòng một lệnh, dài đúng theo số byte
   const y = 2.6 - r * 1.75, w = n * 1.6; tag(u, s, -5 + w / 2, y, w, 1.35, risc ? "body" : ["red", "orange", "green", "blue"][r], .62); txt(u, n + " B", -5 + w + 1.3, y, 0, .7, "alu");
 }));
 function x86() { // thanh ghi lồng nhau: phần thấp của thanh ghi lớn có tên riêng
@@ -1317,14 +1361,103 @@ const vpn = () => solo(u => { mon(u, -7, 0, 1.3); srv2(u, 7, 0, 1.1); u.put("cle
 const encrypt = () => solo(u => { tag(u, "HELLO", -5, 0, 4, 1.8, "body", .9); go(u, [[-2.8, 0], [2.7, 0]], "alu", .1); u.ring("green", .6, .18, -.9, 1.7, 0).box("green", 1.9, .24, .24, .6, 1.7, 0, .05).box("green", .2, .5, .24, 1.1, 1.4, 0, .04).box("green", .2, .5, .24, 1.5, 1.4, 0, .04); tag(u, "X7#Q$", 5, 0, 4, 1.8, "red", .9); });
 const ddos = () => solo(u => { srv2(u, 0, .2, 1.4); range(10).forEach(i => { const a = (i + .5) / 10 * 6.283, x = Math.cos(a) * 6.4, y = Math.sin(a) * 4; mon(u, x, y, .85, "red"); go(u, [[x * .78, y * .74], [x * .4, y * .52]], "red", .05); travel(u, [[x * .8, y * .76, .5], [x * .32, y * .36, .5]], (i * .37) % 1, p => mail(p, .7, "red"), 3); }); });
 
+/* ---------- Bổ sung sau khi đối chiếu với đề thi các năm ---------- */
+const evict = (label, rows, out) => solo(u => { // cache đầy, khối mới phải thế chỗ một khối cũ
+  txt(u, label, 1.6, 3.6, 0, .6, "alu"); ["A", "B", "C", "D"].forEach((k, i) => { const y = 2.2 - i * 1.5; tag(u, k, -.6, y, 2.6, 1.3, i === out ? "red" : "body", .7); txt(u, rows[i], 3, y, 0, .75, i === out ? "red" : "milk"); });
+  const y = 2.2 - out * 1.5; tag(u, "E", -5.4, y, 1.6, 1.3, "green", .7); go(u, [[-4.4, y], [-2.1, y]], "green", .1);
+});
+const jump = (steps, label) => solo(u => { // bảng băm 7 ô, khóa 21 rơi vào ô 0 rồi nhảy tiếp
+  const seen = [0, ...steps], end = seen.at(-1); range(7).forEach(i => { const x = (i - 3) * 1.7, on = i === end; tag(u, on ? 21 : seen.includes(i) ? i + 7 : "", x, -1, 1.5, 1.5, on ? "green" : seen.includes(i) ? "body" : "dark"); txt(u, i, x, -2.4, 0, .5, "alu"); });
+  tag(u, 21, -5.1, 3.2, 1.6, 1.2, "orange"); go(u, [[-5.1, 2.4], [-5.1, -.1]], "orange", .08); label.forEach(([a, b, s, h, y = h + .7]) => { hop(u, (a - 3) * 1.7 + .25, (b - 3) * 1.7, .1, h, "orange"); txt(u, s, ((a + b) / 2 - 3) * 1.7 + .12, y, 0, .5, "orange"); });
+});
+const frame = (u, mat, x, y, w, h, z = 0) => { for (const s of [-1, 1]) u.box(mat, w, .12, .5, x, y + s * h / 2, z, .04).box(mat, .12, h, .5, x + s * w / 2, y, z, .04); };
+const domains = wide => solo(u => { // một router, hai switch, bốn máy
+  const L = [[[0, 3], [-4, .4]], [[0, 3], [4, .4]], [[-4, .4], [-5.8, -2.8]], [[-4, .4], [-2.2, -2.8]], [[4, .4], [2.2, -2.8]], [[4, .4], [5.8, -2.8]]];
+  if (wide) for (const s of [-1, 1]) frame(u, s < 0 ? "blue" : "orange", s * 3.95, -1.2, 7, 6.2);
+  L.forEach(([a, b], i) => L2(u, a, b, wide ? i % 5 && i !== 4 ? i === 1 ? "orange" : "blue" : i ? "orange" : "blue" : ["red", "blue", "green", "orange", "body", "milk"][i], wide ? .08 : .3));
+  hub3(u, 0, 3, 1.1); swbox(u, -4, .4, 2.4); swbox(u, 4, .4, 2.4); [-5.8, -2.2, 2.2, 5.8].forEach(x => mon(u, x, -2.8, .95));
+});
+const ladder = rows => solo(u => { // hai máy gửi qua lại, thời gian đi từ trên xuống
+  mon(u, -5.4, 4, .9); srv2(u, 5.4, 4.1, .55); for (const x of [-5.4, 5.4]) u.box("alu", .1, 7, .1, x, -.7, 0);
+  rows.forEach(([s, right, mat, lost], i) => { const y = 2.1 - i * 1.45, d = right ? 1 : -1; go(u, [[-5.2 * d, y], [lost ? 2.4 * d : 5.2 * d, y - .25]], mat, .07); txt(u, s, -.6 * d, y + .5, 0, .62, mat === "body" ? "milk" : mat); if (lost) cross(u, 3 * d, y - .3, .4); });
+});
+const cookieDisc = (u, x, y, k = 1) => { u.cyl("orange", k, .4 * k, x, y, .2, "z", k, 48); [[.4, .4], [-.4, .2], [.1, -.45], [-.35, -.5], [.55, -.2]].forEach(([a, b]) => ball(u, "chip", .15 * k, x + a * k, y + b * k, .4 * k)); return u; };
+const MORE = {
+  neumann: () => solo(u => {
+    u.box("body", 8.4, 2.2, .3, 0, 2.8, 0, .1); [["ADD", "blue"], ["SUB", "blue"], ["5", "green"], ["7", "green"]].forEach(([s, m], i) => tag(u, s, (i - 1.5) * 1.95, 2.8, 1.8, 1.4, m, .6));
+    u.box("body", 6.4, 2.8, .3, 0, -1.6, 0, .1); tag(u, "CU", -1.5, -1.6, 2.6, 1.9, "red", .8); tag(u, "ALU", 1.5, -1.6, 2.6, 1.9, "red", .8);
+    go(u, [[-.8, 1.6], [-.8, -.1]], "body", .1); go(u, [[.8, -.1], [.8, 1.6]], "body", .1); tag(u, "IN", -6.6, -1.6, 2.2, 1.6, "dark", .7, "milk"); tag(u, "OUT", 6.6, -1.6, 2.4, 1.6, "dark", .7, "milk"); go(u, [[-5.4, -1.6], [-3.3, -1.6]], "alu", .09); go(u, [[3.3, -1.6], [5.3, -1.6]], "alu", .09);
+  }),
+  moore: () => solo(u => { range(5).forEach(i => { const h = .4 * 2 ** i, x = (i - 2) * 2.3; u.box("body", 1.7, h, 1, x, -3.4 + h / 2, 0, .08); txt(u, "X" + 2 ** i, x, -2.7 + h, 0, .7, "milk"); txt(u, i * 2, x, -4, 0, .6, "alu"); }); }, { dir: [-.25, .18, 1] }),
+  transistor: () => solo(u => { u.box("body", 4, 3.2, 1.6, 0, 1.6, 0, .4).box("chip", 3.5, 2.7, 1.66, 0, 1.6, 0, .25); txt(u, "NPN", 0, 1.6, .86, .8); ["E", "B", "C"].forEach((s, i) => { const x = (i - 1) * 1.3; u.box("alu", .3, 3.6, .2, x, -1.7, 0, .05); txt(u, s, x, -4.1, 0, .7, "milk"); }); }, { dir: [-.35, .2, 1] }),
+  signMag: () => solo(u => { [["00000101", "5"], ["10000101", "-5"]].forEach(([b, n], r) => { cells(u, b, 0, 1.2 - r * 2.4, i => i ? "body" : "red"); txt(u, n, 6, 1.2 - r * 2.4, 0, .9, "milk"); }); }),
+  ones: () => solo(u => { cells(u, "00000101", 0, 1.8); txt(u, "5", 6, 1.8, 0, .9, "milk"); range(8).forEach(i => go(u, [[(i - 3.5) * 1.13, .9], [(i - 3.5) * 1.13, -.9]], "alu", .04)); cells(u, "11111010", 0, -1.8, "blue"); txt(u, "-5", 6, -1.8, 0, .9, "milk"); }),
+  biased: () => solo(u => [[126, -1], [127, 0], [130, 3]].forEach(([a, b], i) => { const y = 2 - i * 2; tag(u, a, -4.2, y, 3, 1.5, "blue", .8); txt(u, "-127", -.9, y + .6, 0, .55, "alu"); go(u, [[-2.5, y], [.9, y]], "alu", .08); tag(u, b, 3, y, 3, 1.5, "green", .8); })),
+  denorm: () => float("0" + "0".repeat(8) + "0101".padEnd(23, "0")), inf: () => float("0" + "1".repeat(8) + "0".repeat(23)), nan: () => float("0" + "1".repeat(8) + "1".padEnd(23, "0")),
+  sar: () => solo(u => { cells(u, "11101000", 0, 1.6, i => i ? "body" : "red"); txt(u, "-24", 6.4, 1.6, 0, .8, "milk"); cells(u, "11110100", 0, -1.6, i => i > 1 ? "body" : "red"); txt(u, "-12", 6.4, -1.6, 0, .8, "milk"); const x = i => (i - 3.5) * 1.13; go(u, [[x(0), .85], [x(0), -.85]], "red", .07); range(7).forEach(i => go(u, [[x(i), .85], [x(i + 1), -.85]], i ? "alu" : "red", .05)); }),
+  booth: () => solo(u => { // 3 nhân 6: nhìn hai bit cuối để biết cộng, trừ hay chỉ dịch
+    ["A", "Q", "Q-1"].forEach((s, i) => txt(u, s, [-2.6, 1.4, 4.4][i], 3.6, 0, .6, "alu"));
+    [["0000", "0110", "0", ""], ["0000", "0011", "0", ">>"], ["1110", "1001", "1", "-M"], ["1111", "0100", "1", ">>"], ["0001", "0010", "0", "+M"]].forEach(([a, q, c, s], r) => { const y = 2.4 - r * 1.35, end = r === 4; cells(u, a, -2.6, y, end ? "green" : "body", .86); cells(u, q, 1.4, y, i => i === 3 && !end ? "red" : end ? "green" : "body", .86); cells(u, c, 4.4, y, end ? "dark" : "red", .86); if (s) txt(u, s, -6, y, 0, .7, s === ">>" ? "alu" : "milk"); });
+  }),
+  signx: () => solo(u => { const x = i => (i - 3.5) * 1.13; cells(u, "1010", x(5.5), 1.8, i => i ? "body" : "red"); cells(u, "11111010", 0, -1.6, i => i < 4 ? "red" : "body"); range(4).forEach(i => { go(u, [[x(4) - .1, 1], [x(i), -.85]], "red", .05); go(u, [[x(i + 4), .95], [x(i + 4), -.85]], "alu", .05); }); }),
+  encoder: () => solo(u => { u.box("body", 3.4, 6, 1.2, 0, 0, 0, .2).box("chip", 3, 5.6, 1.26, 0, 0, 0, .1); range(4).forEach(i => { const y = 2.1 - i * 1.4, on = i === 2; txt(u, i, -.9, y, .66, .6, on ? "glow" : "alu"); ball(u, on ? "glow" : "dark", .3, -4.2, y, 0); go(u, [[-3.7, y], [-1.75, y]], on ? "green" : "dark", .09); }); [["1", 1], ["0", -1]].forEach(([b, y]) => { go(u, [[1.75, y], [3.9, y]]); txt(u, b, 4.6, y, 0, .9, "milk"); }); }),
+  demux: () => solo(u => { u.put("body", slab([[-.9, 1.4], [-.9, -1.4], [.9, -3], [.9, 3]], .9), 0, 0, 0).put("chip", slab([[-.66, 1.1], [-.66, -1.1], [.66, -2.4], [.66, 2.4]], .98), 0, 0, 0); go(u, [[-5, 0], [-1, 0]], "green", .1); ball(u, "glow", .32, -5.4, 0, 0); range(4).forEach(i => { const y = 2.1 - i * 1.4, on = i === 1; txt(u, i, .36, y * .86, .52, .42, on ? "glow" : "alu"); go(u, [[1, y], [4, y]], on ? "green" : "dark", .09); ball(u, on ? "glow" : "dark", .3, 4.5, y, 0); }); go(u, [[0, -4.4], [0, -2.4]], "blue", .08); txt(u, "01", 0, -5, 0, .7, "blue"); }),
+  // tập lệnh LEGv8: lệnh nào cũng 32 bit
+  dtype: () => format([["_op", 11, "11111000010", "red"], ["addr", 9, "000001000", "orange", "ADDR"], ["_o", 2, "00", "dark"], ["_rn", 5, "10110", "body", "RN"], ["_rt", 5, "01001", "body", "RT"]]),
+  cbtype: () => format([["_op", 8, "10110100", "red"], ["_ad", 19, "0000000000000000100", "blue", "ADDR"], ["_rt", 5, "00000", "body", "RT"]]),
+  xzr: () => solo(u => { tag(u, "X31", 0, 0, 5, 2.4, "body", 1.3); txt(u, 7, -6.6, 0, 0, 1, "red"); go(u, [[-5.8, 0], [-2.7, 0]], "red", .1); cross(u, -4.4, 0, .8); go(u, [[2.7, 0], [5.4, 0]], "green", .1); txt(u, 0, 6.3, 0, 0, 1.3, "green"); }),
+  ...Object.fromEntries([["ldur", true], ["stur", false]].map(([k, load]) => [k, () => solo(u => { const m = load ? "green" : "orange"; tag(u, "X9", -4.4, 0, 3, 1.9, load ? m : "body", 1); range(5).forEach(i => { const y = 3 - i * 1.5, on = i === 2; tag(u, on ? 42 : "", 4, y, 3.4, 1.35, on ? load ? "body" : m : "dark", .75); txt(u, i * 8, 6.6, y, 0, .5, "alu"); }); go(u, load ? [[2.1, 0], [-2.7, 0]] : [[-2.7, 0], [2.1, 0]], m, .13); })])),
+  segregs: () => solo(u => [["SS", "STACK", "blue"], ["DS", "DATA", "orange"], ["CS", "CODE", "red"]].forEach(([r, s, m], i) => { const y = 2.4 - i * 2.4; tag(u, r, -4.4, y, 2.4, 1.6, m, .9); go(u, [[-3.1, y], [.6, y]], m, .1); tag(u, s, 3.4, y, 5.2, 2.2, m, .8); })),
+  setAssoc: () => solo(u => { const c = ["red", "blue"]; range(4).forEach(i => tag(u, i, -4, 2.4 - i * 1.3 - (i > 1 ? .9 : 0), 2.6, 1.15, c[i >> 1])); [1.75, -1.75].forEach((y, k) => frame(u, c[k], -4, y, 3.3, 2.9)); range(8).forEach(i => { const y = 3.85 - i * 1.1; tag(u, i, 4, y, 2.6, 1, c[i % 2]); u.bar(c[i % 2], V(2.65, y, 0), V(-2.3, i % 2 ? -1.75 : 1.75, 0), .06); }); }),
+  fullAssoc: () => solo(u => { range(4).forEach(i => { const y = 1.95 - i * 1.3; tag(u, i, -4, y, 2.6, 1.15, "body"); go(u, [[2.6, 0], [-2.6, y]], "green", .07); }); range(7).forEach(i => tag(u, i, 4, 3.3 - i * 1.1, 2.6, 1, i === 3 ? "green" : "dark", .5, i === 3 ? "glow" : "alu")); }),
+  fifo: () => evict("IN", ["#3", "#1", "#4", "#2"], 1), lru: () => evict("LAST USED", ["2 S", "1 S", "9 S", "5 S"], 2), lfu: () => evict("USED", ["X1", "X7", "X4", "X5"], 0),
+  // cấu trúc dữ liệu và giải thuật
+  infix: () => solo(u => ["(", "A", "+", "B", ")", "*", "C"].forEach((s, i) => tag(u, s, (i - 3) * 1.65, 0, 1.5, 1.8, "+*".includes(s) ? "orange" : "()".includes(s) ? "dark" : "body", 1))),
+  postfix: () => solo(u => { txt(u, "(A+B)*C", 0, 2.3, 0, .9, "alu"); go(u, [[0, 1.5], [0, .5]], "alu", .08); ["A", "B", "+", "C", "*"].forEach((s, i) => tag(u, s, (i - 2) * 1.75, -1, 1.6, 1.9, "+*".includes(s) ? "orange" : "body", 1)); }),
+  balance: () => kit({ _tree: u => dots(u, LEAN, LEANS, .8), bf: u => [2, 1, 0, 1, 0, 0].forEach((n, i) => txt(u, n, LEAN[i][1] + (i % 2 || i === 3 ? -1.4 : 1.4), LEAN[i][2] + .35, 0, .95, i ? "green" : "red")) }, { show: { bf: ["_tree"] }, out: [0, 0, 0] }),
+  height: () => solo(u => { dots(u, LEAN, LEANS, .8); range(4).forEach(i => { const y = 3.6 - i * 2.3; u.box("alu", 1.2, .07, .1, 5.4, y, 0); txt(u, i + 1, 6.6, y, 0, .7, "milk"); }); u.box("green", .14, 6.9, .2, 5.4, .15, 0, .05); }),
+  degen: () => solo(u => dots(u, range(5).map(i => [i + 1, -4 + i * 2, 3.6 - i * 1.8]), range(4).map(i => [i, i + 1]), .8)),
+  minheap: () => keyTree([[1, 0, 3.2], [3, -2.8, .6, 0], [2, 2.8, .6, 0], [7, -4.2, -2, 1], [5, -1.4, -2, 1], [4, 1.4, -2, 2]]),
+  heapify: () => solo(u => { dots(u, [[2, 0, 3.2, "red"], [9, -2.8, .6], [7, 2.8, .6], [5, -4.3, -2], [8, -1.3, -2]], [[0, 1], [0, 2], [1, 3], [1, 4]], .8); go(u, [[-1.3, 3.3], [-3.2, 1.8]], "red", .1); go(u, [[-1.7, .3], [-.8, -1.1]], "red", .1); }),
+  successor: () => solo(u => { dots(u, [[8, 0, 3, "red"], [3, -3.2, .5], [12, 3.2, .5], [10, 1.5, -2, "green"], [14, 4.9, -2]], [[0, 1], [0, 2], [2, 3], [2, 4]], .8); go(u, [[1.2, -1], [.2, 1.9]], "green", .1); cross(u, -1.4, 3.5, .5); }),
+  quad: () => jump([1, 4], [[0, 1, "+1", 1.5, .6], [0, 4, "+4", 3.2]]), double: () => jump([2, 4], [[0, 2, "+2", 1.5], [2, 4, "+2", 1.5]]),
+  load: () => solo(u => { ["", 8, 2, "", 11, 5, 13, 22].forEach((k, i) => tag(u, k, (i - 3.5) * 1.6, 1, 1.45, 1.45, k ? "body" : "dark")); txt(u, "6/8=0.75", 0, -1.6, 0, 1.1, "green"); }),
+  bipartite: () => solo(u => dots(u, [[1, -3, 3, "blue"], [2, -3, 0, "blue"], [3, -3, -3, "blue"], ["A", 3, 3, "orange"], ["B", 3, 0, "orange"], ["C", 3, -3, "orange"]], [[0, 3], [0, 4], [1, 3], [1, 5], [2, 4], [2, 5]], .85)),
+  degree: () => solo(u => dots(u, [["V", 0, 0, "green"], ["A", -4, 2.6], ["B", 4, 2.6], ["C", -4, -2.6], ["D", 4, -2.6]], [[0, 1, "", 1, "green"], [0, 2, "", 2, "green"], [0, 3, "", 3, "green"], [0, 4, "", 4, "green"], [1, 3, "", undefined, "dark"]], .85)),
+  inversion: () => solo(u => { [2, 7, 5, 4, 9].forEach((k, i) => tag(u, k, (i - 2) * 1.9, -1, 1.7, 1.7, i === 1 || i === 3 ? "red" : "dark")); hop(u, -1.9, 1.9, .1, 1.6, "red"); txt(u, "7 > 4", 0, 3, 0, 1, "red"); }),
+  partition: () => solo(u => { [6, 2, 9, 1, 8, 4, 5].forEach((k, i) => tag(u, k, (i - 3) * 1.6, 2, 1.45, 1.45, i === 6 ? "red" : k < 5 ? "blue" : "green")); go(u, [[0, 1], [0, -.6]], "alu", .1); [2, 1, 4, 5, 8, 6, 9].forEach((k, i) => tag(u, k, (i - 3) * 1.6 + Math.sign(i - 3) * .35, -1.7, 1.45, 1.45, i === 3 ? "red" : i < 3 ? "blue" : "green")); txt(u, "<5", -3.5, -3.3, 0, .8, "blue"); txt(u, ">5", 3.5, -3.3, 0, .8, "green"); }),
+  shell: () => solo(u => { const c = ["red", "green", "blue", "orange"]; [8, 3, 6, 9, 5, 1, 7, 2].forEach((k, i) => { tag(u, k, (i - 3.5) * 1.6, -1, 1.45, 1.45, c[i % 4]); if (i < 4) hop(u, (i - 3.5) * 1.6, (i + .5) * 1.6, .05, 1.2 + i * .5, c[i]); }); txt(u, "GAP=4", 0, -2.9, 0, .8, "alu"); }),
+  counting: () => solo(u => { const c = ["red", "green", "blue"]; [2, 0, 1, 2, 1, 2].forEach((k, i) => tag(u, k, (i - 2.5) * 1.6, 3, 1.4, 1.3, c[k])); [1, 2, 3].forEach((n, k) => { tag(u, "X" + n, (k - 1) * 3, 0, 2.2, 1.6, c[k], .8); txt(u, k, (k - 1) * 3 - 1.6, 0, 0, .55, "alu"); }); [0, 1, 1, 2, 2, 2].forEach((k, i) => tag(u, k, (i - 2.5) * 1.6, -3, 1.4, 1.3, c[k])); go(u, [[0, 2.1], [0, 1.1]], "alu", .08); go(u, [[0, -1.1], [0, -2.1]], "alu", .08); }),
+  // mạng máy tính
+  throughput: () => solo(u => { for (const y of [1, 4]) u.box("body", 13, .2, 1.2, 0, y, 0, .05); [-4.6, .4, 4.4].forEach((x, i) => travel(u, [[-6, 1.7 + i * .8, .1], [6, 1.7 + i * .8, .1]], (x + 6) / 12, p => mail(p, 1, "green"), 2)); u.box("dark", 12, 1, .5, 0, -1.4, 0, .1).box("green", 4.6, 1, .6, -3.7, -1.4, 0, .1); txt(u, "38", -3.7, -3, 0, 1.1, "green"); txt(u, "/ 100 MBPS", 2.2, -3, 0, .75, "alu"); }),
+  pop3: () => solo(u => { srv2(u, -5.2, 0, 1.2); mon(u, 5.2, -.6, 1.7, "green"); go(u, [[-3.4, 0], [3, 0]], "green", .1); range(3).forEach(i => mail(u, 1.3, "red", 3.6 + i * 1.6, 2.7)); u.box("dark", 1.8, 1.1, .1, -5.2, 3.2, 0, .05); cross(u, -5.2, 3.2, .7); travel(u, [[-3.4, 0, .5], [3, 0, .5]], .4, p => mail(p, 1.1, "red"), 2.2); }),
+  imap: () => solo(u => { srv2(u, 0, 1.4, 1.2); range(3).forEach(i => mail(u, 1.2, "red", (i - 1) * 1.5, 4.4)); [-1, 1].forEach(s => { mon(u, s * 5.4, -2, 1.5, "green"); range(3).forEach(i => mail(u, .75, "red", s * 5.4 + (i - 1) * .95, -4)); go(u, [[s * 1.8, .8], [s * 4, -.7]], "green", .08); go(u, [[s * 3.6, -1.2], [s * 1.4, .1]], "body", .08); }); }),
+  cookie: () => solo(u => { talk(u, "ID=7", ""); cookieDisc(u, 0, -.9, 1.3); cookieDisc(u, -5.6, 2.6, .8); }),
+  proxy: () => solo(u => { [2.8, 0, -2.8].forEach((y, i) => { mon(u, -6.8, y, .95); L2(u, [-5.6, y], [-1.6, 0]); travel(u, [[-5.6, y, .4], [-1.6, 0, .4]], i / 3, p => mail(p, .8), 2); }); u.box("green", 3.2, 3.8, .9, 0, 0, 0, .16).box("chip", 2.9, 3.5, .96, 0, 0, 0, .08); range(4).forEach(i => u.box(i ? "alu" : "glow", 1.9, .36, .06, 0, 1.05 - i * .7, .5, .04)); go(u, [[1.7, 0], [4.8, 0]], "green", .1); srv2(u, 6.6, 0, 1.1); }),
+  status: () => solo(u => talk(u, "GET /ABC", "404")),
+  mx: () => solo(u => { [["A", "93.5.7.2"], ["?", "MAIL.WEB.VN"]].forEach(([a, b], i) => { const y = 1 - i * 1.6, m = i ? "red" : "dark", k = i ? "glow" : "alu"; tag(u, a, -5.6, y, 2.2, 1.4, m, .7, k); tag(u, b, -.8, y, 7, 1.4, m, .7, k); }); txt(u, "WEB.VN", -3, 2.9, 0, .8, "milk"); go(u, [[2.9, -.6], [4.4, -.6]], "red", .1); srv2(u, 6.2, -.6, 1.1); mail(u, 1.5, "red", 6.2, 2.4); }),
+  rootDns: () => kit({ root: u => tag(u, ".", 0, 3.4, 2.4, 1.7, "body", 1.6), _rest: u => { [["COM", -4.6], ["VN", 0], ["ORG", 4.6]].forEach(([s, x], i) => { L2(u, [0, 2.5], [x, 1]); tag(u, s, x, .2, 3, 1.5, i === 1 ? "blue" : "dark", .7, i === 1 ? "glow" : "alu"); }); [["WEB.VN", -2.4], ["EDU.VN", 2.4]].forEach(([s, x], i) => { L2(u, [0, -.6], [x, -2.2]); tag(u, s, x, -3, 4.2, 1.5, i ? "dark" : "green", .7, i ? "alu" : "glow"); }); } }),
+  seqAck: () => kit({ _ends: u => { mon(u, -6.4, 0, 1.3); mon(u, 6.4, 0, 1.3); }, seq: u => [[100, 3], [200, -1]].forEach(([n, y]) => { tag(u, "SEQ " + n, 0, y + .95, 4.4, 1.1, "body", .6); go(u, [[-4.4, y], [4.4, y]], "body", .08); }), ack: u => [[200, 1], [300, -3]].forEach(([n, y]) => { tag(u, n, 0, y + .95, 4.4, 1.1, "green", .6); go(u, [[4.4, y], [-4.4, y]], "green", .08); }) }),
+  fast: () => ladder([["SEQ 200", true, "red", true], ["ACK 200", false, "orange"], ["ACK 200", false, "orange"], ["ACK 200", false, "orange"], ["SEQ 200", true, "green"]]),
+  gateway: () => kit({ _lan: u => { [2.8, 0, -2.8].forEach(y => { mon(u, -6.6, y, .95); L2(u, [-5.4, y], [.6, 0]); }); tag(u, "INTERNET", 7.4, 0, 4.6, 1.6, "dark", .6, "milk"); go(u, [[3.2, 0], [5, 0]], "alu", .1); }, gate: u => { hub3(u, 1.6, 0, 1.5, "green"); tag(u, "192.168.1.1", 1.6, 2.6, 5.4, 1.2, "green", .6); } }, { out: [0, 0, .4] }),
+  priv: () => solo(u => { house(u, -4.8, -.6, 1.7); ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"].forEach((s, i) => tag(u, s, 2.6, 2 - i * 2, 7.6, 1.5, "green", .66)); }),
+  bcAddr: () => solo(u => { octets(["192", "168", "1"], -4.5, "dark")(u); octets(["255"], 4.5, "red")(u); txt(u, "11111111", 4.5, -1.9, 0, .55, "red"); range(3).forEach(i => ball(u, "alu", .13, -3 + i * 3, -.6, 0)); }),
+  prefix: () => kit({ _ip: u => tag(u, "192.168.1.0", -2.2, 0, 7.4, 1.7, "body", .85), len: u => { tag(u, "/24", 3.6, 0, 3.4, 1.7, "green", 1); txt(u, "24 BIT", -3.2, -2.3, 0, .7, "green"); u.box("green", 5.6, .1, .1, -3.1, -1.4, 0); } }),
+  rip: () => solo(u => { range(4).forEach(i => { const x = -6 + i * 4; hub3(u, x, -1, 1.05, i ? "body" : "green"); tag(u, i, x, 1.8, 1.7, 1.5, i ? "blue" : "green", .85); if (i) { go(u, [[x - 2.9, -.75], [x - 1.15, -.75]], "blue", .07); go(u, [[x - 1.15, -1.25], [x - 2.9, -1.25]], "blue", .07); } }); txt(u, "10.0.0.0", -6, -3, 0, .6, "green"); }),
+  collisionDomain: () => domains(false), broadcastDomain: () => domains(true),
+  macTable: () => solo(u => { grid(u, [["MAC", "PORT"], ["3C:5A", 1], ["8F:20", 2], ["B4:11", 3]], 3.6, 1.2, i => i ? "body" : "blue"); swbox(u, 0, -3.9, 6); range(3).forEach(i => { const x = (i - 1) * 4.6; mon(u, x, -6.6, .95); L2(u, [x, -5.6], [(i - 1) * 2, -4.3]); }); }),
+  dmz: () => solo(u => { tag(u, "INTERNET", -8.4, 0, 4, 1.6, "dark", .55, "milk"); for (const x of [-4.6, 4.2]) u.box("red", .6, 5.6, 1.4, x, 0, 0, .08); frame(u, "green", -.2, 0, 6.6, 5.4); srv2(u, -1.7, 0, 1); srv2(u, 1.4, 0, 1); [1.5, -1.5].forEach(y => mon(u, 7, y, 1.1)); go(u, [[-6.3, 0], [-5, 0]], "alu", .09); go(u, [[5.6, 0], [4.6, 0]], "alu", .09); }),
+};
+const LEAN = [[8, 0, 3.6], [4, -2.6, 1.3], [9, 2.6, 1.3], [2, -4, -1], [6, -1.2, -1], [1, -5.2, -3.3]], LEANS = [[0, 1], [0, 2], [1, 3], [1, 4], [3, 5]]; // cây lệch trái
+
 /* ---------- Ngân hàng câu hỏi. Mỗi câu: [mô hình, bộ phận, tên, giải thích, tên tiếng Anh, giải thích tiếng Anh] ---------- */
-const MAKE = { pc: computer, inside, system, datapath, adder,
+const MAKE = { ...MORE, pc: computer, inside, system, datapath, adder,
   tree, bst, avl, redBlack, btree, heap, hash, graph, list, stack, array,
   lan, media, osi, shake,
   // phần mở rộng: hệ thống máy tính
   disk: diskParts, byte, binary, hexa, twos, overflow, float, ascii, little: () => endian(false), big: () => endian(true), shiftL: () => shiftBits(true), shiftR: () => shiftBits(false),
   not: () => oneGate("not"), nand: () => oneGate("nand"), nor: () => oneGate("nor"), xnor: () => oneGate("xnor"), truth, karnaugh, half: halfAdder, decoder, flipflop,
-  rtype: rType, itype: iType, jtype: jType, risc: () => isa(true), cisc: () => isa(false), x86, chain: toolchain, steps: stage5, pipeline, sp: spPointer, ra: returnAddr, segments,
+  rtype: rType, itype: iType, btype: bType, risc: () => isa(true), cisc: () => isa(false), x86, chain: toolchain, steps: stage5, pipeline, sp: spPointer, ra: returnAddr, segments,
   pyramid, hit: () => cacheTry(true), miss: () => cacheTry(false), direct: directMap, address: addrFields, irq: () => ioWay("irq"), poll: () => ioWay("poll"), dma: () => ioWay("dma"),
   // phần mở rộng: cấu trúc dữ liệu và giải thuật
   array2: indexes, grid2: grid2d, doubly, circular, push: () => stackOp(true), pop: () => stackOp(false), queue, priority, perfect, complete, full: fullTree,
@@ -1354,6 +1487,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "graphics card", "Thousands of small cores that do many similar calculations at once, such as coloring pixels."],
       ["pc", "rom", "ROM", "Bộ nhớ chỉ đọc, mất điện vẫn còn. Giữ chương trình chạy đầu tiên khi bật máy.",
         "ROM", "Read-only memory that survives power loss. It holds the first program that runs at power-on."],
+      ["transistor", "all", "transistor", "Công tắc điện tí hon, dòng nhỏ ở chân B đóng mở dòng lớn giữa C và E. Một con chip chứa hàng tỉ cái.",
+        "transistor", "A tiny electric switch: a small current at B controls a large one between C and E. One chip holds billions."],
+      ["moore", "all", "định luật Moore", "Gordon Moore nhận xét số transistor trên một con chip tăng gấp đôi sau khoảng 2 năm. Hàng số dưới là số năm.",
+        "Moore's law", "Gordon Moore observed that the transistors on a chip double about every 2 years. The bottom row counts years."],
       ["disk", "track", "track", "Một vòng tròn dữ liệu trên mặt đĩa từ, còn gọi là rãnh. Giống một làn chạy trên sân vận động.",
         "track", "One ring of data on a disk surface. Like one lane of a running track."],
       ["disk", "sector", "sector", "Một đoạn ngắn của track, là đơn vị đọc ghi nhỏ nhất của đĩa, thường 512 byte hoặc 4 KB.",
@@ -1364,6 +1501,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "input device", "Brings data in, such as a keyboard and mouse."],
       ["system", "output", "thiết bị ra", "Đưa kết quả ra ngoài, như màn hình và máy in.",
         "output device", "Shows results, such as a monitor or printer."],
+      ["neumann", "all", "kiến trúc von Neumann", "Lệnh và dữ liệu nằm chung một bộ nhớ, CPU lấy ra lần lượt để chạy. Máy tính ngày nay vẫn theo ý tưởng này.",
+        "von Neumann architecture", "Instructions and data share one memory, and the CPU fetches them in turn. Computers still follow this idea."],
     ]],
     ["Biểu diễn dữ liệu", "Data representation", [
       ["byte", "bit", "bit", "Đơn vị nhỏ nhất, chỉ là 0 hoặc 1. Giống công tắc đèn. Tám bit ghép thành một byte.",
@@ -1372,8 +1511,16 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "binary", "A number system with only 0 and 1. Each place is worth twice the one to its right: 1101 is 8 + 4 + 1 = 13."],
       ["hexa", "all", "thập lục phân", "Hệ 16, dùng 0 đến 9 rồi A đến F. Cứ 4 bit gọn lại thành một chữ số.",
         "hexadecimal", "Base 16, using 0 to 9 then A to F. Every 4 bits shrink to one digit."],
+      ["signMag", "all", "dấu lượng", "Bit đầu là dấu, các bit sau là độ lớn. Dễ đọc nhưng có tới hai số 0 là +0 và -0.",
+        "sign-magnitude", "The first bit is the sign and the rest is the size. Easy to read, but it has two zeros: +0 and -0."],
+      ["ones", "all", "bù một", "Muốn đổi dấu thì đảo hết các bit. Cách này cũng có hai số 0.",
+        "one's complement", "Flip every bit to change the sign. This also has two zeros."],
       ["twos", "all", "bù hai", "Cách ghi số âm: đảo hết các bit rồi cộng 1. Nhờ vậy phép trừ dùng luôn được bộ cộng.",
         "two's complement", "How negative numbers are stored: flip every bit, then add 1. Subtraction can then reuse the adder."],
+      ["biased", "all", "số quá K", "Lưu số thật cộng thêm K, lúc đọc thì trừ K ra. Phần mũ của số thực 32 bit dùng K = 127.",
+        "biased notation", "Store the real value plus K, and subtract K when reading. The exponent of a 32-bit float uses K = 127."],
+      ["signx", "all", "mở rộng dấu", "Muốn kéo dài số bù hai thì chép bit dấu vào các ô mới, giá trị vẫn giữ nguyên. Ở đây cả hai đều là -6.",
+        "sign extension", "To widen a two's complement number, copy the sign bit into the new places. Both rows here are -6."],
       ["overflow", "all", "tràn số", "Kết quả vượt quá số bit cho phép. Với 8 bit có dấu, 127 + 1 lại ra -128, như đồng hồ cây số quay vòng.",
         "overflow", "The result does not fit in the available bits. In signed 8-bit, 127 + 1 becomes -128, like an odometer rolling over."],
       ["float", "all", "dấu phẩy động", "Cách lưu số thực theo chuẩn IEEE 754, giống viết khoa học 1,23 x 10^5. Hình là kiểu float 32 bit.",
@@ -1384,6 +1531,12 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "exponent", "8 bits that say how far the point moves. A float stores this value plus 127."],
       ["float", "frac", "phần định trị", "23 bit giữ các chữ số sau dấu phẩy. Số 1 đứng trước được hiểu ngầm nên không cần lưu.",
         "fraction", "23 bits holding the digits after the point. The leading 1 is implied, so it is not stored."],
+      ["denorm", "all", "số phi chuẩn", "Phần mũ toàn bit 0 còn phần định trị khác 0. Dùng cho những số rất gần 0, không có số 1 ngầm ở đầu.",
+        "denormalized number", "The exponent is all 0s and the fraction is not 0. Used for numbers very close to 0, with no hidden leading 1."],
+      ["inf", "all", "vô cực", "Phần mũ toàn bit 1 và phần định trị bằng 0. Ví dụ: lấy 1.0 chia cho 0.0.",
+        "infinity", "The exponent is all 1s and the fraction is 0. Example: 1.0 divided by 0.0."],
+      ["nan", "all", "NaN", "Phần mũ toàn bit 1 còn phần định trị khác 0, nghĩa là không phải một con số. Ví dụ: 0.0 chia cho 0.0.",
+        "NaN", "The exponent is all 1s and the fraction is not 0, meaning not a number. Example: 0.0 divided by 0.0."],
       ["little", "all", "little endian", "Byte thấp nhất nằm ở địa chỉ nhỏ nhất, nên số hex 12345678 nằm trong bộ nhớ thành 78 56 34 12. Máy x86 dùng cách này.",
         "little endian", "The lowest byte goes to the lowest address, so hex 12345678 sits in memory as 78 56 34 12. Used by x86."],
       ["big", "all", "big endian", "Byte cao nhất nằm ở địa chỉ nhỏ nhất, đọc xuôi như viết trên giấy. Dữ liệu gửi qua mạng dùng cách này.",
@@ -1392,6 +1545,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "left shift", "Moves every bit one place left and adds a 0 on the right. Each shift doubles the number, unless it overflows."],
       ["shiftR", "all", "dịch phải", "Đẩy mọi bit sang phải một ô và thêm 0 vào bên trái. Với số không dấu, mỗi lần dịch là chia đôi.",
         "right shift", "Moves every bit one place right and adds a 0 on the left. For unsigned numbers each shift halves the value."],
+      ["sar", "all", "dịch phải số học", "Dịch sang phải nhưng chép lại bit dấu vào ô trống, nên số âm vẫn là số âm. Ở đây -24 thành -12.",
+        "arithmetic shift right", "Shifts right but copies the sign bit into the gap, so negatives stay negative. Here -24 becomes -12."],
+      ["booth", "all", "thuật toán Booth", "Nhân hai số có dấu. Nhìn hai bit đỏ: 10 thì trừ M, 01 thì cộng M, rồi dịch phải số học. Kết quả nằm ở A và Q, ở đây 3 x 6 = 18.",
+        "Booth's algorithm", "Multiplies signed numbers. Look at the two red bits: 10 subtracts M, 01 adds M, then shift right. The answer ends up in A and Q, here 3 x 6 = 18."],
       ["ascii", "all", "mã ASCII", "Bảng gán mỗi ký tự một con số để máy lưu được chữ. Chữ A là 65, chữ B là 66.",
         "ASCII code", "A table that gives each character a number so computers can store text. A is 65, B is 66."],
     ]],
@@ -1420,28 +1577,42 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "full adder", "Adds two bits plus a carry. Chain 32 of them to add 32-bit numbers."],
       ["decoder", "all", "bộ giải mã", "Nhận n bit và bật đúng một trong 2^n ngõ ra. Vào 10 thì ngõ số 2 sáng, như bấm số tầng thang máy.",
         "decoder", "Takes n bits and turns on exactly one of 2^n outputs. Input 10 lights output 2, like an elevator button."],
+      ["encoder", "all", "bộ mã hóa", "Ngược với bộ giải mã: có 2^n ngõ vào, ngõ nào bật thì ra số thứ tự của nó bằng n bit.",
+        "encoder", "The reverse of a decoder: 2^n inputs, and the number of the active one comes out as n bits."],
       ["datapath", "mux", "bộ dồn kênh", "Còn gọi là MUX, chọn một trong nhiều ngõ vào để đưa ra.",
         "multiplexer", "Also called a MUX. It picks one of several inputs to pass on."],
+      ["demux", "all", "bộ phân kênh", "Còn gọi là DEMUX, đưa một ngõ vào tới đúng một trong nhiều ngõ ra do các bit chọn quyết định.",
+        "demultiplexer", "Also called a DEMUX. It sends one input to the one output picked by the select bits."],
       ["flipflop", "all", "flip-flop", "Mạch nhớ được 1 bit, chỉ đổi giá trị theo nhịp đồng hồ. Ghép 32 cái thành một thanh ghi 32 bit.",
         "flip-flop", "A circuit that remembers 1 bit and changes only on a clock edge. 32 of them make a 32-bit register."],
     ]],
     ["Lệnh máy", "Machine instructions", [
-      ["rtype", "all", "lệnh kiểu R", "Khuôn lệnh MIPS chỉ dùng thanh ghi, như add, sub, and. Hình là lệnh add $t0, $s1, $s2.",
-        "R-type instruction", "The MIPS format that uses only registers, such as add, sub and and. Shown: add $t0, $s1, $s2."],
-      ["rtype", "op", "opcode", "6 bit đầu cho biết đây là loại lệnh gì. Mọi lệnh kiểu R đều có giá trị 0 ở đây.",
-        "opcode", "The first 6 bits say what kind of instruction this is. Every R-type instruction has 0 here."],
-      ["rtype", "shamt", "shamt", "5 bit ghi số vị trí cần dịch, chỉ dùng cho lệnh dịch bit như sll và srl.",
-        "shamt", "5 bits holding the shift amount, used only by shifts such as sll and srl."],
-      ["rtype", "funct", "funct", "6 bit cuối của lệnh kiểu R, chọn phép toán cụ thể. 100000 là add, 100010 là sub.",
-        "funct", "The last 6 bits of an R-type instruction. They pick the operation: 100000 is add, 100010 is sub."],
-      ["itype", "all", "lệnh kiểu I", "Khuôn lệnh MIPS có sẵn một số 16 bit bên trong, như addi, lw, sw, beq. Hình là addi $t0, $s1, 5.",
-        "I-type instruction", "The MIPS format with a 16-bit number inside, such as addi, lw, sw and beq. Shown: addi $t0, $s1, 5."],
+      ["rtype", "all", "lệnh kiểu R", "Khuôn lệnh LEGv8 chỉ dùng thanh ghi, như ADD, SUB, ORR. Hình là lệnh ADD X9, X20, X21.",
+        "R-type instruction", "The LEGv8 format that uses only registers, such as ADD, SUB and ORR. Shown: ADD X9, X20, X21."],
+      ["rtype", "op", "opcode", "Các bit đầu cho biết đây là lệnh gì. Ở lệnh kiểu R của LEGv8 nó dài 11 bit, 10001011000 là ADD.",
+        "opcode", "The leading bits say which instruction this is. In LEGv8 R-type it has 11 bits, and 10001011000 is ADD."],
+      ["rtype", "shamt", "shamt", "6 bit ghi số vị trí cần dịch, chỉ dùng cho lệnh dịch bit như LSL và LSR.",
+        "shamt", "6 bits holding the shift amount, used only by shifts such as LSL and LSR."],
+      ["rtype", "rd", "thanh ghi đích", "5 bit cuối, cho biết kết quả ghi vào thanh ghi nào. 01001 là X9.",
+        "destination register", "The last 5 bits say which register receives the result. 01001 is X9."],
+      ["itype", "all", "lệnh kiểu I", "Khuôn lệnh LEGv8 có sẵn một số 12 bit bên trong, như ADDI, SUBI. Hình là ADDI X9, X20, #5.",
+        "I-type instruction", "The LEGv8 format with a 12-bit number inside, such as ADDI and SUBI. Shown: ADDI X9, X20, #5."],
       ["itype", "imm", "hằng số tức thời", "Con số nằm ngay trong lệnh nên không phải đi lấy ở bộ nhớ. Ở đây là số 5.",
         "immediate", "A number stored inside the instruction, so there is no trip to memory. Here it is 5."],
-      ["jtype", "all", "lệnh kiểu J", "Khuôn lệnh MIPS để nhảy đi xa, như j và jal. Có tới 26 bit cho địa chỉ đích.",
-        "J-type instruction", "The MIPS format for long jumps, such as j and jal. It has 26 bits for the target address."],
-      ["risc", "all", "RISC", "Tập lệnh ít và đơn giản, các lệnh thường dài bằng nhau nên dễ chạy nhanh. Trong hình, lệnh MIPS nào cũng 4 byte. ARM và RISC-V cũng thuộc nhóm này.",
-        "RISC", "A small set of simple instructions, usually of equal length, easy to run fast. Here every MIPS instruction is 4 bytes. ARM and RISC-V are RISC too."],
+      ["dtype", "all", "lệnh kiểu D", "Khuôn lệnh LEGv8 để đọc ghi bộ nhớ, như LDUR và STUR. Hình là LDUR X9, [X22, #8].",
+        "D-type instruction", "The LEGv8 format for reading and writing memory, such as LDUR and STUR. Shown: LDUR X9, [X22, #8]."],
+      ["btype", "all", "lệnh kiểu B", "Khuôn lệnh LEGv8 để nhảy đi xa, như B và BL. 26 bit ghi số lệnh cần nhảy qua, tính từ lệnh hiện tại.",
+        "B-type instruction", "The LEGv8 format for long jumps, such as B and BL. 26 bits hold how many instructions to jump from here."],
+      ["cbtype", "all", "lệnh kiểu CB", "Khuôn lệnh LEGv8 để nhảy khi thỏa điều kiện, như CBZ và CBNZ. Hình là CBZ X0 nhảy tới 4 lệnh.",
+        "CB-type instruction", "The LEGv8 format for conditional branches, such as CBZ and CBNZ. Shown: CBZ X0, jumping 4 instructions ahead."],
+      ["ldur", "all", "LDUR", "Chép dữ liệu từ bộ nhớ vào thanh ghi. Mỗi phần tử 64 bit cách nhau 8 byte nên A[2] nằm ở #16.",
+        "LDUR", "Copies data from memory into a register. 64-bit elements are 8 bytes apart, so A[2] sits at #16."],
+      ["stur", "all", "STUR", "Chép dữ liệu từ thanh ghi ra bộ nhớ, ngược chiều với LDUR.",
+        "STUR", "Copies data from a register out to memory, the opposite of LDUR."],
+      ["xzr", "all", "XZR", "Thanh ghi X31 của LEGv8, đọc lúc nào cũng ra 0, ghi gì vào cũng bị bỏ qua. Nhờ nó mà chép thanh ghi chỉ cần một lệnh ORR.",
+        "XZR", "Register 31 in LEGv8. It always reads as 0 and ignores writes. With it, one ORR copies a register."],
+      ["risc", "all", "RISC", "Tập lệnh ít và đơn giản, các lệnh thường dài bằng nhau nên dễ chạy nhanh. Trong hình, lệnh LEGv8 nào cũng 4 byte. ARM, MIPS và RISC-V đều thuộc nhóm này.",
+        "RISC", "A small set of simple instructions, usually of equal length, easy to run fast. Here every LEGv8 instruction is 4 bytes. ARM, MIPS and RISC-V are all RISC."],
       ["cisc", "all", "CISC", "Tập lệnh nhiều và phức tạp, lệnh dài ngắn khác nhau. Trong hình, lệnh x86 dài từ 1 tới 6 byte, và một lệnh ADD vừa đọc, vừa cộng, vừa ghi bộ nhớ.",
         "CISC", "A large set of complex instructions of varying length. These x86 instructions take 1 to 6 bytes, and one ADD reads memory, adds and writes back."],
       ["x86", "rax", "RAX", "Thanh ghi 64 bit của x86-64. Các thanh ghi nhỏ hơn bên dưới nằm lồng trong nó.",
@@ -1452,14 +1623,16 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "AX", "The low 16 bits of EAX, split again into AH and AL."],
       ["x86", "al", "AL", "8 bit thấp nhất của AX, vừa đúng một byte.",
         "AL", "The lowest 8 bits of AX, exactly one byte."],
+      ["segregs", "all", "thanh ghi đoạn", "Trên x86, CS chỉ tới đoạn mã lệnh, DS tới đoạn dữ liệu, SS tới đoạn ngăn xếp.",
+        "segment register", "On x86, CS points to the code segment, DS to the data segment and SS to the stack segment."],
     ]],
     ["Từ mã nguồn tới lúc chạy", "From source code to running", [
       ["chain", "comp", "trình biên dịch", "Đổi mã C hoặc C++ thành hợp ngữ. Giống người dịch cả cuốn sách trước khi đưa cho người đọc.",
         "compiler", "Turns C or C++ code into assembly. Like translating a whole book before anyone reads it."],
       ["chain", "asm", "hợp ngữ", "Ngôn ngữ gần máy nhất mà người còn đọc được, thường mỗi dòng ứng với một lệnh máy.",
         "assembly language", "The closest language to the machine that people can still read. Usually one line per machine instruction."],
-      ["chain", "assem", "trình hợp dịch", "Đổi hợp ngữ thành mã máy. MARS làm việc này khi bạn bấm Assemble.",
-        "assembler", "Turns assembly into machine code. MARS does this when you press Assemble."],
+      ["chain", "assem", "trình hợp dịch", "Đổi từng dòng hợp ngữ thành mã máy, ví dụ ADD X11 thành một dãy 32 bit.",
+        "assembler", "Turns each line of assembly into machine code, for example ADD X11 into 32 bits."],
       ["chain", "obj", "mã máy", "Các dãy bit mà CPU hiểu được trực tiếp.",
         "machine code", "Strings of bits that the CPU understands directly."],
       ["chain", "link", "trình liên kết", "Ghép mã máy của bạn với thư viện thành một file chạy được. Giống đóng các chương lại thành một cuốn sách.",
@@ -1474,36 +1647,36 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "data segment", "Holds global and static variables for the whole run."],
       ["segments", "text", "vùng mã lệnh", "Chứa các lệnh máy của chương trình, thường chỉ được đọc.",
         "text segment", "Holds the program's machine instructions, usually read-only."],
-      ["sp", "all", "con trỏ ngăn xếp", "Thanh ghi $sp, luôn chỉ vào đỉnh ngăn xếp. Ngăn xếp mọc xuống nên thêm phần tử thì $sp giảm.",
-        "stack pointer", "The $sp register always points to the top of the stack. The stack grows down, so pushing lowers $sp."],
-      ["ra", "all", "địa chỉ trả về", "Lệnh jal cất chỗ cần quay lại vào $ra, hết hàm thì jr $ra nhảy về đó. Giống kẹp dấu trang trước khi lật đi.",
-        "return address", "jal saves where to come back in $ra, and jr $ra jumps back. Like leaving a bookmark."],
+      ["sp", "all", "con trỏ ngăn xếp", "Thanh ghi SP, luôn chỉ vào đỉnh ngăn xếp. Ngăn xếp mọc xuống nên muốn cất thêm thì trừ SP, xong thì cộng trả lại.",
+        "stack pointer", "The SP register always points to the top of the stack. The stack grows down, so subtract from SP to store and add back when done."],
+      ["ra", "all", "địa chỉ trả về", "Lệnh BL cất chỗ cần quay lại vào thanh ghi LR (X30), hết hàm thì BR LR nhảy về đó. Hàm gọi tiếp hàm khác phải cất LR vào ngăn xếp.",
+        "return address", "BL saves where to come back in LR (X30), and BR LR jumps back. A function that calls another must keep LR on the stack."],
     ]],
     ["Bên trong CPU", "Inside the CPU", [
       ["inside", "alu", "ALU", "Khối số học và logic, thực hiện phép tính và phép so sánh.",
         "ALU", "Arithmetic and logic unit. It does the calculations and comparisons."],
       ["inside", "cu", "khối điều khiển", "Giải mã lệnh rồi phát tín hiệu điều khiển các khối khác.",
         "control unit", "Decodes instructions and sends control signals to the other units."],
-      ["inside", "regs", "tập thanh ghi", "Các ô nhớ nhỏ và nhanh nhất, nằm ngay trong CPU. MIPS có 32 thanh ghi.",
-        "register file", "The smallest and fastest storage, right inside the CPU. MIPS has 32 registers."],
+      ["inside", "regs", "tập thanh ghi", "Các ô nhớ nhỏ và nhanh nhất, nằm ngay trong CPU. LEGv8 có 32 thanh ghi 64 bit.",
+        "register file", "The smallest and fastest storage, right inside the CPU. LEGv8 has 32 registers of 64 bits."],
       ["inside", "clk", "xung nhịp", "Tín hiệu lên xuống đều đặn để mọi khối chạy cùng nhịp, như nhạc trưởng gõ nhịp. 3 GHz là 3 tỉ nhịp mỗi giây.",
         "clock", "A steady up-and-down signal that keeps every unit in step, like a conductor. 3 GHz means 3 billion beats a second."],
       ["inside", "ir", "thanh ghi lệnh", "Giữ lệnh vừa lấy về trong lúc nó được giải mã và thực thi.",
         "instruction register", "Holds the instruction just fetched while it is decoded and run."],
-      ["datapath", "pc", "bộ đếm chương trình", "Thanh ghi PC, giữ địa chỉ của lệnh. Mỗi lệnh MIPS dài 4 byte nên chạy xong một lệnh thường cộng thêm 4.",
-        "program counter", "The PC register holds the instruction address. MIPS instructions are 4 bytes, so it usually adds 4."],
+      ["datapath", "pc", "bộ đếm chương trình", "Thanh ghi PC, giữ địa chỉ của lệnh. Mỗi lệnh LEGv8 dài 4 byte nên chạy xong một lệnh thường cộng thêm 4.",
+        "program counter", "The PC register holds the instruction address. LEGv8 instructions are 4 bytes, so it usually adds 4."],
       ["datapath", "imem", "bộ nhớ lệnh", "Nhận địa chỉ từ PC và đưa ra lệnh 32 bit.",
         "instruction memory", "Takes the address from the PC and returns a 32-bit instruction."],
-      ["datapath", "dmem", "bộ nhớ dữ liệu", "Nơi lệnh lw đọc ra và lệnh sw ghi vào.",
-        "data memory", "Where lw reads from and sw writes to."],
+      ["datapath", "dmem", "bộ nhớ dữ liệu", "Nơi lệnh LDUR đọc ra và lệnh STUR ghi vào.",
+        "data memory", "Where LDUR reads from and STUR writes to."],
       ["steps", "fetch", "nạp lệnh", "Bước 1 (IF): lấy lệnh ở địa chỉ mà PC đang chỉ. Giống mở sách nấu ăn đọc bước kế tiếp.",
         "instruction fetch", "Step 1 (IF): read the instruction the PC points to. Like reading the next line of a recipe."],
       ["steps", "decode", "giải mã lệnh", "Bước 2 (ID): hiểu xem lệnh muốn gì và đọc các thanh ghi cần dùng.",
         "instruction decode", "Step 2 (ID): work out what the instruction wants and read its registers."],
-      ["steps", "exec", "thực thi", "Bước 3 (EX): ALU tính kết quả, hoặc tính địa chỉ cho lw và sw.",
-        "execute", "Step 3 (EX): the ALU computes the result, or the address for lw and sw."],
-      ["steps", "mem", "truy cập bộ nhớ", "Bước 4 (MEM): đọc hoặc ghi bộ nhớ dữ liệu. Chỉ các lệnh như lw và sw cần tới.",
-        "memory access", "Step 4 (MEM): read or write data memory. Only instructions such as lw and sw need it."],
+      ["steps", "exec", "thực thi", "Bước 3 (EX): ALU tính kết quả, hoặc tính địa chỉ cho LDUR và STUR.",
+        "execute", "Step 3 (EX): the ALU computes the result, or the address for LDUR and STUR."],
+      ["steps", "mem", "truy cập bộ nhớ", "Bước 4 (MEM): đọc hoặc ghi bộ nhớ dữ liệu. Chỉ các lệnh như LDUR và STUR cần tới.",
+        "memory access", "Step 4 (MEM): read or write data memory. Only instructions such as LDUR and STUR need it."],
       ["steps", "wb", "ghi kết quả", "Bước 5 (WB): ghi kết quả trở lại thanh ghi.",
         "write back", "Step 5 (WB): put the result back into a register."],
       ["pipeline", "all", "pipeline", "Kỹ thuật đường ống: lệnh sau bắt đầu khi lệnh trước chưa xong. Giống giặt mẻ hai trong lúc mẻ một đang sấy.",
@@ -1520,12 +1693,22 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "cache miss", "The cache lacks the data, so it must come from RAM, much slower. Like going to the store for milk."],
       ["direct", "all", "ánh xạ trực tiếp", "Mỗi khối nhớ chỉ được vào đúng một dòng cache: lấy số khối chia cho số dòng rồi lấy dư. Khối cùng màu tranh nhau một dòng.",
         "direct mapping", "Each memory block fits only one cache line: block number modulo the number of lines. Blocks of one color compete."],
+      ["setAssoc", "all", "ánh xạ kết hợp theo tập", "Mỗi khối chỉ vào được một tập, nhưng trong tập thì nằm dòng nào cũng được. Ở đây mỗi tập có 2 dòng, gọi là 2-way.",
+        "set associative mapping", "Each block belongs to one set but may use any line inside it. Here each set has 2 lines, so it is 2-way."],
+      ["fullAssoc", "all", "ánh xạ kết hợp toàn phần", "Khối nhớ nằm ở dòng cache nào cũng được, nên lúc tìm phải so tag với mọi dòng.",
+        "fully associative mapping", "A block may sit in any cache line, so a lookup compares the tag with every line."],
       ["address", "tag", "tag", "Phần địa chỉ đem so với nhãn đã lưu trong dòng cache, để biết có đúng khối cần tìm không.",
         "tag", "The part of the address compared with the label stored in the cache line, to check it is the right block."],
       ["address", "index", "index", "Phần địa chỉ chọn dòng cache cần xem. Giống số tầng trong một địa chỉ căn hộ.",
         "index", "The part of the address that picks the cache line. Like the floor in an apartment number."],
       ["address", "offset", "offset", "Phần địa chỉ chọn đúng byte bên trong khối.",
         "offset", "The part of the address that picks the byte inside the block."],
+      ["fifo", "all", "FIFO", "Cache đầy thì bỏ khối vào sớm nhất, dù nó có đang được dùng nhiều hay không.",
+        "FIFO", "When the cache is full, the block that arrived first goes out, however often it is used."],
+      ["lru", "all", "LRU", "Cache đầy thì bỏ khối lâu nhất chưa được đụng tới. Giống dọn tủ, bỏ món lâu rồi không mặc.",
+        "LRU", "When the cache is full, the block unused for the longest time goes out. Like clearing out clothes you stopped wearing."],
+      ["lfu", "all", "LFU", "Cache đầy thì bỏ khối được dùng ít lần nhất.",
+        "LFU", "When the cache is full, the block used the fewest times goes out."],
     ]],
     ["Bus và vào ra", "Buses and I/O", [
       ["system", "addr", "bus địa chỉ", "Mang địa chỉ từ CPU tới bộ nhớ hoặc cổng vào ra, đi một chiều.",
@@ -1566,6 +1749,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "push", "Places an item on top of the stack in O(1)."],
       ["pop", "all", "pop", "Lấy phần tử trên đỉnh ngăn xếp ra, mất O(1). Nút Undo hoạt động như vậy.",
         "pop", "Removes the item on top of the stack in O(1). This is how Undo works."],
+      ["infix", "all", "trung tố", "Cách viết quen thuộc: dấu phép tính nằm giữa hai số. Cần dấu ngoặc để biết tính gì trước.",
+        "infix notation", "The familiar way: the operator sits between its operands. Parentheses decide what comes first."],
+      ["postfix", "all", "hậu tố", "Dấu phép tính đứng sau hai số của nó, không cần dấu ngoặc. Máy tính ra kết quả chỉ bằng một ngăn xếp.",
+        "postfix notation", "The operator follows its operands, with no parentheses. One stack is enough to evaluate it."],
       ["queue", "all", "hàng đợi", "Vào trước ra trước, như xếp hàng mua trà sữa.",
         "queue", "First in, first out, like a line at a coffee shop."],
       ["priority", "all", "hàng đợi ưu tiên", "Phần tử ưu tiên cao nhất ra trước, dù đến sau. Giống phòng cấp cứu. Thường cài bằng heap.",
@@ -1580,6 +1767,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "leaf node", "A node with no children."],
       ["tree", "left", "cây con trái", "Nhánh bắt đầu từ con bên trái của một nút.",
         "left subtree", "The branch that starts at a node's left child."],
+      ["height", "all", "chiều cao cây", "Số mức từ gốc tới lá sâu nhất, ở đây là 4. Có sách đếm theo cạnh nên ít hơn 1.",
+        "tree height", "The number of levels from the root to the deepest leaf, here 4. Some books count edges, giving one less."],
       ["perfect", "all", "cây hoàn hảo", "Mức nào cũng kín chỗ: 1, 2, 4 nút và cứ thế gấp đôi. Cao h mức thì có 2^h - 1 nút.",
         "perfect tree", "Every level is completely filled: 1, 2, 4 nodes and so on, doubling. With h levels it has 2^h - 1 nodes."],
       ["complete", "all", "cây hoàn chỉnh", "Các mức đều kín, riêng mức cuối được lấp dần từ trái sang, vòng xám là chỗ còn trống. Heap luôn có dạng này nên cất gọn trong mảng.",
@@ -1596,8 +1785,14 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "level order traversal", "Visit level by level from the top, left to right. Implemented with a queue."],
       ["bst", "all", "cây nhị phân tìm kiếm", "Khóa bên trái nhỏ hơn nút, khóa bên phải lớn hơn nút.",
         "binary search tree", "Smaller keys go left of a node, larger keys go right."],
+      ["degen", "all", "cây suy biến", "Thêm khóa đã xếp sẵn vào cây tìm kiếm thì cây kéo dài như danh sách, tìm kiếm chậm thành O(n).",
+        "degenerate tree", "Insert sorted keys into a search tree and it stretches into a list, so searching drops to O(n)."],
+      ["successor", "all", "nút thế mạng", "Xóa nút có hai con thì lấy một nút khác thế chỗ. Ở đây là nút nhỏ nhất bên cây con phải.",
+        "inorder successor", "To delete a node with two children, another node takes its place. Here it is the smallest in the right subtree."],
       ["avl", "all", "cây AVL", "Cây tìm kiếm tự cân bằng. Số cạnh mỗi nút là chiều cao nhánh trái trừ nhánh phải, chỉ được là -1, 0 hoặc 1.",
         "AVL tree", "A self-balancing search tree. The number by each node is left height minus right height: only -1, 0 or 1."],
+      ["balance", "bf", "hệ số cân bằng", "Chiều cao nhánh trái trừ nhánh phải của từng nút. Nút màu đỏ bằng 2 nên cây AVL phải xoay lại.",
+        "balance factor", "Left height minus right height at each node. The red one is 2, so an AVL tree must rotate."],
       ["rotL", "all", "xoay trái", "Cây lệch phải thì kéo nút con phải lên làm gốc. AVL và cây đỏ đen dùng để cân bằng lại.",
         "left rotation", "When the right side is too deep, the right child moves up to be the root. Used by AVL and red-black trees."],
       ["rotR", "all", "xoay phải", "Cây lệch trái thì kéo nút con trái lên làm gốc.",
@@ -1612,8 +1807,12 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "2-3-4 tree", "Each node holds 1 to 3 keys, so inner nodes have 2, 3 or 4 children. A close relative of the red-black tree."],
       ["btree", "all", "cây B", "Mỗi nút chứa nhiều khóa và nhiều con, hay dùng cho dữ liệu trên đĩa.",
         "B-tree", "Each node holds many keys and children. Common for data stored on disk."],
-      ["heap", "all", "heap", "Nút cha luôn lớn hơn hoặc bằng nút con nên số lớn nhất nằm ở gốc. Đây là max heap, min heap thì ngược lại.",
-        "heap", "Every parent is at least as large as its children, so the maximum sits at the root. This is a max heap; a min heap is the reverse."],
+      ["heap", "all", "max-heap", "Nút cha luôn lớn hơn hoặc bằng nút con nên số lớn nhất nằm ở gốc. Cất gọn trong mảng: con của ô i là 2i + 1 và 2i + 2.",
+        "max-heap", "Every parent is at least as large as its children, so the maximum sits at the root. It fits in an array: the children of i are 2i + 1 and 2i + 2."],
+      ["minheap", "all", "min-heap", "Nút cha luôn nhỏ hơn hoặc bằng nút con nên số nhỏ nhất nằm ở gốc. Dijkstra và Prim hay dùng nó làm hàng đợi ưu tiên.",
+        "min-heap", "Every parent is at most as large as its children, so the minimum sits at the root. Dijkstra and Prim use it as a priority queue."],
+      ["heapify", "all", "vun đống", "Nút sai chỗ được đổi với con lớn hơn, cứ thế chìm xuống tới khi đúng luật heap. Mỗi lần mất O(log n).",
+        "heapify", "A misplaced node swaps with its larger child and sinks until the heap rule holds. Each time takes O(log n)."],
     ]],
     ["Bảng băm", "Hash tables", [
       ["hash", "all", "bảng băm", "Hàm băm đổi khóa thành số ô. Ở đây lấy khóa chia 7 rồi lấy phần dư.",
@@ -1624,6 +1823,12 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "hash function", "Turns a key into a slot number. Here 25 modulo 7 is 4, so it goes to slot 4."],
       ["probe", "all", "dò tuyến tính", "Ô đã có chủ thì thử ô kế tiếp cho tới khi gặp ô trống. Giống đi tìm chỗ đậu xe.",
         "linear probing", "If the slot is taken, try the next one until an empty slot appears. Like looking for a parking spot."],
+      ["quad", "all", "dò bậc hai", "Ô đã có chủ thì thử các ô cách 1, 4, 9 và cứ thế theo bình phương. Đỡ dồn cục hơn dò tuyến tính.",
+        "quadratic probing", "If the slot is taken, try slots 1, 4, 9 away and so on by squares. Less clumping than linear probing."],
+      ["double", "all", "băm kép", "Dùng hàm băm thứ hai để tính bước nhảy, nên các khóa đụng nhau vẫn đi những đường khác nhau. Ở đây khóa 21 nhảy mỗi lần 2 ô.",
+        "double hashing", "A second hash function sets the step, so colliding keys still take different paths. Here key 21 jumps 2 slots at a time."],
+      ["load", "all", "hệ số tải", "Số khóa chia cho số ô. Càng gần 1 càng dễ đụng độ, nên quá mức thì người ta nới bảng.",
+        "load factor", "Keys divided by slots. Closer to 1 means more collisions, so tables grow when it gets too high."],
     ]],
     ["Đồ thị", "Graphs", [
       ["graph", "all", "đồ thị", "Tập các đỉnh và những cạnh nối chúng. Bản đồ đường đi và mạng bạn bè đều là đồ thị.",
@@ -1632,6 +1837,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "vertex", "A single point in a graph. On a map, each city is a vertex."],
       ["graph", "edge", "cạnh", "Đường nối giữa hai đỉnh. Trên bản đồ, mỗi con đường là một cạnh.",
         "edge", "A line connecting two vertices. On a map, each road is an edge."],
+      ["degree", "all", "bậc của đỉnh", "Số cạnh nối với một đỉnh. Đỉnh V có 4 cạnh nên bậc là 4.",
+        "degree", "The number of edges at a vertex. V has 4 edges, so its degree is 4."],
       ["graph", "cycle", "chu trình", "Đường đi quay về đúng đỉnh ban đầu.",
         "cycle", "A path that returns to the vertex where it started."],
       ["graph", "span", "cây khung", "Nối đủ mọi đỉnh của đồ thị mà không tạo chu trình.",
@@ -1640,6 +1847,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "directed graph", "Edges have a direction, like one-way streets. Going from A to B does not mean you can return."],
       ["weighted", "all", "đồ thị có trọng số", "Mỗi cạnh mang một con số, như quãng đường hay chi phí.",
         "weighted graph", "Each edge carries a number, such as a distance or a cost."],
+      ["bipartite", "all", "đồ thị lưỡng phân", "Chia được các đỉnh thành hai nhóm mà cạnh nào cũng nối nhóm này với nhóm kia. Tức là tô hai màu là đủ.",
+        "bipartite graph", "The vertices split into two groups and every edge joins one group to the other. In other words, two colors are enough."],
       ["matrix", "all", "ma trận kề", "Bảng vuông, ô (i, j) bằng 1 nếu có cạnh nối i với j. Tra rất nhanh nhưng tốn n^2 ô nhớ.",
         "adjacency matrix", "A square table where cell (i, j) is 1 if an edge joins i and j. Fast to check, but takes n^2 cells."],
       ["adj", "all", "danh sách kề", "Mỗi đỉnh giữ danh sách các đỉnh nối với nó. Đỡ tốn bộ nhớ khi đồ thị có ít cạnh.",
@@ -1662,6 +1871,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "selection sort", "Each pass finds the smallest remaining number and swaps it to the front. Always O(n^2)."],
       ["insertion", "all", "sắp xếp chèn", "Lấy từng số chèn vào đúng chỗ trong phần đã xếp, như xếp bài trên tay. Rất nhanh khi dãy gần đúng thứ tự.",
         "insertion sort", "Inserts each number into the sorted part, like arranging cards in your hand. Very fast on nearly sorted data."],
+      ["shell", "all", "Shell sort", "Sắp xếp chèn các số cách nhau một khoảng, rồi thu nhỏ khoảng đó dần về 1. Mỗi màu ở đây là một nhóm.",
+        "Shell sort", "Insertion sort on numbers a gap apart, then shrink the gap down to 1. Each color here is one group."],
       ["bubble", "all", "sắp xếp nổi bọt", "So hai số cạnh nhau, sai thứ tự thì đổi chỗ. Sau mỗi lượt số lớn nhất nổi về cuối dãy.",
         "bubble sort", "Swaps neighbors that are out of order. After each pass the largest number floats to the end."],
       ["merge", "all", "sắp xếp trộn", "Chia đôi dãy, xếp từng nửa rồi trộn lại. Luôn O(n log n) nhưng cần thêm bộ nhớ.",
@@ -1670,10 +1881,16 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "quick sort", "Picks a pivot, moves smaller numbers left and larger ones right, then repeats on each side. O(n log n) on average, O(n^2) at worst."],
       ["quick", "pivot", "chốt", "Phần tử làm mốc để chia dãy thành hai bên. Chọn khéo thì hai bên cân nhau.",
         "pivot", "The element that splits the list in two. A good choice keeps both sides balanced."],
+      ["partition", "all", "phân hoạch", "Bước chính của sắp xếp nhanh: một lượt dồn số nhỏ hơn chốt sang trái, số lớn hơn sang phải. Mất O(n).",
+        "partition", "The main step of quick sort: one pass moves numbers below the pivot left and the rest right. Takes O(n)."],
       ["heapSort", "all", "sắp xếp vun đống", "Dựng heap, lấy số lớn nhất ở gốc đem ra cuối dãy, rồi vun lại. Luôn O(n log n), không cần mảng phụ.",
         "heap sort", "Builds a heap, moves the maximum from the root to the end, then repairs the heap. Always O(n log n) with no extra array."],
       ["radix", "all", "sắp xếp cơ số", "Không so sánh các số mà chia vào ngăn theo từng chữ số, bắt đầu từ hàng đơn vị.",
         "radix sort", "Compares nothing. It drops numbers into bins digit by digit, starting from the ones place."],
+      ["counting", "all", "sắp xếp đếm", "Đếm mỗi giá trị xuất hiện mấy lần rồi viết lại theo thứ tự. Rất nhanh khi các giá trị nằm trong khoảng nhỏ.",
+        "counting sort", "Counts how often each value appears, then writes them back in order. Very fast when values span a small range."],
+      ["inversion", "all", "nghịch thế", "Cặp số mà số đứng trước lại lớn hơn số đứng sau. Dãy đã xếp xong thì không còn cặp nào. Sắp xếp trộn đếm được chúng trong O(n log n).",
+        "inversion", "A pair where the earlier number is larger than the later one. A sorted list has none. Merge sort can count them in O(n log n)."],
     ]],
     ["Tìm kiếm và độ phức tạp", "Searching and complexity", [
       ["linear", "all", "tìm kiếm tuyến tính", "Xem lần lượt từng ô từ đầu tới khi gặp. Dãy chưa sắp xếp vẫn dùng được, mất O(n).",
@@ -1688,6 +1905,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "logarithmic time", "O(log n): doubling the data adds one step. Example: binary search."],
       ["growth", "lin", "tuyến tính", "O(n): dữ liệu gấp đôi thì số bước gấp đôi. Ví dụ: tìm số lớn nhất trong mảng.",
         "linear time", "O(n): twice the data, twice the steps. Example: finding the maximum of an array."],
+      ["growth", "nlog", "n log n", "O(n log n): chỉ chậm hơn tuyến tính một chút. Sắp xếp trộn và vun đống đều ở mức này.",
+        "n log n", "O(n log n): only a little slower than linear. Merge sort and heap sort both run like this."],
       ["growth", "sq", "bậc hai", "O(n^2): dữ liệu gấp đôi thì số bước gấp bốn. Hay gặp ở hai vòng lặp lồng nhau.",
         "quadratic time", "O(n^2): twice the data, four times the steps. Common with two nested loops."],
       ["growth", "exp", "hàm mũ", "O(2^n): thêm một phần tử là số bước gấp đôi. Ví dụ: thử mọi tập con.",
@@ -1780,12 +1999,26 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "HTTP", "The web's protocol: the browser asks with GET and the server answers with a code such as 200 OK. Port 80."],
       ["https", "all", "HTTPS", "HTTP được mã hóa bằng TLS nên người ngồi giữa không đọc được. Dùng cổng 443.",
         "HTTPS", "HTTP encrypted with TLS, so nobody in the middle can read it. Port 443."],
+      ["status", "all", "mã trạng thái", "Con số máy chủ trả về để báo kết quả. 200 là ổn, 404 là không tìm thấy, 500 là máy chủ bị lỗi.",
+        "status code", "The number a server sends back to report the result. 200 is OK, 404 is not found, 500 is a server error."],
+      ["cookie", "all", "cookie", "HTTP không nhớ gì giữa các lần hỏi, nên trình duyệt giữ mẩu dữ liệu này và gửi kèm để máy chủ nhận ra bạn.",
+        "cookie", "HTTP remembers nothing between requests, so the browser keeps this bit of data and sends it along to be recognized."],
+      ["proxy", "all", "máy chủ proxy", "Đứng giữa máy khách và máy chủ, hỏi giùm và giữ lại bản sao để lần sau trả lời nhanh hơn.",
+        "proxy server", "Sits between clients and servers, asks on their behalf and keeps copies to answer faster next time."],
       ["dns", "all", "DNS", "Đổi tên miền thành địa chỉ IP. Giống danh bạ: tìm tên ra số điện thoại.",
         "DNS", "Turns a domain name into an IP address. Like contacts: look up a name, get a number."],
+      ["rootDns", "root", "máy chủ gốc", "Đỉnh của cây tên miền. Nó không biết địa chỉ trang web, nhưng chỉ cho bạn chỗ hỏi tiếp về .vn hay .com.",
+        "root server", "The top of the domain tree. It does not know the site's address but tells you whom to ask about .vn or .com."],
+      ["mx", "all", "bản ghi MX", "Bản ghi DNS cho biết thư gửi tới tên miền này phải đưa cho máy chủ nào. Bản ghi A thì chứa địa chỉ IPv4.",
+        "MX record", "The DNS record that says which server takes mail for this domain. An A record holds the IPv4 address."],
       ["ftp", "all", "FTP", "Giao thức gửi và tải file. Dùng cổng 21 cho lệnh và một kết nối riêng cho dữ liệu.",
         "FTP", "A protocol for uploading and downloading files. Port 21 for commands, plus a separate data connection."],
       ["smtp", "all", "SMTP", "Giao thức gửi thư điện tử tới máy chủ thư và chuyển giữa các máy chủ. Người nhận lấy thư bằng IMAP hoặc POP3.",
         "SMTP", "Sends email to a mail server and between servers. The reader fetches it with IMAP or POP3."],
+      ["pop3", "all", "POP3", "Tải thư về một máy, rồi thường xóa khỏi máy chủ. Mở máy khác sẽ không thấy thư đó nữa. Dùng cổng 110.",
+        "POP3", "Downloads mail to one device and usually deletes it from the server, so other devices will not see it. Port 110."],
+      ["imap", "all", "IMAP", "Thư nằm lại trên máy chủ, mở bằng điện thoại hay laptop đều thấy giống nhau. Dùng cổng 143.",
+        "IMAP", "Mail stays on the server, so your phone and laptop show the same thing. Port 143."],
       ["dhcp", "all", "DHCP", "Tự phát địa chỉ IP cho máy vừa vào mạng. Giống lễ tân khách sạn đưa chìa khóa phòng.",
         "DHCP", "Automatically hands an IP address to a machine that joins. Like a hotel desk giving out room keys."],
       ["socket", "all", "socket", "Chỗ để chương trình cắm vào mạng: ghi vào là gửi đi, đọc ra là nhận về. Xác định bằng địa chỉ IP và số cổng.",
@@ -1798,6 +2031,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "three-way handshake", "How TCP opens a connection: SYN, SYN-ACK, then ACK. Like a call: \"Hello?\", \"I hear you, can you hear me?\", \"Yes\"."],
       ["tcp", "all", "TCP", "Đánh số từng đoạn, bên nhận báo đã nhận, mất thì gửi lại. Chắc chắn, đúng thứ tự, như gửi thư bảo đảm.",
         "TCP", "Numbers each segment, waits for acknowledgements and resends what is lost. Reliable and in order, like registered mail."],
+      ["seqAck", "seq", "số thứ tự", "Vị trí của byte đầu tiên trong đoạn. Đoạn 100 mang 100 byte nên đoạn sau là 200.",
+        "sequence number", "The position of the segment's first byte. Segment 100 carries 100 bytes, so the next one is 200."],
+      ["seqAck", "ack", "ACK", "Lời báo nhận của TCP, ghi số byte kế tiếp đang chờ. ACK 200 nghĩa là đã nhận đủ tới byte 199.",
+        "ACK", "TCP's acknowledgement gives the next byte it expects. ACK 200 means everything up to byte 199 arrived."],
       ["udp", "all", "UDP", "Gửi thẳng, không báo nhận, mất thì thôi. Nhanh nhẹ, hợp với gọi video và game.",
         "UDP", "Just sends, with no acknowledgements. Lost data stays lost. Light and fast, good for calls and games."],
       ["congestion", "all", "tắc nghẽn", "Quá nhiều gói tin cùng đổ vào một chỗ hẹp, phải chờ hoặc bị bỏ. Giống kẹt xe đầu cầu. TCP thấy vậy thì gửi chậm lại.",
@@ -1808,6 +2045,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "sliding window", "The segments that may be sent without waiting for acknowledgement. The frame slides on as acknowledgements arrive."],
       ["resend", "all", "truyền lại", "Chờ quá giờ mà không thấy báo nhận thì gửi đoạn đó thêm lần nữa.",
         "retransmission", "If no acknowledgement arrives before the timer ends, the segment is sent again."],
+      ["fast", "all", "truyền lại nhanh", "Nhận ba ACK lặp lại giống nhau thì TCP hiểu là mất gói và gửi lại ngay, không đợi hết giờ.",
+        "fast retransmit", "After three duplicate ACKs, TCP assumes a loss and resends right away instead of waiting for the timer."],
     ]],
     ["Tầng mạng", "Network layer", [
       ["ip", "all", "địa chỉ IP", "Địa chỉ của máy trên mạng. IPv4 gồm 32 bit, viết thành bốn số từ 0 tới 255.",
@@ -1818,8 +2057,16 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "host part", "The last part of an IP address, unique to each machine in the network. Like the house number."],
       ["mask", "all", "mặt nạ mạng con", "Cho biết bao nhiêu bit đầu là phần mạng. 255.255.255.0 nghĩa là 24 bit, viết gọn là /24.",
         "subnet mask", "Shows how many leading bits are the network part. 255.255.255.0 means 24 bits, written /24."],
+      ["prefix", "len", "độ dài tiền tố", "Số bit đầu dành cho phần mạng. /24 còn 8 bit cho máy, tức 256 địa chỉ, dùng được 254.",
+        "prefix length", "How many leading bits belong to the network. /24 leaves 8 bits, so 256 addresses with 254 usable."],
       ["subnet", "all", "mạng con", "Chia một mạng lớn thành nhiều mạng nhỏ. Mỗi mạng /26 có 64 địa chỉ, dùng được 62 cho máy.",
         "subnet", "A large network split into smaller ones. Each /26 has 64 addresses, 62 usable for machines."],
+      ["bcAddr", "all", "địa chỉ quảng bá", "Địa chỉ cuối của mạng, phần host toàn bit 1. Gửi tới đây là mọi máy trong mạng đều nhận.",
+        "broadcast address", "The last address of a network, with all host bits set to 1. Everyone in the network receives it."],
+      ["priv", "all", "địa chỉ riêng", "Ba dải IP dành cho mạng nội bộ, không đi ra Internet được. Nhà nào cũng dùng lại được nên cần NAT.",
+        "private address", "Three IP ranges reserved for internal networks and not routed on the Internet. Every home can reuse them, hence NAT."],
+      ["gateway", "gate", "cổng mặc định", "Địa chỉ của router trong mạng. Muốn gửi ra mạng khác thì máy đưa gói tin cho nó. Giống cửa ra vào của tòa nhà.",
+        "default gateway", "The router's address on your network. Packets for other networks go to it. Like the front door of a building."],
       ["ipv6", "all", "IPv6", "Địa chỉ dài 128 bit, viết bằng số thập lục phân, ra đời vì IPv4 sắp cạn.",
         "IPv6", "128-bit addresses written in hexadecimal, created because IPv4 was running out."],
       ["localhost", "all", "localhost", "Địa chỉ 127.0.0.1, luôn là chính máy của mình. Hay dùng để chạy thử web.",
@@ -1828,6 +2075,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "NAT", "Many home machines share one public IP address. Like a company sharing one phone number."],
       ["route", "all", "bảng định tuyến", "Router tra bảng này để biết gói tin nên đi tiếp hướng nào. Dòng 0.0.0.0 là đường mặc định.",
         "routing table", "A router looks here to decide where a packet goes next. The 0.0.0.0 row is the default route."],
+      ["rip", "all", "RIP", "Các router định kỳ gửi bảng định tuyến cho nhau và chọn đường qua ít router nhất. Quá 15 chặng thì coi như không tới được.",
+        "RIP", "Routers regularly share their tables and pick the path with the fewest hops. More than 15 hops counts as unreachable."],
       ["ping", "all", "ping", "Gửi gói ICMP hỏi máy kia có đó không, rồi đo thời gian đi và về.",
         "ping", "Sends an ICMP packet to ask whether a machine is there, and times the round trip."],
       ["ttl", "all", "TTL", "Số chặng gói tin còn được đi. Qua mỗi router trừ 1, về 0 thì bị bỏ, để không chạy vòng mãi.",
@@ -1838,6 +2087,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
     ["Tầng liên kết dữ liệu", "Data link layer", [
       ["mac", "all", "địa chỉ MAC", "Địa chỉ 48 bit gắn với card mạng. Ba byte đầu cho biết hãng sản xuất.",
         "MAC address", "A 48-bit address tied to the network card. The first three bytes identify the maker."],
+      ["macTable", "all", "bảng MAC", "Switch ghi lại địa chỉ MAC nào nằm ở cổng nào, học dần từ các khung gửi tới. Chưa biết thì gửi ra mọi cổng còn lại.",
+        "MAC table", "A switch notes which MAC address is on which port, learning from incoming frames. If unknown, it floods all other ports."],
       ["arp", "all", "ARP", "Hỏi cả mạng \"ai có địa chỉ IP này?\", đúng máy đó trả lời bằng địa chỉ MAC của nó.",
         "ARP", "Asks the whole network \"who has this IP address?\", and that machine replies with its MAC address."],
       ["parity", "parity", "bit chẵn lẻ", "Bit thêm vào để tổng số bit 1 là số chẵn. Nhận được số lẻ là biết có lỗi.",
@@ -1852,6 +2103,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "CSMA", "Carrier-sense multiple access: listen for a free line before sending. Like waiting for others to finish talking."],
       ["collide", "all", "đụng độ", "Hai máy gửi cùng lúc trên một đường dây nên tín hiệu lẫn vào nhau, phải gửi lại.",
         "collision", "Two machines send at once on a shared line, so the signals mix and must be sent again."],
+      ["collisionDomain", "all", "miền đụng độ", "Vùng mà hai máy gửi cùng lúc sẽ đụng nhau. Mỗi cổng của switch hay router là một vùng riêng, ở đây có 6 màu là 6 vùng.",
+        "collision domain", "An area where two machines sending at once would collide. Each switch or router port is its own area: 6 colors, 6 domains."],
+      ["broadcastDomain", "all", "miền quảng bá", "Vùng mà một tin broadcast lan tới. Switch cho qua, router thì chặn, nên ở đây có 2 vùng.",
+        "broadcast domain", "The area a broadcast reaches. Switches pass it on and routers stop it, so there are 2 here."],
     ]],
     ["Truyền dữ liệu", "Moving data", [
       ["unicast", "all", "unicast", "Gửi cho đúng một máy. Giống nhắn tin riêng.",
@@ -1870,6 +2125,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "packet switching", "Cuts data into packets that may take different paths and are reassembled. The Internet works this way."],
       ["bandwidth", "all", "băng thông", "Lượng dữ liệu tối đa truyền được mỗi giây. Đường càng rộng thì càng nhiều xe chạy song song.",
         "bandwidth", "The most data a link can carry per second. A wider road lets more cars drive side by side."],
+      ["throughput", "all", "thông lượng", "Lượng dữ liệu thật sự truyền được mỗi giây, luôn không vượt quá băng thông. Đường rộng mà ít xe qua thì số này vẫn thấp.",
+        "throughput", "The data that really gets through each second, never more than the bandwidth. A wide road with few cars still scores low."],
       ["latency", "all", "độ trễ", "Thời gian để dữ liệu đi từ đầu này tới đầu kia. Cao thì chơi game bị giật.",
         "latency", "The time data takes to get from one end to the other. High values make games lag."],
       ["loss", "all", "mất gói", "Gói tin rơi dọc đường, thường vì router hết chỗ chứa. TCP sẽ gửi lại, UDP thì không.",
@@ -1878,6 +2135,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
     ["An toàn mạng", "Network security", [
       ["vpn", "all", "VPN", "Tạo đường hầm được mã hóa đi qua Internet, để ở nhà vẫn vào được mạng của trường hay công ty.",
         "VPN", "An encrypted tunnel across the Internet, so you can reach a school or company network from home."],
+      ["dmz", "all", "DMZ", "Vùng đệm giữa hai tường lửa, đặt các máy chủ cho bên ngoài truy cập. Máy chủ ở đây bị chiếm thì mạng bên trong vẫn còn một lớp chắn.",
+        "DMZ", "A buffer between two firewalls for servers the public can reach. If one is taken over, the inner network still has a wall."],
       ["encrypt", "all", "mã hóa", "Dùng khóa biến nội dung thành thứ không đọc được. Ai có đúng khóa mới mở ra được.",
         "encryption", "Uses a key to make a message unreadable. Only someone with the right key can open it."],
       ["ddos", "all", "DDoS", "Rất nhiều máy cùng gửi yêu cầu để máy chủ quá tải, không phục vụ được người dùng thật.",
@@ -1902,24 +2161,45 @@ let view = "home", spot = "top"; // đang ở trang nào, và đang cuộn tới
 let cur, lit = [], part, fly, seen, // seen: thứ đang được soi, để canh lại khi khung hình đổi bề ngang
     shift = { x: 0, y: 0 };
 const aim = V(0, 0, 0), SIDE = 420, isPhone = () => innerWidth <= 760; // aim: điểm mà đường chỉ dẫn trỏ vào; SIDE: bề ngang cột danh sách trong thư viện
-const ZERO = V(0, 0, 0);
+const ZERO = V(0, 0, 0), area = (left, top, width, height) => ({ left, top, width, height });
+function stage() { // khung chữ nhật trên màn hình dành cho mô hình
+  const w = innerWidth, h = innerHeight, phone = isPhone();
+  if (view === "home") return document.querySelector(`[data-scene=${spot}] .stage`).getBoundingClientRect();
+  if (view === "library") return phone ? area(0, 60, w, h * .44) : area(SIDE, h * .1, w - SIDE, h * .62);
+  if (view === "result") return phone ? area(0, 56, w, h * .28) : area(w * .5, 80, w * .46, h - 140);
+  return area(0, h * .1, w, h * .64);
+}
+let world = "sys", sway = 0;
+function paint(q) { // đổi màu nền theo môn của thứ đang được soi
+  world = topicOf(q) ?? Object.keys(TOPICS).find(t => TOPICS[t].some(x => x[0] === q[0])); document.documentElement.dataset.world = world;
+}
+const mixer = new THREE.Color(), blend = (c, hex, k) => c.lerp(mixer.set(hex), k);
+function reach(m, box, dir) { // khoảng cách gần nhất mà cả khối vẫn nằm gọn trong khung, kể cả khi đung đưa
+  const r = stage(), kx = 2 * innerHeight / (Math.max(r.width, 40) * .63), ky = 2 * innerHeight / (Math.max(r.height, 40) * .63), all = new THREE.Box3().setFromCenterAndSize(m.mid, m.size).union(box), c = V(0, 0, 0); let far = 0; // .63 = 2 tan(35°/2), góc nhìn của camera
+  for (const yaw of [-.45, 0, .45]) {
+    const d = dir.clone().applyAxisAngle(V(0, 1, 0), yaw), x = V(0, 1, 0).cross(d).normalize(), y = d.clone().cross(x);
+    for (let i = 0; i < 8; i++) { c.set(i & 1 ? all.max.x : all.min.x, i & 2 ? all.max.y : all.min.y, i & 4 ? all.max.z : all.min.z).sub(m.mid); far = Math.max(far, c.dot(d) + Math.max(Math.abs(c.dot(x)) * kx, Math.abs(c.dot(y)) * ky)); }
+  }
+  return far * 1.04;
+}
 function tone(c) { fx.accent.value.set(c); MAT.glow.emissive.set(c); MAT.body.color.set(c === GOLD ? "#ffcf73" : c); }
 const GOLD = "#ffc258", RED = "#ff5a45";
 function wear(on) { for (const m of lit) { m.material = on ? m.userData.real : m.userData.xray; m.castShadow = on; } }
 function focus(q, whole) { // whole: cho cả mô hình hiện thật
-  seen = [q, whole]; wear(false); tone(GOLD);
+  seen = [q, whole]; sway = 0; paint(q); wear(false); tone(GOLD);
   const m = modelOf(q[0]), swap = cur !== m, phone = isPhone(), far = view === "home" || view === "result" || view === "library" && phone, aspect = camera.aspect * (view === "library" && !phone ? 1 - SIDE / innerWidth : 1);
   if (swap) { if (cur) cur.g.visible = false; cur = m; m.g.visible = true; fx.fade.value = calm ? 1 : 0; }
   part = whole ? { u: m.units.filter(u => !u.only), out: ZERO } : m.p[q[1]]; const on = [...part.u, ...(part.show ?? [])]; for (const u of m.units) if (u.only) u.g.visible = on.includes(u);
   lit = on.flatMap(u => u.meshes); wear(true);
   if (swap && !calm) for (const u of m.units) u.g.position.copy(u.box.getCenter(V(0, 0, 0)).sub(m.ball.center).multiplyScalar(.7)); // các mảnh bay từ ngoài vào ráp lại
   const b = new THREE.Box3(); part.u.forEach(u => b.union(u.box)); b.translate(part.out); b.getCenter(aim);
+  const mid = aim.clone(), spots = part.u.map(u => u.box.getCenter(V(0, 0, 0)).add(part.out)); aim.copy(spots.reduce((a, c) => c.distanceTo(mid) < a.distanceTo(mid) ? c : a)); // trỏ vào một khối thật, không trỏ vào khoảng trống giữa các khối
   fx.scan.value = calm ? 1e3 : b.min.y - .5; fx.from = b.min.y - .5; fx.to = b.max.y + 1.2;
   const s = b.getBoundingSphere(new THREE.Sphere()), narrow = Math.max(1, 1.25 / aspect), R = m.ball.radius;
   const target = far ? m.mid.clone() : s.center.clone().lerp(m.ball.center, m.near ? .3 : .5);
-  const fit = far ? Math.max(m.size.x * (phone ? 1.2 : aspect < 1.4 ? 3.5 : 2.7) / aspect, m.size.y * (phone ? 2.8 : 1.55)) / .63 : m.flat && Math.max(m.flat.x * 1.3 / aspect, m.flat.y * 1.7) / .63; // .63 = 2 tan(35°/2), góc nhìn của camera
-  const dist = far ? fit : fit ? THREE.MathUtils.clamp(s.radius * 4.6, fit * .8, fit) * (view === "library" ? 1.15 : 1) : THREE.MathUtils.clamp(s.radius * 4.6, R * (part.near ?? m.near ?? 2.45), R * (m === M.system ? 2.5 : 3.4)) * narrow;
   const dir = (part.dir ?? m.dir).clone().normalize().applyAxisAngle(V(0, 1, 0), (Math.random() - .5) * .35);
+  const fit = m.flat && Math.max(m.flat.x * 1.3 / aspect, m.flat.y * 1.7) / .63;
+  const dist = far ? reach(m, b, dir) : fit ? THREE.MathUtils.clamp(s.radius * 4.6, fit * .8, fit) * (view === "library" ? 1.15 : 1) : THREE.MathUtils.clamp(s.radius * 4.6, R * (part.near ?? m.near ?? 2.45), R * (m === M.system ? 2.5 : 3.4)) * narrow;
   const to = target.clone().addScaledVector(dir, dist);
   if (swap || calm) { camera.position.copy(to).addScaledVector(dir, calm ? 0 : dist * .35); controls.target.copy(target); }
   fly = { t: 0, p0: camera.position.clone(), p1: to, a0: controls.target.clone(), a1: target };
@@ -1945,6 +2225,7 @@ function shatter() {
 // Bụi li ti trôi trong không gian, tạo chiều sâu
 const motes = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(range(900).map(() => rnd(-26, 26)), 3)),
   new THREE.PointsMaterial({ color: "#9fd2ff", size: .07, transparent: true, opacity: .45, blending: THREE.AdditiveBlending, depthWrite: false }));
+motes.material.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("#include <logdepthbuf_vertex>", "gl_PointSize = min(gl_PointSize, 4.);\n#include <logdepthbuf_vertex>"); }; // hạt bay sát máy quay không được to thành ô vuông
 scene.add(motes);
 
 function resize() {
@@ -1952,7 +2233,7 @@ function resize() {
   renderer.setSize(w, h); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w / h;
 }
 let wide = innerWidth; addEventListener("resize", () => { resize(); if (wide !== innerWidth && seen) focus(...seen); wide = innerWidth; }); resize(); // chỉ xét bề ngang: bàn phím điện thoại bật lên thì không giật hình
-const FLIP = ["sys", "net", "duel"], leader = $("leader"), tip3 = V(0, 0, 0); // FLIP: các phần có chữ nằm bên phải
+const leader = $("leader"), tip3 = V(0, 0, 0);
 function lead(w, h) { // nối bộ phận đang sáng với tên của nó
   const label = !part || part.u === cur.units ? null : view === "library" ? $("name") : view === "home" ? document.querySelector(`[data-scene=${spot}] .callout .slot`) : null, r = label?.getBoundingClientRect(), on = r?.width && r.top > 0 && r.top < h;
   leader.style.opacity = on ? 1 : 0; if (!on) return;
@@ -1966,8 +2247,10 @@ renderer.setAnimationLoop(() => {
     fly.t = Math.min(1, fly.t + dt / (calm ? .001 : .9)); const e = 1 - (1 - fly.t) ** 4;
     camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.a0, fly.a1, e); if (fly.t === 1) fly = null;
   }
-  const sx = view === "play" || phone ? 0 : view === "library" ? -SIDE / 2 / w : view === "result" ? -.23 : FLIP.includes(spot) ? .24 : -.24, sy = view === "play" ? .08 : phone ? .25 : view === "library" ? .09 : 0, k = calm ? 1 : 1 - Math.exp(-dt * 6);
+  const r = stage(), sx = .5 - (r.left + r.width / 2) / w, sy = .5 - (r.top + r.height / 2) / h, k = calm || view === "home" ? 1 : 1 - Math.exp(-dt * 6); // ở trang chủ mô hình cuộn theo trang
   shift.x += (sx - shift.x) * k; shift.y += (sy - shift.y) * k;
+  const hue = 1 - Math.exp(-dt * 3.5); blend(sky.base.value, WORLD[world][0], hue); blend(sky.halo.value, WORLD[world][1], hue); blend(fx.tint.value, WORLD[world][2], hue); motes.material.color.copy(fx.tint.value); sky.at.value.set(.5 - shift.x, .5 + shift.y); sky.aspect.value = w / h;
+  controls.autoRotateSpeed = 1.5 * Math.cos((sway += dt) * .36); // đung đưa qua lại chứ không quay tròn, để hình dẹt không bao giờ quay ngang mất hút
   camera.setViewOffset(w, h, shift.x * w, shift.y * h, w, h);
   if (!calm) { spinners.forEach(s => s.rotation.z -= dt * 1.6); for (const m of movers) { m.phase = (m.phase + dt * m.speed) % 1; m.g.position.copy(m.path.getPoint(m.phase)); m.g.scale.setScalar(Math.max(.001, Math.min(1, m.phase * 12, (1 - m.phase) * 12))); } }
   fx.fade.value = Math.min(1, fx.fade.value + dt * 1.8);
@@ -1985,28 +2268,29 @@ renderer.setAnimationLoop(() => {
 });
 
 /* ---------- Hai ngôn ngữ ---------- */
+const TOUCH = matchMedia("(hover: none)").matches; // màn hình cảm ứng thì không có phím Tab
 const TEXT = {
   vi: { page: "Thấu: không còn hộp đen", title: "Không còn hộp\u00a0đen.", lead: "Soi xuyên máy tính, cấu trúc dữ liệu và mạng bằng mô hình 3D. Một bộ phận sáng lên, bạn gọi tên nó. Mỗi lượt 60 giây.",
     how: "Cách chơi", topics: "Môn học", library: "Thư viện", duel: "Đấu 1v1", sys: "Hệ thống máy tính", dsa: "Cấu trúc dữ liệu và giải thuật", net: "Mạng máy tính", play: "Vào chơi",
     howTitle: "Thấy nó sáng, gọi đúng tên.", s1: "Một bộ phận sáng lên", s1p: "Cả mô hình trong suốt như phim X-quang, chỉ phần cần gọi tên là hiện hình thật. Kéo để xoay.",
-    s2: "Bạn gõ tên nó", s2p: "Chữ cái đầu của mỗi từ đã hiện sẵn. Gõ có dấu hay không dấu đều được.", s3: "Đúng thì sang phần kế tiếp", s3p: "Mỗi lượt có 14 phần trong 60 giây. Bí quá thì bấm Tab để bỏ qua, cuối lượt xem lại kèm lời giải thích.",
-    sysText: "Từ một bit và một cổng logic, lên tới CPU, bộ nhớ và lệnh máy MIPS.", dsaText: "Cây, bảng băm, đồ thị và các thuật toán sắp xếp. Mỗi hình bắt đúng lúc thuật toán đang chạy.", netText: "Đi theo một gói tin: từ trình duyệt xuống sợi cáp, qua router, tới máy chủ.", playThis: "Chơi môn này",
+    s2: "Bạn gõ tên nó", s2p: "Chữ cái đầu của mỗi từ đã hiện sẵn. Gõ có dấu hay không dấu đều được.", s3: "Đúng thì sang phần kế tiếp", s3p: "Mỗi lượt có 14 phần trong 60 giây. Bí quá thì bấm Bỏ qua, cuối lượt xem lại kèm lời giải thích.",
+    sysText: "Từ một bit và một cổng logic, lên tới CPU, bộ nhớ và tập lệnh LEGv8.", dsaText: "Cây, bảng băm, đồ thị và các thuật toán sắp xếp. Mỗi hình bắt đúng lúc thuật toán đang chạy.", netText: "Đi theo một gói tin: từ trình duyệt xuống sợi cáp, qua router, tới máy chủ.", playThis: "Chơi môn này",
     libTitle: "Muốn soi kỹ, cứ thong thả.", libText: n => `Thư viện có đủ ${n} phần và không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xoay mô hình, đọc lời giải thích ngắn.`, libOpen: "Mở thư viện",
     duelTitle: "Cùng một bộ phận. Ai\u00a0gọi tên trước?", duelText: "Hai người thấy cùng một mô hình và đua nhau trong 60 giây. Chế độ này đang được làm, hiện giờ bạn luyện một mình trước đã.", you: "Bạn", rival: "Đối thủ", soon: "Sắp có",
-    about: "Trò chơi ôn tập cho sinh viên công nghệ thông tin, bám nội dung ba môn cơ sở ngành.", differ: "Mỗi giáo trình có thể gọi tên hơi khác. Thấy chỗ nào khác với trên lớp thì theo lớp của bạn.", toTop: "Lên đầu trang",
+    about: "Trò chơi ôn tập cho sinh viên công nghệ thông tin, bám nội dung ba môn cơ sở ngành.", differ: "Mỗi giáo trình có thể gọi tên hơi khác. Thấy chỗ nào khác với trên lớp thì theo lớp của bạn.", toTop: "Lên đầu trang", code: "Mã nguồn trên GitHub", parts: n => n + " phần",
     search: "Tìm theo tên, ví dụ: cache", none: "Không có phần nào tên như vậy. Thử từ ngắn hơn hoặc tên tiếng Anh.", legend: "Chấm xanh là phần bạn đã gọi đúng khi chơi.", back: "Danh sách", prev: "Phần trước", next: "Phần sau",
-    quit: "Thoát", again: "Chơi lượt nữa", menu: "Về trang chủ", input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", skip: "Bỏ qua (Tab)",
+    quit: "Thoát", again: "Chơi lượt nữa", menu: "Về trang chủ", input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
     points: n => n + " điểm", verdict: (n, of) => `${n} trên ${of}`, missed: "Mấy phần này chưa gọi được tên. Bấm vào để soi lại:", perfect: (n, s) => `Bạn gọi đúng tên cả ${n} phần, còn dư ${s} giây.` },
   en: { page: "Thấu: no more black boxes", title: "No more black\u00a0boxes.", lead: "See through computers, data structures and networks in 3D. A part lights up, you name it. Each round lasts 60 seconds.",
     how: "How to play", topics: "Subjects", library: "Library", duel: "1v1 duel", sys: "Computer systems", dsa: "Data structures and algorithms", net: "Computer networking", play: "Start playing",
     howTitle: "It lights up. You name it.", s1: "A part lights up", s1p: "The whole model is clear like an X-ray. Only the part to name turns solid. Drag to rotate.",
-    s2: "You type its name", s2p: "The first letter of each word is already there. Capitals, spaces and hyphens don't matter.", s3: "Get it right to move on", s3p: "Each round has 14 parts in 60 seconds. Stuck? Press Tab to skip, then review it with an explanation at the end.",
-    sysText: "From a single bit and a single logic gate up to the CPU, memory and MIPS instructions.", dsaText: "Trees, hash tables, graphs and sorting. Each picture catches the algorithm in the middle of its work.", netText: "Follow one packet: from the browser down to the cable, through routers, to the server.", playThis: "Play this subject",
+    s2: "You type its name", s2p: "The first letter of each word is already there. Capitals, spaces and hyphens don't matter.", s3: "Get it right to move on", s3p: "Each round has 14 parts in 60 seconds. Stuck? Skip it, then review it with an explanation at the end.",
+    sysText: "From a single bit and a single logic gate up to the CPU, memory and LEGv8 instructions.", dsaText: "Trees, hash tables, graphs and sorting. Each picture catches the algorithm in the middle of its work.", netText: "Follow one packet: from the browser down to the cable, through routers, to the server.", playThis: "Play this subject",
     libTitle: "Take your time and look closer.", libText: n => `The library holds all ${n} parts, with no clock. Search by English or Vietnamese name, turn the model and read a short explanation.`, libOpen: "Open the library",
     duelTitle: "Same part. Who\u00a0names it first?", duelText: "Two players see the same model and race for 60 seconds. This mode is still being built, so for now you can train solo.", you: "You", rival: "Rival", soon: "Coming soon",
-    about: "A revision game for computer science students, covering three core first-year subjects.", differ: "Textbooks sometimes use slightly different names. When yours differs, go with your class.", toTop: "Back to top",
+    about: "A revision game for computer science students, covering three core first-year subjects.", differ: "Textbooks sometimes use slightly different names. When yours differs, go with your class.", toTop: "Back to top", code: "Source code on GitHub", parts: n => n + " parts",
     search: "Search by name, e.g. cache", none: "No part has that name. Try a shorter word or the Vietnamese name.", legend: "A green dot marks a part you have named in a round.", back: "All parts", prev: "Previous", next: "Next",
-    quit: "Quit", again: "Play another round", menu: "Back to home", input: "Name of the glowing part", tip: "Drag to rotate.", skip: "Skip (Tab)",
+    quit: "Quit", again: "Play another round", menu: "Back to home", input: "Name of the glowing part", tip: "Drag to rotate.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
     points: n => n + (n === 1 ? " point" : " points"), verdict: (n, of) => `${n} out of ${of}`, missed: "You didn't name these. Select one to see it again:", perfect: (n, s) => `You named all ${n} parts with ${s} ${s === 1 ? "second" : "seconds"} left.` },
 };
 let lang = "vi";
@@ -2017,6 +2301,7 @@ const el = (tag, text, cls) => { const e = document.createElement(tag); if (text
 function speak(l) {
   lang = l; save("lang", l); document.documentElement.lang = l; document.title = T("page");
   document.querySelectorAll("[data-t]").forEach(e => { const t = T(e.dataset.t); e.textContent = typeof t === "function" ? t(ALL.length) : t; });
+  document.querySelectorAll("[data-n]").forEach(e => { e.textContent = T("parts")(TOPICS[e.dataset.n].length); });
   $("topics").setAttribute("aria-label", T("topics")); $("input").setAttribute("aria-label", T("input")); $("search").placeholder = T("search"); $("search").setAttribute("aria-label", T("search"));
   $("langs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   for (const t in BANK) $(t).querySelector(".chapters").replaceChildren(...BANK[t].map(c => { // mỗi chương dẫn tới đúng chỗ trong thư viện
@@ -2074,7 +2359,7 @@ document.addEventListener("click", e => { const a = e.target.closest?.('a[href^=
 /* ---------- Trang chủ: mỗi phần một cảnh 3D ---------- */
 const scenes = [...document.querySelectorAll("[data-scene]")], SHELF = ["CPU", "cache hit", "flip-flop", "Karnaugh map", "stack pointer", "interrupt", "pipeline", "red-black tree", "binary search", "hash table", "quick sort", "shortest path", "recursion", "router", "DNS", "three-way handshake", "VPN", "subnet mask"].map(n => ALL.find(q => q[4] === n));
 function sense(now) { // phần nào đang nằm giữa màn hình
-  if (view !== "home") return; mark(); const y = innerHeight * (isPhone() ? .3 : .5), s = scenes.findLast(s => s.getBoundingClientRect().top <= y) ?? scenes[0];
+  if (view !== "home") return; mark(); const off = s => { const r = s.querySelector(".stage").getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); }, s = scenes.reduce((a, b) => off(b) < off(a) ? b : a);
   clearTimeout(settling); if (now) enter(s.dataset.scene); else if (s.dataset.scene !== spot) settling = setTimeout(() => enter(s.dataset.scene), 120);
 }
 addEventListener("scroll", () => sense(), { passive: true });
@@ -2085,9 +2370,10 @@ function enter(id) {
 function peek(q) { // lần lượt soi từng cái tên trong phần giới thiệu thư viện
   const i = SHELF.indexOf(q); [...$("names").children].forEach((b, k) => b.classList.toggle("on", k === i)); focus(q); clearTimeout(demo); if (!calm) demo = setTimeout(() => peek(SHELF[(i + 1) % SHELF.length]), 3200);
 }
+const BEST = ["pc", "disk", "inside", "graph", "redBlack", "tree", "stack", "hash", "lan", "media", "satellite", "tower"]; // mô hình lên hình đẹp nhất, dành cho trang chủ
 function play1() { // tự chơi mẫu một phần: sáng lên, gõ tên, vỡ ra
   const box = document.querySelector(`[data-scene=${spot}] .slots`), step = n => [...$("steps").children].forEach((li, i) => li.classList.toggle("on", calm || i === n));
-  let next; do next = shuffle(TOPICS[topic])[0]; while (next === q || plain(nameOf(next)).length > 16); q = next;
+  let next; const pool = TOPICS[topic].filter(x => BEST.includes(x[0])); do next = shuffle(pool)[0]; while (next === q || plain(nameOf(next)).length > 16); q = next;
   const name = nameOf(q), letters = [...name.replace(SKIP, "")]; focus(q); step(0); slots(box, name, "", calm ? "right" : undefined); if (calm) return;
   const type = n => {
     step(1); slots(box, name, letters.slice(0, n).join("")); if (n < letters.length) { demo = setTimeout(type, 70 + Math.random() * 90, n + 1); return; }
@@ -2135,9 +2421,9 @@ const bag = {}; // chơi lại thì hỏi tiếp phần chưa gặp, gần hết
 function deal() { if (!(bag[topic]?.length >= ROUND)) bag[topic] = shuffle(TOPICS[topic]); return bag[topic].splice(0, ROUND); }
 function start() {
   stop(); score = 0; left = 60; passed = []; deck = deal(); total = deck.length;
-  $("subject").textContent = T(topic); $("points").textContent = T("points")(0); $("time").textContent = left; $("track").replaceChildren(...deck.map(() => el("i"))); $("play").classList.remove("late");
+  $("subject").textContent = T(topic); $("points").textContent = T("points")(0); $("time").textContent = left; $("fuse").style.transform = ""; $("track").replaceChildren(...deck.map(() => el("i"))); $("play").classList.remove("late");
   show("play"); next(); $("input").focus();
-  timer = setInterval(() => { $("time").textContent = --left; $("play").classList.toggle("late", left <= 10); if (left <= 0) finish(); }, 1000);
+  timer = setInterval(() => { $("time").textContent = --left; $("fuse").style.transform = `scaleX(${left / 60})`; $("play").classList.toggle("late", left <= 10); if (left <= 0) finish(); }, 1000);
 }
 function stop() { clearInterval(timer); clearTimeout(demo); clearTimeout(wait); clearTimeout(settling); locked = true; }
 let last; // kết quả lượt gần nhất, để đổi ngôn ngữ hay bấm quay lại vẫn xem được
