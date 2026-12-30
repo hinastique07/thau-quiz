@@ -78,16 +78,17 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 .hero .text { grid-area: 2 / 1; } .hero .dock { grid-area: 3 / 1; } .hero .show { grid-area: 1 / 2 / -1; } .hero .lead { font-size: 20px; margin-top: 28px; max-width: 40ch; }
 .show { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .show .stage { flex: 1; min-height: 0; }
 .callout { min-height: 96px; padding: 24px 0 0; } .hero .slots { justify-content: flex-start; padding-left: 12%; }
-.dock { max-width: 460px; margin-top: 30px; } .dock .play { margin-top: 28px; }
-/* Chọn môn: hộp của môn đang chọn thì mở màu, hai hộp kia còn mờ */
-.topics { border: 0; padding: 0; min-width: 0; }
-.topics label { position: relative; cursor: pointer; padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; }
-.topics input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.topics svg { flex: none; width: 24px; height: 24px; filter: grayscale(1); opacity: .38; transition: filter .25s, opacity .25s; } .topics label:hover svg { opacity: .7; }
-.topics :checked ~ svg { filter: none; opacity: 1; }
-.topics b { font-weight: 600; font-size: 18px; line-height: 1.35; color: var(--soft); transition: color .16s; } .topics span { margin-left: auto; white-space: nowrap; color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
-.topics label:hover b, .topics :checked ~ b { color: var(--text); }
-.topics label:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.dock { margin-top: 36px; }
+
+/* Trang chọn môn: hộp của môn đang xem thì mở màu, hai hộp kia còn mờ */
+#choose { position: fixed; z-index: 2; inset: 0; overflow-y: auto; padding: calc(var(--bar) + 2vh) var(--edge) 5vh; display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 4vw; pointer-events: none; }
+#choose > :not(.stage) { animation: fade .5s ease-out .24s backwards; } /* mô hình trượt về chỗ mới trước, chữ hiện sau */
+#choose h1 { grid-area: 2 / 1; font-size: clamp(32px, 4.4vw, 76px); line-height: 1.12; } #choose p { grid-area: 3 / 1; color: var(--soft); margin-top: 16px; } #choose .topics { grid-area: 4 / 1; } #choose .stage { grid-area: 1 / 2 / -1; }
+.topics { margin-top: 34px; border-top: 1px solid var(--line); pointer-events: auto; }
+.topics button { width: 100%; padding: 24px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 20px; }
+.topics svg { flex: none; width: 36px; height: 36px; filter: grayscale(1); opacity: .38; transition: filter .25s, opacity .25s; } .topics .on svg { filter: none; opacity: 1; }
+.topics b { font: 600 clamp(19px, 1.9vw, 32px)/1.25 var(--display); letter-spacing: -.02em; word-spacing: .07em; color: var(--soft); transition: color .2s; } .topics .on b { color: var(--text); }
+.topics span { margin-left: auto; white-space: nowrap; color: var(--soft); font-size: 16px; font-variant-numeric: tabular-nums; }
 
 .how { text-align: center; } .how h2 { margin: 0 auto; max-width: 18ch; } .how .callout { padding: 0 0 5vh; min-height: 0; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(20px, 3vw, 48px); counter-reset: s; text-align: left; }
@@ -189,8 +190,8 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 #boot svg { width: 64px; height: 64px; animation: breathe 1.5s ease-in-out infinite alternate; } @keyframes breathe { from { opacity: .35; } to { opacity: 1; } }
 
 #noGl { position: fixed; z-index: 9; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; background: var(--night); }
-@media (max-width: 1100px) { .sheet { grid-template-columns: 1fr; padding-left: 32px; } .base { flex-direction: column; align-items: center; text-align: center; } .top nav { gap: 20px; } .top { --gap: 22px; } .topics b { font-size: 16px; } h1 { font-size: clamp(46px, 6.7vw, 138px); } }
-@media (max-width: 1100px) and (orientation: portrait) { #home .subject { grid-template: auto minmax(38svh, 1fr) auto / minmax(0, 1fr); } #home .subject > * { grid-area: auto; } .chapters { column-count: 2; column-gap: 32px; border: 0; } .chapters li { break-inside: avoid; }}
+@media (max-width: 1100px) { .duel .slot { width: 15px; font-size: 20px; } .duel .word { gap: 4px; } .sheet { grid-template-columns: 1fr; padding-left: 32px; } .base { flex-direction: column; align-items: center; text-align: center; } .top nav { gap: 20px; } .top { --gap: 22px; } h1 { font-size: clamp(46px, 6.7vw, 138px); } }
+@media (max-width: 1100px) and (orientation: portrait) { .top nav { gap: 15px; } .top { --gap: 16px; } #home .subject { grid-template: auto minmax(38svh, 1fr) auto / minmax(0, 1fr); } #home .subject > * { grid-area: auto; } #choose { grid-template: auto auto minmax(200px, 1fr) auto / minmax(0, 1fr); } #choose > * { grid-area: auto !important; } #choose .topics { margin-top: 0; } .chapters { column-count: 2; column-gap: 32px; border: 0; } .chapters li { break-inside: avoid; }}
 @media (max-width: 760px) {
   :root { --bar: 60px; } body { font-size: 16px; }
   .top { --gap: 16px; } .top nav { gap: 0; } .top nav a:not([href="#library"]) { display: none; } .brand { font-size: 19px; gap: 9px; } .mark { width: 22px; height: 22px; }
@@ -198,7 +199,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   .scene { padding: calc(var(--bar) + 16px) var(--edge) 48px; grid-template: none / minmax(0, 1fr); align-content: start; } .scene .stage { flex: none; height: 40svh; min-height: 0; } #home .subject { grid-template: none / minmax(0, 1fr); }
   .hero { padding-bottom: 28px; grid-template: auto 1fr auto / minmax(0, 1fr); } .hero > * { grid-area: auto !important; } .hero .lead { font-size: 17px; margin-top: 14px; } .hero .stage { flex: 1; height: auto; min-height: 26svh; }
   .hero .slots { justify-content: center; padding: 0; } .callout { min-height: 62px; padding: 10px 0; } .callout .slot, .duel .slot { width: 19px; height: 31px; font-size: 20px; line-height: 28px; }
-  .dock { max-width: none; margin-top: 0; } .topics label { padding: 9px 0; gap: 12px; } .topics b { font-size: 15px; } .topics span { font-size: 14px; } .dock .play { margin-top: 18px; width: 100%; }
+  .dock { margin-top: 0; } .dock .play { width: 100%; } #choose p { margin-top: 10px; } .topics button { padding: 17px 0; gap: 14px; } .topics svg { width: 28px; height: 28px; } .topics b { font-size: 17px; } .topics span { font-size: 14px; }
   .how .show { margin-top: 18px; } .steps { grid-template-columns: 1fr; gap: 22px; } .how .callout { padding: 0 0 28px; }
   .chapters { column-count: 1; } .top.ask nav { display: none; } .go .play { padding: 8px 14px; font-size: 14px; }
   .wall .stage { grid-area: auto; order: 1; margin-block: 0; } .wall .names { order: 2; } .wall .acts { order: 3; } .names { gap: 0 .7em; }
@@ -210,7 +211,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   .shelf { width: 100%; border: 0; padding-left: var(--edge); background: var(--deep); } .sheet { left: 0; padding: 70px var(--edge) 22px; grid-template-columns: 1fr; } .sheet .acts button { flex: 1; text-align: center; }
   #library.open .shelf { display: none; } #library:not(.open) .sheet { display: none; } #back { display: block; }
 }
-@media (max-height: 800px) and (min-width: 761px) { .wall .stage { margin-block: 0; } .wall .acts { margin-top: 22px; } .wall p { margin-top: 12px; } h1 { font-size: clamp(44px, 6.4vw, 96px); } .subject h2 { font-size: clamp(30px, 3.7vw, 56px); } .chapters { margin-top: 16px; } .names { font-size: clamp(20px, 2.3vw, 32px); } .chapters button { padding: 6px 0; font-size: 16px; } .hero .lead { margin-top: 18px; } .dock { margin-top: 18px; } .dock .play { margin-top: 20px; } .topics label { padding: 9px 0; } .callout { min-height: 72px; padding-top: 12px; } }
+@media (max-height: 800px) and (min-width: 761px) { .wall .stage { margin-block: 0; } .wall .acts { margin-top: 22px; } .wall p { margin-top: 12px; } h1 { font-size: clamp(44px, 6.4vw, 96px); } .subject h2 { font-size: clamp(30px, 3.7vw, 56px); } .chapters { margin-top: 16px; } .names { font-size: clamp(20px, 2.3vw, 32px); } .chapters button { padding: 6px 0; font-size: 16px; } .hero .lead { margin-top: 18px; } .dock { margin-top: 28px; } .topics { margin-top: 24px; } .topics button { padding: 18px 0; } .callout { min-height: 72px; padding-top: 12px; } }
 @media (max-width: 760px) and (max-height: 720px) { .hero .lead { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
 </style>
@@ -235,14 +236,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   <section class="scene hero" data-scene="top">
     <div class="text"><h1 data-t="title"></h1><p class="lead" data-t="lead"></p></div>
     <div class="show" aria-hidden="true"><div class="stage"></div><div class="callout"><span class="slots"></span></div></div>
-    <div class="dock">
-      <fieldset class="topics" id="topics">
-        <label><input type="radio" name="topic" value="sys" checked><svg aria-hidden="true"><use href="#logo"/></svg><b data-t="sys"></b><span data-n="sys"></span></label>
-        <label><input type="radio" name="topic" value="dsa"><svg aria-hidden="true"><use href="#logo"/></svg><b data-t="dsa"></b><span data-n="dsa"></span></label>
-        <label><input type="radio" name="topic" value="net"><svg aria-hidden="true"><use href="#logo"/></svg><b data-t="net"></b><span data-n="net"></span></label>
-      </fieldset>
-      <button class="play" data-play data-t="play"></button>
-    </div>
+    <div class="dock"><button class="play" data-play data-t="play"></button></div>
   </section>
 
   <section class="scene how" id="how" data-scene="how">
@@ -293,6 +287,16 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   </footer>
 </main>
 
+<main id="choose" hidden>
+  <h1 data-t="ask"></h1><p data-t="askText"></p>
+  <div class="stage"></div>
+  <ul class="topics" id="topics">
+    <li><button value="sys"><svg aria-hidden="true"><use href="#logo"/></svg><b data-t="sys"></b><span data-n="sys"></span></button></li>
+    <li><button value="dsa"><svg aria-hidden="true"><use href="#logo"/></svg><b data-t="dsa"></b><span data-n="dsa"></span></button></li>
+    <li><button value="net"><svg aria-hidden="true"><use href="#logo"/></svg><b data-t="net"></b><span data-n="net"></span></button></li>
+  </ul>
+</main>
+
 <main id="library" hidden>
   <div class="shelf">
     <h1 data-t="library"></h1>
@@ -318,7 +322,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   <h1 id="verdict"></h1>
   <p id="summary"></p>
   <ul class="review" id="review"></ul>
-  <div class="acts"><button class="play" id="again" data-t="again"></button><a class="link" href="#library" data-t="library"></a><a class="link" href="#top" data-t="menu"></a></div>
+  <div class="acts"><button class="play" id="again" data-t="again"></button><a class="link" href="#choose" data-t="change"></a><a class="link" href="#library" data-t="library"></a></div>
 </main>
 <div id="noGl" hidden>Không tải được phần 3D. Kiểm tra kết nối mạng rồi tải lại trang.<br>Could not load the 3D scene. Check your connection and reload.</div>
 <script>window.addEventListener("error", () => { if (!window.ready) document.getElementById("noGl").hidden = false; }, true);</script>
@@ -2201,6 +2205,7 @@ const ZERO = V(0, 0, 0), area = (left, top, width, height) => ({ left, top, widt
 function stage() { // khung chữ nhật trên màn hình dành cho mô hình
   const w = innerWidth, h = innerHeight, phone = isPhone();
   if (at.view === "home") return document.querySelector(`[data-scene=${at.spot}] .stage`).getBoundingClientRect();
+  if (at.view === "choose") return document.querySelector("#choose .stage").getBoundingClientRect();
   if (at.view === "library") return phone ? area(0, 60, w, h * .44) : area(SIDE, h * .1, w - SIDE, h * .62);
   if (at.view === "result") return phone ? area(0, 56, w, h * .28) : area(w * .5, 80, w * .46, h - 140);
   return area(0, h * .1, w, h * .64);
@@ -2221,16 +2226,17 @@ function reach(m, box, dir) { // khoảng cách gần nhất mà cả khối v�
 function tone(c, light = c) { fx.accent.value.set(light); MAT.glow.emissive.set(light); MAT.body.color.set(c === GOLD ? "#ffcf73" : c); }
 const GOLD = "#ffc258", RED = "#ff5a45", MINT = "#4fe3a0", STEEL = "#cdd8e6";
 function wear(on) { for (const m of lit) { m.material = on ? m.userData.real : m.userData.xray; m.castShadow = on; } }
+const poseOf = (q, whole) => q[0] + ":" + (whole ? "" : q[1]);
 function focus(q, whole) { // whole: cho cả mô hình hiện thật. Thứ cũ mờ đi trước, thứ mới mới hiện lên
   seen = [q, whole]; clearTimeout(swapping); paint(q); const same = cur === modelOf(q[0]);
-  if (calm || !cur || fx.fade.value < .06 || same && !lit.length) return put(q, whole);
+  if (calm || !cur || fx.fade.value < .06 || same && (!lit.length || posed === poseOf(q, whole))) return put(q, whole); // đang đúng thứ này rồi thì chỉ dời chỗ, không chớp tắt
   if (!same) part = null; leaving = same ? "part" : "all"; swapping = setTimeout(put, 170, q, whole);
 }
 function put(q, whole) {
-  if (posed !== q || cur !== modelOf(q[0])) { sway = 0; glow = calm ? 1 : 0; } posed = q; leaving = false; wear(false); tone(whole ? STEEL : GOLD, whole ? WORLD[world][2] : GOLD); // cả khối hiện thật thì mang màu thép, màu vàng chỉ dành cho phần cần gọi tên
+  if (posed !== poseOf(q, whole) || !lit.length) { sway = 0; glow = calm ? 1 : 0; } posed = poseOf(q, whole); leaving = false; wear(false); tone(whole ? STEEL : GOLD, whole ? WORLD[world][2] : GOLD); // cả khối hiện thật thì mang màu thép, màu vàng chỉ dành cho phần cần gọi tên
   if (q[0] === "openBox") fx.accent.value.set(WORLD[world][2]); // vỏ hộp ánh màu nền, chỉ lõi là vàng
   if (at.view !== view) glide = .9; at = { view, spot };
-  const m = modelOf(q[0]), swap = cur !== m, phone = isPhone(), far = view === "home" || view === "result" || view === "library" && phone, aspect = camera.aspect * (view === "library" && !phone ? 1 - SIDE / innerWidth : 1);
+  const m = modelOf(q[0]), swap = cur !== m, phone = isPhone(), far = view === "home" || view === "choose" || view === "result" || view === "library" && phone, aspect = camera.aspect * (view === "library" && !phone ? 1 - SIDE / innerWidth : 1);
   if (swap) { if (cur) cur.g.visible = false; cur = m; m.g.visible = true; reveal = calm ? 1 : 0; snap = true; }
   part = whole ? { u: m.units.filter(u => !u.only), out: ZERO } : m.p[q[1]]; const on = [...part.u, ...(part.show ?? [])]; for (const u of m.units) if (u.only) u.g.visible = on.includes(u);
   lit = on.flatMap(u => u.meshes); wear(true);
@@ -2306,7 +2312,7 @@ const TEXT = {
     duelTitle: "Cùng một bộ phận. Ai\u00a0gọi tên trước?", duelText: "Hai người thấy cùng một mô hình và đua nhau trong 60 giây. Chế độ này đang được làm, hiện giờ bạn luyện một mình trước đã.", you: "Bạn", rival: "Đối thủ", soon: "Sắp có",
     about: "Tên gọi có thể hơi khác giữa các giáo trình. Khi đó cứ theo lớp của bạn.", toTop: "Lên đầu trang", code: "GitHub", parts: n => n + " phần",
     search: "Tìm theo tên, ví dụ: cache", none: "Không có phần nào tên như vậy. Thử từ ngắn hơn hoặc tên tiếng Anh.", legend: "Chấm xanh là phần bạn đã gọi đúng khi chơi.", back: "Danh sách", prev: "Phần trước", next: "Phần sau",
-    quit: "Thoát", again: "Chơi lượt nữa", menu: "Về trang chủ", input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
+    quit: "Thoát", again: "Chơi lượt nữa", change: "Đổi môn", ask: "Bạn chơi môn nào?", askText: "Bấm vào một môn là bắt đầu luôn: 14 phần trong 60 giây.", input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
     points: n => n + " điểm", verdict: (n, of) => `${n} trên ${of}`, missed: "Mấy phần này chưa gọi được tên. Bấm vào để soi lại:", perfect: (n, s) => `Bạn gọi đúng tên cả ${n} phần, còn dư ${s} giây.` },
   en: { page: "Thấu: no more black boxes", title: "No more black\u00a0boxes.", lead: "See through computers, data structures and networks in 3D. A part lights up, you name it. Each round lasts 60 seconds.",
     how: "Rules", topics: "Subjects", library: "Library", duel: "1v1 duel", sys: "Computer systems", dsa: "Data structures and algorithms", net: "Computer networking", play: "Start playing",
@@ -2317,7 +2323,7 @@ const TEXT = {
     duelTitle: "Same part. Who\u00a0names it first?", duelText: "Two players see the same model and race for 60 seconds. This mode is still being built, so for now you can train solo.", you: "You", rival: "Rival", soon: "Coming soon",
     about: "Textbooks sometimes use slightly different names. When yours differs, go with your class.", toTop: "Back to top", code: "GitHub", parts: n => n + " parts",
     search: "Search by name, e.g. cache", none: "No part has that name. Try a shorter word or the Vietnamese name.", legend: "A green dot marks a part you have named in a round.", back: "All parts", prev: "Previous", next: "Next",
-    quit: "Quit", again: "Play another round", menu: "Back to home", input: "Name of the glowing part", tip: "Drag to rotate.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
+    quit: "Quit", again: "Play another round", change: "Change subject", ask: "Which subject?", askText: "Select one and the round starts: 14 parts in 60 seconds.", input: "Name of the glowing part", tip: "Drag to rotate.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
     points: n => n + (n === 1 ? " point" : " points"), verdict: (n, of) => `${n} out of ${of}`, missed: "You didn't name these. Select one to see it again:", perfect: (n, s) => `You named all ${n} parts with ${s} ${s === 1 ? "second" : "seconds"} left.` },
 };
 let lang = "vi";
@@ -2329,7 +2335,7 @@ function speak(l) {
   lang = l; save("lang", l); document.documentElement.lang = l; document.title = T("page");
   document.querySelectorAll("[data-t]").forEach(e => { const t = T(e.dataset.t); e.textContent = typeof t === "function" ? t(ALL.length) : t; });
   document.querySelectorAll("[data-n]").forEach(e => { e.textContent = T("parts")(TOPICS[e.dataset.n].length); });
-  $("topics").setAttribute("aria-label", T("topics")); $("input").setAttribute("aria-label", T("input")); $("search").placeholder = T("search"); $("search").setAttribute("aria-label", T("search"));
+  $("input").setAttribute("aria-label", T("input")); $("search").placeholder = T("search"); $("search").setAttribute("aria-label", T("search"));
   $("langs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   for (const t in BANK) $(t).querySelector(".chapters").replaceChildren(...BANK[t].map(c => { // mỗi chương dẫn tới đúng chỗ trong thư viện
     const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", c[2].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", c[2][0]); };
@@ -2337,7 +2343,7 @@ function speak(l) {
   }));
   $("names").replaceChildren(...SHELF.map(q => { const b = el("button", nameOf(q)); b.onclick = () => { setTopic(topicOf(q)); $("search").value = ""; visit("#library", q, true); }; b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(() => peek(q), 90); }; return b; }));
   const same = ALL.find(q => q[0] === "collide"), n = nameOf(same).replace(SKIP, ""); slots($("mine"), nameOf(same), n.slice(0, -2)); slots($("theirs"), nameOf(same), n.slice(0, -4));
-  if (view === "library") { drawList(); if (picked) describe(picked); } else if (view === "home") enter(spot); else if (view === "result") result();
+  if (view === "library") { drawList(); if (picked) describe(picked); } else if (view === "home") enter(spot); else if (view === "result") result(); // trang chọn môn chỉ có chữ, đổi chữ là đủ
 }
 for (const t in BANK) $(t).querySelector(".chapters").onpointerleave = () => { if (view === "home" && spot === t) { clearTimeout(demo); demo = setTimeout(enter, 260, t); } };
 $("langs").onclick = e => { if (e.target.dataset.lang) speak(e.target.dataset.lang); };
@@ -2366,9 +2372,11 @@ function slots(box, name, text, state) {
 /* ---------- Đi lại giữa các trang ---------- */
 let topic = "sys", deck = [], passed = [], q, score, left, total, locked = true, timer, wait, demo;
 const known = new Set(JSON.parse(saved("known") ?? "[]")), keyOf = q => q[0] + ":" + q[1], topicOf = q => Object.keys(TOPICS).find(t => TOPICS[t].includes(q)); // known: những phần đã gọi đúng tên
-function setTopic(t) { topic = t; document.querySelector(`[name=topic][value=${t}]`).checked = true; }
+function setTopic(t) { topic = t; }
+let homeY; // chỗ đang đọc dở ở trang chủ, để bấm quay lại thì về đúng đó
 function show(id) {
-  view = id; document.body.dataset.view = id; for (const v of ["home", "library", "play", "result"]) $(v).hidden = v !== id;
+  if (view === "home" && id !== "home") homeY = scrollY;
+  view = id; document.body.dataset.view = id; for (const v of ["home", "choose", "library", "play", "result"]) $(v).hidden = v !== id;
   controls.enableZoom = id !== "home"; renderer.domElement.style.touchAction = id === "home" ? "pan-y" : "none"; mark(); // trang chủ phải cuộn được
 }
 function mark() { // thanh trên cùng: đang ở mục nào
@@ -2379,11 +2387,11 @@ function mark() { // thanh trên cùng: đang ở mục nào
 function visit(hash, ...args) { if (location.hash !== hash) history.pushState(null, "", hash); route(true, ...args); }
 let exit;
 function route(smooth, ...args) {
-  const id = location.hash.slice(1), to = id === "library" || id === "play" || id === "result" && last ? id : "home"; clearTimeout(exit);
+  const id = location.hash.slice(1), to = id === "library" || id === "choose" || id === "play" || id === "result" && last ? id : "home"; clearTimeout(exit);
   const arrive = () => {
-    if (to === "library") return library(...args); if (to === "play") return start(); if (to === "result") return result();
+    if (to === "library") return library(...args); if (to === "choose") return choose(); if (to === "play") return start(); if (to === "result") return result();
     stop(); const fresh = view !== "home"; if (fresh) show("home");
-    const y = $(id)?.classList.contains("scene") ? $(id).offsetTop : 0; scrollTo({ top: y, behavior: smooth && !fresh && !calm ? "smooth" : "instant" }); if (fresh) sense(true);
+    const y = fresh && !smooth && homeY !== undefined ? homeY : $(id)?.classList.contains("scene") ? $(id).offsetTop : 0; scrollTo({ top: y, behavior: smooth && !fresh && !calm ? "smooth" : "instant" }); if (fresh) sense(true);
   };
   if (calm || !view || to === view || TOUCH && to === "play") return arrive(); // điện thoại chỉ bật bàn phím khi ô nhập được chọn ngay trong cú chạm
   stop(); if (to === "play" || view === "play") { leaving = "all"; part = null; }
@@ -2401,7 +2409,7 @@ function sense(now) { // phần nào đang nằm giữa màn hình
 addEventListener("scroll", () => sense(), { passive: true });
 function enter(id) {
   clearTimeout(demo); spot = id; mark();
-  if (id === "top" || id === "how") play1(); else if (id === "shelf") peek(SHELF[0]); else if (id === "end") focus(["openBox", "open"]); else focus([{ sys: "pc", dsa: "redBlack", net: "lan", duel: "collide" }[id]], true);
+  if (id === "top" || id === "how") play1(); else if (id === "shelf") peek(SHELF[0]); else if (id === "end") focus(["openBox", "open"]); else focus([FACE[id] ?? "collide"], true);
 }
 function peek(q) { // lần lượt soi từng cái tên trong phần giới thiệu thư viện
   const i = SHELF.indexOf(q); [...$("names").children].forEach((b, k) => b.classList.toggle("on", k === i)); focus(q); clearTimeout(demo); if (!calm) demo = setTimeout(() => peek(SHELF[(i + 1) % SHELF.length]), 4200);
@@ -2417,6 +2425,14 @@ function play1() { // tự chơi mẫu một phần: sáng lên, gõ tên, chuy�
   };
   demo = setTimeout(type, 1500, 1);
 }
+
+/* ---------- Trang chọn môn ---------- */
+const FACE = { sys: "pc", dsa: "redBlack", net: "lan" }; // mô hình đại diện cho mỗi môn
+function choose() { stop(); show("choose"); look(topic); $("topics").querySelector(".on").focus({ preventScroll: true }); }
+function look(t) { // rê tới môn nào thì mô hình và màu nền của môn đó hiện ra
+  setTopic(t); $("topics").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.value === t)); clearTimeout(demo); demo = setTimeout(focus, seen?.[0][0] === FACE[t] ? 0 : 90, [FACE[t]], true);
+}
+$("topics").querySelectorAll("button").forEach(b => { b.onpointerenter = b.onfocus = () => { if (view === "choose" && topic !== b.value) look(b.value); }; b.onclick = () => { setTopic(b.value); visit("#play"); }; });
 
 /* ---------- Thư viện ---------- */
 let picked, shown = [];
@@ -2480,14 +2496,12 @@ function result() {
   show("result"); if (missed.length) $("review").querySelector("button").click(); else focus(q, true); // đúng hết: cả mô hình hiện thật
   $("again").focus({ preventScroll: true });
 }
-document.querySelectorAll("[name=topic]").forEach(r => r.onchange = () => { topic = r.value; enter(spot); });
-document.querySelectorAll("[data-play]").forEach(b => b.onclick = () => { if (view === "home" && BANK[spot]) setTopic(spot); visit("#play"); }); // đang đọc môn nào thì chơi môn đó
-$("again").onclick = () => visit("#play"); $("quit").onclick = () => visit("#top");
+document.querySelectorAll("[data-play]").forEach(b => b.onclick = () => { if (view === "home" && BANK[spot]) setTopic(spot); visit("#choose"); }); // đang đọc môn nào thì trang chọn môn mở sẵn mô hình môn đó
+$("again").onclick = () => visit("#play"); $("quit").onclick = () => visit("#choose");
 $("skip").onclick = () => { settle(false); $("input").focus(); };
 $("input").oninput = () => { if (locked) return; const v = $("input").value; slots($("slots"), nameOf(q), v); if (plain(v) === plain(nameOf(q))) settle(true); };
 $("input").onkeydown = e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); settle(false); } };
 renderer.domElement.addEventListener("pointerup", () => { if (view === "play") $("input").focus(); });
-topic = document.querySelector("[name=topic]:checked").value;
 if (["#play", "#result"].includes(location.hash)) history.replaceState(null, "", "#top"); // tải lại trang thì không tự vào trận
 history.scrollRestoration = "manual"; ["pc", "redBlack", "lan", "collide", "osi", "openBox"].forEach(warm); view = ""; speak(lang); route(false); window.ready = true;
 setTimeout(() => requestAnimationFrame(() => $("boot").classList.add("gone")), 120); // vài khung hình đầu luôn nặng, để màn chờ che đi
