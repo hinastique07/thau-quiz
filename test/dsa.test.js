@@ -1,7 +1,4 @@
-// Kiểm tra bộ sinh câu DSA. Chạy: node dsa.test.js
-// Mỗi kiểu sinh 400 câu. Đáp án được tính lại bằng cách khác, đọc từ chính hình vẽ, rồi so với luật của câu.
-const assert = require("assert"), fs = require("fs"), Dsa = require("./dsa.js");
-const nums = s => (s.match(/\d+/g) ?? []).map(Number), up = (a, b) => a - b;
+const { assert, nums, up, film, firstBad, turnsOf, moves, run } = require("./common.js");
 const cells = items => items.filter(s => /^c\d+$/.test(s.id)).sort((a, b) => a.x - b.x).map(s => +s.id.slice(1));
 function treeOf(items) { // dựng lại cây từ vị trí các nút trên hình
   const n = items.filter(s => /^n\d+$/.test(s.id)), by = {}; for (const s of n) { const d = Math.round(s.y / 84), i = Math.round((s.x / W(items) + .5) * 2 ** d - .5) + 2 ** d; by[i] = +s.id.slice(1); } return by;
@@ -10,10 +7,11 @@ const W = items => items.some(s => s.id === "room") ? 520 : items.some(s => s.c 
 const height = (t, i) => t[i] === undefined ? 0 : 1 + Math.max(height(t, 2 * i), height(t, 2 * i + 1));
 const graphOf = items => { const name = {}, e = []; for (const s of items) { if (/^v\d$/.test(s.id)) name[s.id[1]] = s.t; if (/^r\d\d$/.test(s.id)) e.push([+s.id[1], +s.id[2], s.t]); } return { name, e }; };
 
-const film = t => Array.from({ length: t.last + 1 }, (_, n) => { t.step = n; t.still = false; const items = t.draw([], 0), on = items.find(s => /^v\d$/.test(s.id) && s.c.includes("key")); return { items, say: items.find(s => s.id === "say").s.replace(/<[^>]*>/g, ""), on: on && +on.id[1] }; }); // xem lại từng khung máy chạy
-const firstBad = (t, ok) => assert.equal(film(t).findIndex((f, n) => n && !ok(f, n)), t.bug); // chỗ sai đầu tiên phải đúng là chỗ câu hỏi nói
-const turnsOf = t => { const done = [], fell = []; while (done.length < t.need) { fell.push(t.draw(done, 0).find(s => s.fall).t); done.push(t.want("L", done) ? "L" : "R"); assert(t.want(done.at(-1), done.slice(0, -1)) && !t.want(done.at(-1) === "L" ? "R" : "L", done.slice(0, -1))); } return fell.map((x, i) => [x, done[i]]); };
-const moves = ks => ks.map(k => k.split(">"));
+const passes = { // ba cách sắp xếp viết theo kiểu khác với dsa.js: chỉ nhìn kết quả sau mỗi lượt
+  selection: a => [1, 2, 3].map(n => { const b = [...a]; for (let i = 0; i < n; i++) { const m = b.indexOf(Math.min(...b.slice(i)), i); b.splice(m, 1, b[i]); b[i] = [...a].sort(up)[i]; } return b; }),
+  insertion: a => [2, 3, 4].map(n => [...a.slice(0, n).sort(up), ...a.slice(n)]),
+  bubble: a => [1, 2, 3].map(n => { const b = [...a]; for (let r = 0; r < n; r++) for (let j = 1; j < b.length; j++) if (b[j - 1] > b[j]) b.splice(j - 1, 2, b[j], b[j - 1]); return b; }),
+};
 
 const check = {
   sweep(t) { const p = nums(t.ask[0])[0]; for (const [x, side] of turnsOf(t)) assert.equal(side, x < p ? "L" : "R"); },
@@ -71,7 +69,7 @@ const check = {
   gap(t, ks) { const a = cells(t.draw(ks, 0)); assert.deepEqual(a, [...a].sort(up)); assert.equal(a.length, 5); },
   split(t, ks) { const p = nums(t.ask[0])[0], a = cells(t.draw(ks, 0)), i = a.indexOf(p); assert(a.slice(0, i).every(v => v < p) && a.slice(i).every(v => v >= p)); },
   blend(t, ks) { const a = cells(t.draw(ks, 0)); assert.deepEqual(a, [...a].sort(up)); assert.equal(a.length, 7); },
-  guess(t, [k], items) { const rows = [0, 1, 2, 3].map(j => items.filter(s => s.id.startsWith(`c${j}-`)).map(s => s.t)); assert.deepEqual(Dsa.passes[k](rows[0]), rows.slice(1)); assert.equal(Object.values(Dsa.passes).filter(f => String(f(rows[0])) === String(rows.slice(1))).length, 1); },
+  guess(t, [k], items) { const rows = [0, 1, 2, 3].map(j => items.filter(s => s.id.startsWith(`c${j}-`)).map(s => s.t)); assert.deepEqual(passes[k](rows[0]), rows.slice(1)); assert.equal(Object.values(passes).filter(f => String(f(rows[0])) === String(rows.slice(1))).length, 1); },
   halve(t, ks, items) { const v = nums(t.ask[0])[0], a = cells(items); let l = 0, r = 8; for (const k of ks) { const m = Math.floor((l + r) / 2); assert.equal(k, "c" + a[m]); if (a[m] < v) l = m + 1; else r = m - 1; } assert.equal(ks.at(-1), "c" + v); },
   speed(t, [k], items) { // chạy thử đoạn code với n nhỏ và n lớn rồi so tốc độ tăng
     const src = [...items[0].s.matchAll(/<text[^>]*>(.*?)<\/text>/g)].map(m => m[1].replace(/&lt;/g, "<")).join("\n").replace(/int /g, "let "), turns = n => { let c = 0; const js = src.replace(/s \+= [^;]+;|s\+\+;|s--;/g, "c++;").replace("n /= 2;", "n = (c++, Math.floor(n / 2));"); return /for|while/.test(js) ? Function("n", `let c = 0; ${js}; return c;`)(n) : 1; };
@@ -80,25 +78,4 @@ const check = {
   race(t, ks) { const f = { "O(1)": 1, "O(log n)": 6, "O(n)": 64, "O(n log n)": 384, "O(n²)": 4096, "O(2ⁿ)": 2 ** 64 }; assert(ks.every((k, i) => !i || f[ks[i - 1]] < f[k])); },
   echo(t, [k], items) { const n = nums(t.ask[0])[0], first = items[0].s.indexOf("cout") < items[0].s.lastIndexOf("f("), out = [], f = n => { if (!n) return; if (first) out.push(n); f(n - 1); if (!first) out.push(n); }; f(n); assert.equal(k, out.join(" ")); },
 };
-
-const page = fs.readFileSync(__dirname + "/index.html", "utf8");
-const stamp = require("crypto").createHash("md5").update(fs.readFileSync(__dirname + "/dsa.js", "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8);
-assert(page.includes(`src="dsa.js?v=${stamp}"`), `Đã sửa dsa.js thì đổi số trong index.html thành: <script src="dsa.js?v=${stamp}">`); // để trình duyệt không ghép trang mới với file cũ assert.deepEqual(Object.keys(check).sort(), Object.keys(Dsa.KINDS).sort());
-for (const kind in Dsa.KINDS) {
-  for (let i = 0; i < 400; i++) {
-    const t = Dsa.make(kind), items = t.draw([], 0), done = Dsa.solve(t); check[kind](t, done, items);
-    for (const lang of [0, 1]) { assert(t.ask[lang] && t.why[lang] && !/undefined|NaN|Infinity/.test(t.ask[lang] + t.why[lang] + JSON.stringify(t.draw(done, lang))), kind); }
-    const ids = items.map(s => s.id); assert.equal(new Set(ids).size, ids.length, kind + ": trùng id"); const w = Math.max(...items.map(s => s.x + s.w / 2)) - Math.min(...items.map(s => s.x - s.w / 2)); assert(w <= 600, `${kind}: rộng ${w}`);
-    if (t.mode) { // hình không được chạy ra ngoài khung đã tính lúc đầu
-      if (t.mode === "watch") { t.step = 0; t.still = false; assert(!t.want("stop")); t.step = t.bug; assert(t.want("stop") && t.last >= t.bug); }
-      const edge = s => [s.x - s.w / 2, s.x + s.w / 2, s.y - s.h / 2, s.y + s.h / 2], box = items.map(edge), lim = [0, 1, 2, 3].map(i => Math[i % 2 ? "max" : "min"](...box.map(b => b[i]))), pics = t.mode === "watch" ? film(t).map(f => f.items) : done.map((_, n) => t.draw(done.slice(0, n + 1), 0));
-      for (const s of pics.flat()) if (s.c !== "gone") { const b = edge(s); assert(b[0] >= lim[0] - 24 && b[1] <= lim[1] + 24 && b[2] >= lim[2] - 24 && b[3] <= lim[3] + 24, `${kind}: ${s.id} ra ngoài khung ${b} / ${lim}`); }
-    }
-    assert(Dsa.keysOf(t, []).filter(k => t.want(k, [])).length < Dsa.keysOf(t, []).length || t.mode === "watch", kind + ": bấm đâu cũng đúng"); assert(page.includes(`["${t.about[0]}", "${t.about[1]}", `), kind + ": không có trong thư viện");
-  }
-}
-for (let i = 0; i < 600; i++) { // cả môn, rồi những phần còn lại bất kỳ của môn
-  const all = Object.keys(Dsa.KINDS), kinds = i < 200 ? all : Dsa.shuffle(all).slice(0, i % 42), d = Dsa.deal(kinds), m = d.map(t => t.mode ? "x" : "-").join(""); assert.deepEqual(d.map(t => t.kind).sort(), [...kinds].sort());
-  const n = m.split("x").length - 1, few = Math.min(n, m.length - n), run = Math.max(0, ...m.match(/x+|-+/g)?.map(r => r.length) ?? []); assert(run <= Math.max(2, Math.ceil((m.length - few) / (few + 1))), "một nhóm thao tác lặp quá nhiều câu liền: " + m);
-}
-console.log(`Đúng hết: ${Object.keys(Dsa.KINDS).length} kiểu, mỗi kiểu 400 câu.`);
+run("dsa", check);

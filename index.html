@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Thấu: không còn hộp đen</title>
-<meta name="description" content="Trò chơi ôn tập cho sinh viên công nghệ thông tin: gọi tên từng bộ phận 3D của máy tính và mạng, tự tay chạy từng bước của thuật toán.">
+<meta name="description" content="Trò chơi ôn tập cho sinh viên công nghệ thông tin: gọi tên từng bộ phận 3D của máy tính và mạng, tự tay làm việc của CPU, router và thuật toán.">
 <meta name="theme-color" content="#071321">
 <meta property="og:title" content="Thấu: không còn hộp đen">
-<meta property="og:description" content="Gọi tên bộ phận 3D, tự tay chạy thuật toán. Trò chơi ôn tập cho sinh viên công nghệ thông tin.">
+<meta property="og:description" content="Gọi tên bộ phận 3D, tự tay làm việc của CPU, router và thuật toán. Trò chơi ôn tập cho sinh viên công nghệ thông tin.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hinastique07.github.io/thau-quiz/">
 <meta property="og:image" content="https://hinastique07.github.io/thau-quiz/docs/xem-truoc.jpg">
@@ -150,9 +150,8 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 #flat svg, #board svg { width: 100%; height: 100%; min-height: 0; margin: auto; overflow: visible; }
 .fig, .board { --c-body: color-mix(in srgb, var(--film) 62%, var(--night)); --c-chip: color-mix(in srgb, var(--film) 7%, var(--night)); --c-glow: var(--text); --c-milk: var(--text); --c-alu: var(--soft); --c-dark: color-mix(in srgb, var(--film) 26%, var(--night)); --c-black: color-mix(in srgb, var(--film) 30%, var(--night)); --c-edge: color-mix(in srgb, var(--film) 46%, var(--night)); --c-red: #f0604f; --c-green: #3ecf8e; --c-blue: #5a97ff; --c-orange: #f2994a; --c-gold: var(--gold); }
 .fig text, .board text { font-weight: 600; text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; } .fig .u { transition: opacity .35s; } .fig.part .u { opacity: .26; } .fig.part :is(.on, .side) { opacity: 1; } .fig .on { --c-body: var(--gold); --c-glow: var(--gold); --c-edge: var(--gold); }
-[data-world=dsa] canvas { cursor: default; }
 
-/* Tự tay chạy thuật toán */
+/* Câu tự tay làm */
 .bench { display: none; } .hands .bench { position: fixed; z-index: 2; inset: 0; padding: 116px var(--edge) 22px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 14px; text-align: center; animation: fade .4s ease-out; } .hands .answer { display: none; } .hands .hud { background: none; }
 #ask { font-size: clamp(20px, 2.1vw, 34px); line-height: 1.32; letter-spacing: -.015em; max-width: 34em; } #board { width: 100%; min-height: 0; display: grid; outline: none; }
 .tell { min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; } #why { max-width: 62ch; } #why:empty { display: none; } #pass { color: var(--soft); }
@@ -166,6 +165,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 .board .edge.ok path, .board .edge.want path { stroke: var(--mint); stroke-width: 5; } .board .edge.no path { stroke: var(--coral); } .board .badge circle { fill: var(--mint) !important; stroke: none !important; } .board .badge text { fill: #06281c; }
 .board .side rect { fill: transparent; } .board .side.want rect { fill: color-mix(in srgb, var(--mint) 26%, var(--night)); stroke: var(--mint); } .board .side.no rect { stroke: var(--coral); } .board .gone { opacity: 0; pointer-events: none; } .board .say text { fill: var(--text); } .board .been circle { fill: var(--c-dark); }
 .board .alarm rect { fill: var(--coral); stroke: var(--coral); } .board .alarm text { fill: #2b0b07; } .board .alarm.live:hover rect { fill: color-mix(in srgb, var(--coral) 84%, white); stroke: var(--coral); }
+.board .end text { text-anchor: end; } .board .sign :is(path, circle) { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .board .sum.note text { font-weight: 600; }
 .board .plug circle { fill: var(--gold); stroke: none; } .board .plug .touch { fill: transparent !important; stroke: none !important; } .board .plug.live:is(:hover, .armed) circle:not(.touch) { fill: var(--text); } .board .grip { cursor: grab; touch-action: none; } .board .drop { pointer-events: all; } .board .armed :is(circle, rect):not(.touch) { stroke: var(--text); stroke-width: 4; } .board .near :is(circle, rect) { stroke: var(--mint); stroke-width: 4; }
 .board .pull { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linecap: round; pointer-events: none; } .board .hint path { fill: none; stroke: var(--mint); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 10; } .board.swipe { touch-action: none; }
 .board .edge .touch { stroke: transparent !important; stroke-width: 36 !important; } .board rect.touch { fill: transparent !important; stroke: none !important; }
@@ -351,7 +351,10 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 <div id="noGl" hidden>Không tải được phần 3D. Kiểm tra kết nối mạng rồi tải lại trang.<br>Could not load the 3D scene. Check your connection and reload.</div>
 <script>window.addEventListener("error", () => { if (!window.ready) document.getElementById("noGl").hidden = false; }, true);</script>
 
-<script src="dsa.js?v=018ffcd0"></script>
+<script src="js/lab.js?v=6db83973"></script>
+<script src="js/dsa.js?v=e837e732"></script>
+<script src="js/sys.js?v=e522f97c"></script>
+<script src="js/net.js?v=fca9ffee"></script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -2269,7 +2272,7 @@ function stage() { // khung chữ nhật trên màn hình dành cho mô hình
 }
 let world = "sys", sway = 0;
 function paint(q) { // đổi màu nền theo môn của thứ đang được soi
-  world = q[0].svg ? "dsa" : topicOf(q) ?? Object.keys(TOPICS).find(t => TOPICS[t].some(x => x[0] === q[0])) ?? topic; document.documentElement.dataset.world = world;
+  world = q[0].world ?? topicOf(q) ?? Object.keys(TOPICS).find(t => TOPICS[t].some(x => x[0] === q[0])) ?? topic; document.documentElement.dataset.world = world;
 }
 const mixer = new THREE.Color(), blend = (c, hex, k) => c.lerp(mixer.set(hex), k);
 function reach(m, box, dir) { // khoảng cách gần nhất mà cả khối vẫn nằm gọn trong khung, kể cả khi đung đưa
@@ -2368,30 +2371,30 @@ renderer.setAnimationLoop(() => {
 /* ---------- Hai ngôn ngữ ---------- */
 const TOUCH = matchMedia("(hover: none)").matches; // màn hình cảm ứng thì không có phím Tab
 const TEXT = {
-  vi: { page: "Thấu: không còn hộp đen", title: "Không còn hộp\u00a0đen.", lead: "Gọi tên từng bộ phận 3D của máy tính và mạng, rồi tự tay chạy từng bước của thuật toán. Ôn theo tốc độ của bạn, không tính giờ.",
+  vi: { page: "Thấu: không còn hộp đen", title: "Không còn hộp\u00a0đen.", lead: "Gọi tên từng bộ phận 3D, rồi tự tay làm việc của CPU, của router, của thuật toán. Ôn theo tốc độ của bạn, không tính giờ.",
     how: "Luật chơi", topics: "Môn học", library: "Thư viện", sys: "Hệ thống máy tính", dsa: "Cấu trúc dữ liệu và giải thuật", net: "Mạng máy tính", play: "Vào chơi",
-    howTitle: "Gọi tên nó. Tự\u00a0tay chạy nó.", s1: "Gọi tên bộ phận", s1p: "Môn Hệ thống và môn Mạng: một phần của mô hình sáng lên, bạn gõ tên nó. Gõ có dấu hay không dấu đều được.",
-    s2: "Tự tay chạy thuật toán", s2p: "Môn Cấu trúc dữ liệu: bấm theo thứ tự, gạt số sang hai bên, nối dây, hoặc bắt bước máy làm sai.", s3: "Đúng thì xong, sai thì gặp lại", s3p: "Câu đúng được lưu và không hỏi lại. Câu sai hoặc chưa làm sẽ quay lại ở lượt sau. Không tính giờ, nghỉ lúc nào cũng được.",
-    sysText: "Từ một bit và một cổng logic, lên tới CPU, bộ nhớ và tập lệnh LEGv8.", dsaText: "Môn này bạn làm thay cho máy: gạt số quanh chốt, kéo lại con trỏ, bắt bước máy chạy sai. Làm sai thì có ngay lời giải để bạn đọc vì sao.", netText: "Đi theo một gói tin: từ trình duyệt xuống sợi cáp, qua router, tới máy chủ.",
+    howTitle: "Gọi tên nó. Tự\u00a0tay chạy nó.", s1: "Gọi tên bộ phận", s1p: "Thứ nhìn thấy ngoài đời, như RAM hay router, thì hiện thành mô hình 3D. Phần nào sáng lên, bạn gõ tên phần đó, có dấu hay không dấu đều được.",
+    s2: "Tự tay làm phần còn lại", s2p: "Khái niệm thì phải làm mới hiểu: bật bit, chọn đường cho gói tin, gạt sang hai bên, kéo thẻ vào ô, hoặc bắt bước máy làm sai.", s3: "Đúng thì xong, sai thì gặp lại", s3p: "Câu đúng được lưu và không hỏi lại. Câu sai hoặc chưa làm sẽ quay lại ở lượt sau. Không tính giờ, nghỉ lúc nào cũng được.",
+    sysText: "Gọi tên linh kiện trên dàn máy thật, rồi làm thay CPU: đổi số, chạy từng lệnh LEGv8, tìm chỗ cho dữ liệu trong cache.", dsaText: "Môn này bạn làm thay cho máy: gạt số quanh chốt, kéo lại con trỏ, bắt bước máy chạy sai. Làm sai thì có ngay lời giải để bạn đọc vì sao.", netText: "Gọi tên thiết bị, rồi đi theo một gói tin: bắt tay TCP, chia mạng con, chọn đường, bắt switch chuyển nhầm.",
     libTitle: "Muốn soi kỹ, cứ thong thả.", libText: n => `Thư viện có đủ ${n} phần và không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xem hình, đọc lời giải thích ngắn.`, libOpen: "Mở thư viện",
     about: "Tên gọi có thể hơi khác giữa các giáo trình, khi đó cứ theo lớp của bạn. Chế độ đấu 1v1 đang được làm.", toTop: "Lên đầu trang", code: "GitHub",
     search: "Tìm theo tên, ví dụ: cache", none: "Không có phần nào tên như vậy. Thử từ ngắn hơn hoặc tên tiếng Anh.", legend: "Chấm xanh là phần bạn đã làm đúng khi chơi.", back: "Danh sách", prev: "Phần trước", next: "Phần sau",
     quit: "Kết thúc", change: "Đổi môn", ask: "Bạn chơi môn nào?", askText: "Bấm vào một môn là bắt đầu luôn. Câu đúng được lưu lại, câu sai hoặc chưa làm sẽ gặp lại ở lượt sau.",
-    byName: n => `Gõ tên bộ phận đang sáng, ${n} câu`, byHand: n => `Bấm, gạt, bắt lỗi, nối dây, ${n} câu`, some: (n, of) => `Đã đúng ${n}/${of}, còn ${of - n} câu`, full: n => `Đã đúng hết ${n} câu`, chapters: "Chọn chương", wipe: "Làm lại từ đầu", sure: n => `Xóa ${n} câu đã đúng? Bấm lần nữa để xóa`,
-    no3d: "Trình duyệt này chưa bật được 3D nên hiện chỉ chơi được môn Cấu trúc dữ liệu và giải thuật. Bạn thử bật tăng tốc phần cứng trong cài đặt, hoặc dùng trình duyệt khác.", need3d: "Môn này cần 3D", sound: "Âm thanh",
+    byBoth: n => `Gọi tên bộ phận, tự tay làm, ${n} câu`, byHand: n => `Bấm, gạt, bắt lỗi, nối dây, ${n} câu`, some: (n, of) => `Đã đúng ${n}/${of}, còn ${of - n} câu`, full: n => `Đã đúng hết ${n} câu`, chapters: "Chọn chương", wipe: "Làm lại từ đầu", sure: n => `Xóa ${n} câu đã đúng? Bấm lần nữa để xóa`,
+    no3d: "Trình duyệt này chưa bật được 3D nên bạn chơi được các câu tự tay làm, chưa có phần gọi tên mô hình. Muốn đủ cả, hãy bật tăng tốc phần cứng trong cài đặt hoặc dùng trình duyệt khác.", sound: "Âm thanh",
     flick: TOUCH ? "Vuốt hoặc bấm." : "Vuốt, bấm hoặc dùng phím mũi tên.", watch: TOUCH ? "" : "Bấm nút hoặc phím cách.", wire: "Kéo, hoặc bấm chỗ bắt đầu rồi bấm chỗ tới.", soon1: "Chưa sai, máy sẽ sai ở bước này.", late1: "Trễ mất rồi, máy đã sai ở bước này.", pass: "Bỏ qua", nextTask: "Câu tiếp", toResult: "Xem kết quả", got: (n, of) => `Đã đúng ${n}/${of}`, more: n => `Làm tiếp ${n} câu`, whole: "Làm tiếp cả môn", review: n => `Cần xem lại (${n})`, byChapter: "Theo chương", missedP: "Mấy câu chưa đúng sẽ được hỏi lại ở lượt sau.", cleanP: "Câu nào đã làm bạn cũng đúng.", all: (n, part) => `Bạn đã làm đúng hết ${n} câu của ${part ? "chương" : "môn"} này.`, input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", swap: "Bấm vào bộ phận khác để đổi câu.", tapDone: "Bộ phận này bạn đã làm đúng rồi.", tapLater: "Bộ phận này sẽ được hỏi lại ở lượt sau.", tapOther: "Bộ phận này thuộc chương khác.", tapNone: "Chỗ này không có câu hỏi riêng.", touch: "Bấm vào bộ phận khác trên mô hình để xem nó.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
     verdict: (n, of) => `${n} trên ${of}` },
-  en: { page: "Thấu: no more black boxes", title: "No more black\u00a0boxes.", lead: "Name the 3D parts of computers and networks, then run algorithms by hand, one step at a time. Go at your own pace, there is no clock.",
+  en: { page: "Thấu: no more black boxes", title: "No more black\u00a0boxes.", lead: "Name the 3D parts, then do the work of a CPU, a router and an algorithm by hand. Go at your own pace, there is no clock.",
     how: "Rules", topics: "Subjects", library: "Library", sys: "Computer systems", dsa: "Data structures and algorithms", net: "Computer networking", play: "Start playing",
-    howTitle: "Name it. Then\u00a0run it yourself.", s1: "Name the part", s1p: "Computer systems and networking: one part of the model lights up and you type its name. Capitals, spaces and hyphens don't matter.",
-    s2: "Run the algorithm by hand", s2p: "Data structures: tap in order, flick numbers to either side, connect pointers, or catch the step the machine gets wrong.", s3: "Right is done, wrong comes back", s3p: "Correct answers are saved and not asked again. Wrong or unanswered ones return next round. There is no clock, so stop whenever you like.",
-    sysText: "From a single bit and a single logic gate up to the CPU, memory and LEGv8 instructions.", dsaText: "Here you do the machine's work: flick numbers around a pivot, rewire pointers, catch the step the machine gets wrong. Make a mistake and you see right away why.", netText: "Follow one packet: from the browser down to the cable, through routers, to the server.",
+    howTitle: "Name it. Then\u00a0run it yourself.", s1: "Name the part", s1p: "Things you can see in real life, such as RAM or a router, appear as 3D models. When a part lights up, type its name. Capitals, spaces and hyphens don't matter.",
+    s2: "Do the rest by hand", s2p: "Ideas make sense once you do them: switch on bits, choose a packet's route, flick cards to either side, drag them into place, or catch the step the machine gets wrong.", s3: "Right is done, wrong comes back", s3p: "Correct answers are saved and not asked again. Wrong or unanswered ones return next round. There is no clock, so stop whenever you like.",
+    sysText: "Name the parts of a real computer, then do the CPU's job: convert numbers, run LEGv8 instructions, find data a place in the cache.", dsaText: "Here you do the machine's work: flick numbers around a pivot, rewire pointers, catch the step the machine gets wrong. Make a mistake and you see right away why.", netText: "Name the devices, then follow a packet: shake hands over TCP, split subnets, choose routes, catch a switch sending things the wrong way.",
     libTitle: "Take your time and look closer.", libText: n => `The library holds all ${n} parts, with no clock. Search by English or Vietnamese name, look at the picture and read a short explanation.`, libOpen: "Open the library",
     about: "Textbooks sometimes use slightly different names. When yours differs, go with your class. A 1v1 mode is in the works.", toTop: "Back to top", code: "GitHub",
     search: "Search by name, e.g. cache", none: "No part has that name. Try a shorter word or the Vietnamese name.", legend: "A green dot marks a part you got right in a round.", back: "All parts", prev: "Previous", next: "Next",
     quit: "Finish", change: "Change subject", ask: "Which subject?", askText: "Select one to begin. Correct answers are saved. Wrong or unanswered ones come back next round.",
-    byName: n => `Type the glowing part's name, ${n} questions`, byHand: n => `Tap, flick, spot, connect, ${n} questions`, some: (n, of) => `${n}/${of} correct, ${of - n} to go`, full: n => `All ${n} correct`, chapters: "Chapters", wipe: "Start over", sure: n => `Erase ${n} correct ${n === 1 ? "answer" : "answers"}? Select again to erase`,
-    no3d: "This browser could not turn on 3D, so only Data structures and algorithms can be played for now. Try enabling hardware acceleration in its settings, or use another browser.", need3d: "This subject needs 3D", sound: "Sound",
+    byBoth: n => `Name parts, work by hand, ${n} questions`, byHand: n => `Tap, flick, spot, connect, ${n} questions`, some: (n, of) => `${n}/${of} correct, ${of - n} to go`, full: n => `All ${n} correct`, chapters: "Chapters", wipe: "Start over", sure: n => `Erase ${n} correct ${n === 1 ? "answer" : "answers"}? Select again to erase`,
+    no3d: "This browser could not turn on 3D, so you can play the hands-on questions but not the 3D naming ones. For everything, enable hardware acceleration in its settings or use another browser.", sound: "Sound",
     flick: TOUCH ? "Swipe or tap." : "Swipe, click or use the arrow keys.", watch: TOUCH ? "" : "Press the button or the space bar.", wire: "Drag, or select the start and then the end.", soon1: "Too early. The mistake comes at this step.", late1: "Too late. The mistake was at this step.", pass: "Skip", nextTask: "Next question", toResult: "See results", got: (n, of) => `${n}/${of} correct`, more: n => `Continue, ${n} to go`, whole: "Continue the subject", review: n => `To review (${n})`, byChapter: "By chapter", missedP: "The ones you missed come back next round.", cleanP: "Everything you answered was right.", all: (n, part) => `You have got all ${n} questions in this ${part ? "chapter" : "subject"} right.`, input: "Name of the glowing part", tip: "Drag to rotate.", swap: "Select another part to switch to it.", tapDone: "You already got this part right.", tapLater: "This part comes back next round.", tapOther: "This part belongs to another chapter.", tapNone: "This spot has no question of its own.", touch: "Select another part of the model to see it.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
     verdict: (n, of) => `${n} out of ${of}` },
 };
@@ -2407,7 +2410,7 @@ function speak(l) {
   $("input").setAttribute("aria-label", T("input")); $("search").placeholder = T("search"); $("search").setAttribute("aria-label", T("search"));
   $("langs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   for (const t in BANK) $(t).querySelector(".chapters").replaceChildren(...BANK[t].map((c, i) => { // mỗi chương dẫn tới đúng chỗ trong thư viện
-    const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", SETS[t][i].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", c[2][0]); };
+    const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", c[2].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", c[2][0]); };
     b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(focus, 110, c[2][0], true); }; li.append(b); return li; // rê tới chương nào, mô hình của chương đó hiện ra
   }));
   $("names").replaceChildren(...SHELF.map(q => { const b = el("button", nameOf(q)); b.onclick = () => { setTopic(topicOf(q)); $("search").value = ""; visit("#library", q, true); }; b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(() => peek(q), 90); }; return b; }));
@@ -2438,13 +2441,14 @@ function slots(box, name, text, state) {
 }
 
 /* ---------- Đi lại giữa các trang ---------- */
-let topic = flatland ? "dsa" : "sys", chap, deck = [], passed = [], q, latest, score, total, locked = true, wait, demo;
+let topic = "sys", chap, deck = [], passed = [], q, latest, score, total, locked = true, wait, demo;
 const stored = () => { try { const a = JSON.parse(saved("known")); return Array.isArray(a) ? a : []; } catch { return []; } }; // dữ liệu lưu bị hỏng thì coi như chưa có gì
 const known = new Set(stored()), keyOf = q => q[0] + ":" + q[1], topicOf = q => Object.keys(TOPICS).find(t => TOPICS[t].includes(q)); // known: những câu đã làm đúng, không hỏi lại
 function setTopic(t, c) { topic = t; chap = c; } // c: chỉ chơi một chương, bỏ trống là cả môn
-// Bộ câu hỏi để chơi, chia theo chương: môn hệ thống và mạng là các bộ phận, môn DSA là các kiểu câu trong dsa.js
-const SETS = Object.fromEntries(Object.entries(BANK).map(([t, cs]) => [t, cs.map(c => c[2])])), idOf = x => typeof x === "string" ? "do:" + x : keyOf(x);
-SETS.dsa = BANK.dsa.map(() => []); for (const k in Dsa.KINDS) { const [m, p] = Dsa.make(k).about; SETS.dsa[BANK.dsa.findIndex(c => c[2].some(q => q[0] === m && q[1] === p))].push(k); }
+// Bộ câu hỏi để chơi, chia theo chương. Thứ nhìn thấy ngoài đời thì gọi tên trên mô hình 3D, khái niệm trừu tượng thì tự tay làm (thư mục js). Thư viện vẫn giữ đủ mọi phần
+const SEEN = ["pc", "transistor", "disk", "system", "inside", "lan", "hub", "repeater", "media", "star", "ring", "bus", "mesh", "lanHome", "wan", "satellite", "tower"], idOf = x => typeof x === "string" ? "do:" + x : keyOf(x);
+const SETS = Object.fromEntries(Object.entries(BANK).map(([t, cs]) => [t, cs.map(c => c[2].filter(q => !flatland && SEEN.includes(q[0])))])), subjectOf = k => Object.keys(BANK).find(t => Lab.SUBJECTS[t].includes(k));
+for (const k in Lab.KINDS) { const [m, p] = Lab.make(k).about, t = subjectOf(k); SETS[t][BANK[t].findIndex(c => c[2].some(q => q[0] === m && q[1] === p))].push(k); }
 const itemsOf = (t, c) => c === undefined ? SETS[t].flat() : SETS[t][c], todo = (t, c) => itemsOf(t, c).filter(x => !known.has(idOf(x))), gained = (t, c) => itemsOf(t, c).length - todo(t, c).length;
 const keep = () => save("known", JSON.stringify([...known]));
 addEventListener("storage", e => { if (e.key !== "known") return; known.clear(); stored().forEach(k => known.add(k)); }); // chơi ở hai tab cùng lúc thì tab này không ghi đè mất câu của tab kia
@@ -2476,7 +2480,7 @@ addEventListener("popstate", () => route(false));
 document.addEventListener("click", e => { const a = e.target.closest?.('a[href^="#"]'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); visit(a.getAttribute("href")); } });
 
 /* ---------- Trang chủ: mỗi phần một cảnh 3D ---------- */
-const scenes = [...document.querySelectorAll("[data-scene]")], SHELF = ["CPU", "cache hit", "flip-flop", "Karnaugh map", "stack pointer", "interrupt", "pipeline", "red-black tree", "binary search", "hash table", "quick sort", "shortest path", "recursion", "router", "DNS", "three-way handshake", "VPN", "subnet mask"].map(n => ALL.find(q => q[4] === n)).filter(q => !flatland || topicOf(q) === "dsa");
+const scenes = [...document.querySelectorAll("[data-scene]")], SHELF = ["CPU", "cache hit", "flip-flop", "Karnaugh map", "stack pointer", "interrupt", "pipeline", "red-black tree", "binary search", "hash table", "quick sort", "shortest path", "recursion", "router", "DNS", "three-way handshake", "VPN", "subnet mask"].map(n => ALL.find(q => q[4] === n)).filter(q => !flatland || modelOf(q[0]).svg);
 function sense(now) { // phần nào đang nằm giữa màn hình
   if (view !== "home") return; mark(); const off = s => { const r = s.querySelector(".stage").getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); }, s = scenes.reduce((a, b) => off(b) < off(a) ? b : a);
   if (now || s.dataset.scene !== spot) enter(s.dataset.scene); // lúc này mô hình cũ đã tan hết theo tay cuộn
@@ -2501,10 +2505,10 @@ function play1() { // tự chơi mẫu một phần: sáng lên, gõ tên, chuy�
   };
   demo = setTimeout(type, 1500, 1);
 }
-function play2() { // tự làm mẫu một câu của môn DSA, từng bước một
-  const t = Dsa.make(shuffle(["flip", "walk", "tieIn", "chain"])[0]), svg = sheet(), steps = Dsa.solve(t), n = calm ? steps.length : 0;
-  Dsa.paint(svg, t, steps.slice(0, n), L()); focus([{ svg, g: new THREE.Group(), units: [], p: {} }], true); step(1); demoBox().replaceChildren(el("span", t.ask[L()], "say")); if (calm) return;
-  const move = i => { Dsa.paint(svg, t, steps.slice(0, i), L()); if (i < steps.length) demo = setTimeout(move, 900, i + 1); else { step(2); demo = setTimeout(play1, 3600); } };
+function play2() { // tự làm mẫu một câu tự tay làm, từng bước một
+  const t = Lab.make(shuffle(["flip", "walk", "tieIn", "chain", "bits", "endian", "hops"])[0]), svg = sheet(), steps = Lab.solve(t), n = calm ? steps.length : 0;
+  Lab.paint(svg, t, steps.slice(0, n), L()); focus([{ svg, world: subjectOf(t.kind), g: new THREE.Group(), units: [], p: {} }], true); step(1); demoBox().replaceChildren(el("span", t.ask[L()], "say")); if (calm) return;
+  const move = i => { Lab.paint(svg, t, steps.slice(0, i), L()); if (i < steps.length) demo = setTimeout(move, 900, i + 1); else { step(2); demo = setTimeout(play1, 3600); } };
   demo = setTimeout(move, 2800, 1);
 }
 
@@ -2526,14 +2530,14 @@ function wiper(b, t, then) { // bấm hai lần mới xóa, để lỡ tay khôn
 }
 function drawTopics() {
   for (const li of $("topics").children) {
-    const [b, more, box] = li.children, t = b.value, all = itemsOf(t).length, n = gained(t), shut = flatland && t !== "dsa";
-    b.disabled = shut; more.hidden = shut; li.style.setProperty("--done", n / all); b.querySelector("span").textContent = shut ? T("need3d") : n === all ? T("full")(n) : n ? T("some")(n, all) : T(t === "dsa" ? "byHand" : "byName")(all);
+    const [b, more, box] = li.children, t = b.value, all = itemsOf(t).length, n = gained(t);
+    li.style.setProperty("--done", n / all); b.querySelector("span").textContent = n === all ? T("full")(n) : n ? T("some")(n, all) : T(flatland || t === "dsa" ? "byHand" : "byBoth")(all);
     more.textContent = T("chapters"); more.setAttribute("aria-label", T("chapters") + ": " + T(t)); more.setAttribute("aria-expanded", t === opened); box.hidden = t !== opened; if (box.hidden) continue;
     const ul = el("ul", undefined, "chapters"); ul.append(...rows(t)); box.replaceChildren(ul, ...(n ? [wiper(el("button", undefined, "wipe"), t, () => { drawTopics(); more.focus(); })] : []));
   }
 }
 for (const li of $("topics").children) {
-  const [b, more] = li.children; li.onpointerenter = b.onfocus = more.onfocus = () => { if (view === "choose" && topic !== b.value && !b.disabled) look(b.value); };
+  const [b, more] = li.children; li.onpointerenter = b.onfocus = more.onfocus = () => { if (view === "choose" && topic !== b.value) look(b.value); };
   b.onclick = () => { setTopic(b.value); visit("#play"); }; more.onclick = () => { const same = topic === b.value; if (!same) look(b.value); opened = opened === b.value ? undefined : b.value; drawTopics(); if (same && seen) { clearTimeout(swapping); put(...seen); } /* khung vừa đổi cỡ, canh lại mô hình cho vừa */ if (opened) li.scrollIntoView({ block: "nearest", behavior: calm ? "instant" : "smooth" }); };
 }
 
@@ -2564,19 +2568,22 @@ $("search").oninput = drawList; $("prev").onclick = () => turnTo(-1); $("nextPar
 /* ---------- Luật chơi ---------- */
 // Tự ôn: không tính giờ, chỉ hỏi những câu chưa làm đúng, lúc nào cũng kết thúc sớm được. Đồng hồ để dành cho đấu 1v1.
 function next() { if (!deck.length) return finish(); q = deck.pop(); ask(); }
-function ask() { locked = false; $("nth").textContent = total - deck.length; if (q.about) return pose(); $("input").value = ""; focus(q); slots($("slots"), nameOf(q), ""); $("tip").textContent = T("tip") + (around(q).some(x => deck.includes(x)) ? " " + T("swap") : ""); }
-// Câu tự tay làm (dsa.js): làm đúng thì đi tiếp từng bước, làm sai thì dừng lại để đọc vì sao
+function ask() { locked = false; $("nth").textContent = total - deck.length; $("play").classList.toggle("hands", !!q.about);
+  if (q.about) { clearTimeout(swapping); leaving = "all"; part = null; document.documentElement.dataset.world = world = topic; return pose(); } // mô hình 3D mờ đi, nhường chỗ cho hình phẳng
+  $("input").value = ""; focus(q); slots($("slots"), nameOf(q), ""); $("tip").textContent = T("tip") + (around(q).some(x => deck.includes(x)) ? " " + T("swap") : ""); $("input").focus();
+}
+// Câu tự tay làm (thư mục js): làm đúng thì đi tiếp từng bước, làm sai thì dừng lại để đọc vì sao
 let moves = [], board, beat; // beat: nhịp máy tự chạy ở câu bắt lỗi
 const L = () => lang === "en" ? 1 : 0, sheet = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "board"); return s; };
 function pose() {
-  moves = []; board = sheet(); board.classList.toggle("swipe", !!q.mode && q.mode !== "watch"); $("board").replaceChildren(board); $("ask").textContent = q.ask[L()]; $("why").textContent = q.mode ? T(q.mode) : ""; $("go").hidden = true; $("pass").hidden = false; Dsa.paint(board, q, moves, L(), {}, press); pulse(); $("board").focus({ preventScroll: true }); // để phím Tab đi thẳng vào hình
+  moves = []; board = sheet(); board.classList.toggle("swipe", !!q.mode && q.mode !== "watch"); $("board").replaceChildren(board); $("ask").textContent = q.ask[L()]; $("why").textContent = q.mode ? T(q.mode) : ""; $("go").hidden = true; $("pass").hidden = false; Lab.paint(board, q, moves, L(), {}, press); pulse(); $("board").focus({ preventScroll: true }); // để phím Tab đi thẳng vào hình
 }
 function press(k) {
   if (locked) return; if (!q.want(k, moves)) return settle(false, k);
-  moves.push(k); const over = moves.length === q.need; if (q.mode === "watch") q.step = q.bug; Dsa.paint(board, q, moves, L(), {}, over ? undefined : press); if (over) settle(true); else pulse();
+  moves.push(k); const over = moves.length === q.need; if (q.mode === "watch") q.step = q.bug; Lab.paint(board, q, moves, L(), {}, over ? undefined : press); if (over) settle(true); else pulse();
 }
 function pulse() { // bắt lỗi: máy tự đi từng bước, qua chỗ sai hai bước là lỡ
-  clearTimeout(beat); if (q.mode === "watch") beat = setTimeout(() => { if (++q.step > q.bug + 1) return settle(false); Dsa.paint(board, q, moves, L(), {}, press); pulse(); }, q.pace);
+  clearTimeout(beat); if (q.mode === "watch") beat = setTimeout(() => { if (++q.step > q.bug + 1) return settle(false); Lab.paint(board, q, moves, L(), {}, press); pulse(); }, q.pace);
 }
 addEventListener("keydown", e => { // gạt bằng phím mũi tên, bấm Dừng bằng phím cách
   if (view !== "play" || locked || !q.mode || e.repeat) return; const side = { ArrowLeft: "L", ArrowRight: "R" }[e.key];
@@ -2584,10 +2591,10 @@ addEventListener("keydown", e => { // gạt bằng phím mũi tên, bấm Dừng
 });
 function explain(k) {
   const soon = q.mode === "watch" && k && q.step < q.bug, late = q.mode === "watch" && !k && q.step > q.bug;
-  Dsa.paint(board, q, moves, L(), Dsa.marks(q, moves, k)); $("why").textContent = (soon ? T("soon1") + " " : late ? T("late1") + " " : "") + q.why[L()]; $("pass").hidden = true; $("go").textContent = T(deck.length ? "nextTask" : "toResult"); $("go").hidden = false; $("go").focus({ preventScroll: true });
+  Lab.paint(board, q, moves, L(), Lab.marks(q, moves, k)); $("why").textContent = (soon ? T("soon1") + " " : late ? T("late1") + " " : "") + q.why[L()]; $("pass").hidden = true; $("go").textContent = T(deck.length ? "nextTask" : "toResult"); $("go").hidden = false; $("go").focus({ preventScroll: true });
 }
 $("go").onclick = next; $("pass").onclick = () => settle(false);
-const solved = t => { const svg = sheet(); Dsa.paint(svg, t, Dsa.solve(t), L()); return { svg, g: new THREE.Group(), units: [], p: {} }; }; // hình đã giải xong, cho trang kết quả
+const solved = t => { const svg = sheet(); Lab.paint(svg, t, Lab.solve(t), L()); return { svg, world: subjectOf(t.kind), g: new THREE.Group(), units: [], p: {} }; }; // hình đã giải xong, cho trang kết quả
 function settle(ok, k) {
   if (locked) return;
   if (leaving && !q.about) { clearTimeout(swapping); put(...seen); } // trả lời nhanh hơn cả lúc đổi mô hình: đổi luôn để kịp tô màu đúng sai
@@ -2607,9 +2614,8 @@ $("sound").setAttribute("aria-pressed", loud); $("sound").onclick = () => { loud
 function start() {
   const left = todo(topic, chap); stop(); score = 0; passed = []; total = left.length;
   if (!total) { const n = itemsOf(topic, chap).length; last = { missed: [], score: n, rest: 0, total: n, t: topic, c: chap }; history.replaceState(null, "", "#result"); return result(); } // làm đúng hết rồi thì mời làm lại từ đầu
-  deck = topic === "dsa" ? Dsa.deal(left) : shuffle(left); $("subject").textContent = chap === undefined ? T(topic) : BANK[topic][chap][lang === "en" ? 1 : 0]; tally(); $("of").textContent = "/ " + total; $("play").classList.toggle("hands", topic === "dsa");
-  if (topic === "dsa") { clearTimeout(swapping); leaving = "all"; part = null; document.documentElement.dataset.world = world = topic; }
-  show("play"); next(); if (topic !== "dsa") $("input").focus();
+  deck = Lab.weave(shuffle(left.filter(x => typeof x !== "string")), Lab.deal(left.filter(x => typeof x === "string"))); $("subject").textContent = chap === undefined ? T(topic) : BANK[topic][chap][lang === "en" ? 1 : 0]; tally(); $("of").textContent = "/ " + total;
+  show("play"); next();
 }
 function stop() { clearTimeout(demo); clearTimeout(wait); clearTimeout(beat); locked = true; }
 let last; // kết quả lượt gần nhất, để đổi ngôn ngữ hay bấm quay lại vẫn xem được
@@ -2633,7 +2639,7 @@ function result() {
 }
 document.querySelectorAll("[data-play]").forEach(b => b.onclick = () => { if (view === "home" && BANK[spot]) setTopic(spot); visit("#choose"); }); // đang đọc môn nào thì trang chọn môn mở sẵn mô hình môn đó
 $("quit").onclick = finish;
-$("skip").onclick = () => { settle(false); $("input").focus(); };
+$("skip").onclick = () => { settle(false); $("input").focus(); }; // giữ bàn phím điện thoại đang bật
 $("input").oninput = () => { if (locked) return; const v = $("input").value; slots($("slots"), nameOf(q), v); if (plain(v) === plain(nameOf(q))) settle(true); };
 $("input").onkeydown = e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); settle(false); } };
 
