@@ -16,7 +16,7 @@
 
 Tự ôn không tính giờ, chơi cả môn hoặc chọn riêng một chương, nghỉ lúc nào cũng được. Mỗi môn chơi theo cách hợp với nó:
 
-- **Hệ thống máy tính, mạng máy tính:** một bộ phận 3D sáng lên, bạn gõ tên nó. Có dấu hay không dấu đều được.
+- **Hệ thống máy tính, mạng máy tính:** một bộ phận 3D sáng lên, bạn gõ tên nó. Có dấu hay không dấu đều được. Muốn trả lời bộ phận khác trước thì bấm thẳng vào nó trên mô hình.
 - **Cấu trúc dữ liệu và giải thuật:** bốn cách chơi xen kẽ nhau. Làm sai thì có ngay lời giải để bạn đọc vì sao.
   - *Bấm:* chạy thay cho máy từng bước, như chèn nút vào cây hay đi BFS.
   - *Gạt:* từng số rơi xuống, gạt sang trái hoặc phải chốt.
@@ -48,7 +48,7 @@ Mỗi phần có hình vẽ, tên và lời giải thích ngắn bằng tiếng 
 
 <img src="docs/thu-vien.jpg" alt="Thư viện đang mở phần cây khung nhỏ nhất">
 
-Không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xem hình, đọc giải thích. Phần nào đã làm đúng khi chơi sẽ có chấm xanh.
+Không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xem hình, đọc giải thích. Bấm vào bộ phận nào trên mô hình 3D là chuyển sang bộ phận đó. Phần nào đã làm đúng khi chơi sẽ có chấm xanh.
 
 ## Bên trong dự án
 
@@ -82,7 +82,7 @@ Muốn thêm một kiểu thử thách thuật toán, mở `dsa.js` và viết t
 
 ## In English
 
-**Thấu** (Vietnamese for "to see through") is a revision game for computer science students, in Vietnamese and English. In computer systems and networking, a part of a 3D model lights up and you type its name. In data structures and algorithms you do the machine's work instead: run a BFS by hand, flick numbers around a pivot, rewire a linked list, or stop the machine at the step it gets wrong. There are 41 kinds of challenge with random data, and `node dsa.test.js` checks 16,400 generated answers. Correct answers are saved; missed ones come back next round, and results are broken down by chapter. A library explains all 310 parts. Everything is drawn in code with Three.js and SVG, with no build step. [Play it in your browser](https://hinastique07.github.io/thau-quiz/) and switch to EN in the top corner.
+**Thấu** (Vietnamese for "to see through") is a revision game for computer science students, in Vietnamese and English. In computer systems and networking, a part of a 3D model lights up and you type its name, or click another part to switch to it. In data structures and algorithms you do the machine's work instead: run a BFS by hand, flick numbers around a pivot, rewire a linked list, or stop the machine at the step it gets wrong. There are 41 kinds of challenge with random data, and `node dsa.test.js` checks 16,400 generated answers. Correct answers are saved; missed ones come back next round, and results are broken down by chapter. A library explains all 310 parts. Everything is drawn in code with Three.js and SVG, with no build step. [Play it in your browser](https://hinastique07.github.io/thau-quiz/) and switch to EN in the top corner.
 
 ---
 
