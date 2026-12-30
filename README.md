@@ -73,4 +73,4 @@ Mở `index.html`, tìm `const BANK`. Mỗi câu ghi theo thứ tự này:
 
 ---
 
-Mỗi giáo trình có thể gọi tên hơi khác nhau, thấy khác với trên lớp thì theo lớp của bạn. Ý tưởng lấy cảm hứng từ trò FA Quiz. Dự án được làm cùng Claude Code.
+Mỗi giáo trình có thể gọi tên hơi khác nhau, thấy khác với trên lớp thì theo lớp của bạn.
