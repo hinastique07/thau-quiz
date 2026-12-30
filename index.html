@@ -359,9 +359,9 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 
 <script src="js/lab.js?v=6db83973"></script>
 <script src="js/dsa.js?v=e837e732"></script>
-<script src="js/sys.js?v=e522f97c"></script>
+<script src="js/sys.js?v=447faac3"></script>
 <script src="js/net.js?v=fca9ffee"></script>
-<script src="js/notes.js?v=fc9d503a"></script>
+<script src="js/notes.js?v=ccc32196"></script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -879,8 +879,8 @@ function adder() {
     [[-5, 1.6], [-5, -3.6], [1.4, -3.6]], [[3.1, -.9], [4.1, -.9], [4.1, -1.65], [5.1, -1.65]], [[3.1, -3.2], [4.1, -3.2], [4.1, -2.45], [5.1, -2.45]], [[3.2, 1.6], [8.4, 1.6]], [[6.8, -2.05], [8.4, -2.05]]]) wire(w, p.map(([a, b]) => [a, b, z]), .06);
   for (const [a, b] of [[-.7, 2], [.2, .2], [-5.9, 2.4], [-5, 1.6]]) ball(w, "glow", .14, a, b, z);
   for (const [a, b] of [[-7, 2.4], [-7, 1.6], [-7, .2], [8.4, 1.6], [8.4, -2.05]]) w.cyl("dark", .2, .4, a, b, z, "x").cyl("alu", .11, .6, a, b, z, "x");
-  const all = [x1, x2, a1, a2, or, w], up = u => some([u], [0, 0, 1]);
-  return model(g, all, [-.2, .2, 1], { xor: up(x1), and: up(a1), or: up(or), all: some(all) });
+  const all = [x1, x2, a1, a2, or, w];
+  return model(g, all, [-.2, .2, 1], { xor: some([x1, x2]), and: some([a1, a2]), or: some([or]), all: some(all) });
 }
 
 /* ---------- Đường dữ liệu một chu kỳ ---------- */
@@ -1237,17 +1237,23 @@ const shiftBits = left => solo(u => { const a = "00010110", d = left ? -1 : 1, b
 const ascii = () => solo(u => { tag(u, "A", -5, 0, 2.6, 2.6, "body", 1.6); go(u, [[-3.4, 0], [-1.9, 0]], "alu", .1); tag(u, "65", 0, 0, 2.8, 2, "blue", 1.1); go(u, [[1.7, 0], [3, 0]], "alu", .1); cells(u, "0100", 5.4, .75); cells(u, "0001", 5.4, -.75); });
 
 // Mạch logic
-const INV = { not: ["1", "", "0"], nand: ["1", "1", "0"], nor: ["0", "0", "1"], xnor: ["1", "1", "1"] };
-function oneGate(kind) {
-  const g = new THREE.Group(), u = new Unit(g), [a, b, q] = INV[kind], base = { nand: "and", nor: "or", xnor: "xor" }[kind], body = base ? gate(g, base, 0, 0) : new Unit(g).put("body", slab([[-1, .95], [-1, -.95], [.95, 0]], .7), 0, 0, 0).put("chip", slab([[-.8, .62], [-.8, -.62], [.5, 0]], .8), 0, 0, 0);
-  u.ring("glow", .2, .07, 1.2, 0, 0); for (const y of b ? [-.42, .42] : [0]) wire(u, [[-3.4, y, -.05], [-.8, y, -.05]], .06); wire(u, [[1.42, 0, -.05], [3.4, 0, -.05]], .06);
-  txt(u, a, -3.9, b ? .5 : 0, 0, .7, "milk"); if (b) txt(u, b, -3.9, -.5, 0, .7, "milk"); txt(u, q, 3.9, 0, 0, .8, "milk"); return model(g, [body, u], [-.2, .2, 1], { all: some([body, u]) });
+function gates() { // bảy cổng trên cùng một bảng. Mỗi hàng là một cặp: cổng gốc bên trái, bản đảo của nó bên phải
+  const g = new THREE.Group(), base = new Unit(g).put("pcb", plate(12.2, 12.6, .24, .3), 0, 0, -.9), z = -.05, p = {};
+  range(26).forEach(i => [-1, 1].forEach(s => base.box("gold", .4, .16, .1, s * 6, -5.5 + i * .44, -.74)));
+  for (const [name, x, y, bits, base] of [["and", -2.9, 4.5, "111"], ["nand", 2.9, 4.5, "110", "and"], ["or", -2.9, 1.5, "101"], ["nor", 2.9, 1.5, "100", "or"], ["xor", -2.9, -1.5, "110"], ["xnor", 2.9, -1.5, "111", "xor"], ["not", 0, -4.5, "10"]]) {
+    const h = y + .34, two = bits.length > 2, u = name === "not" ? new Unit(g).put("body", slab([[-1, .95], [-1, -.95], [.95, 0]], .7), x, h, 0).put("chip", slab([[-.8, .62], [-.8, -.62], [.5, 0]], .8), x, h, 0) : gate(g, base ?? name, x, h);
+    u.box("dark", 5.3, 2.7, .2, x, y, -.66, .1).box("chip", 5.1, 2.5, .2, x, y, -.62, .08); const end = base || !two ? 1.42 : 1; // tấm đế: bấm vào đâu trong ô cũng trúng cổng đó
+    if (end > 1) u.ring("glow", .2, .07, x + 1.2, h, 0);
+    [...bits].forEach((b, i) => { const out = i === bits.length - 1, dy = out || !two ? 0 : i ? -.42 : .42; wire(u, [[x + (out ? end : -1.75), h + dy, z], [x + (out ? 1.75 : -.8), h + dy, z]], .06); txt(u, b, x + (out ? 2.12 : -2.12), h + dy, -.45, .5, "milk"); });
+    txt(u, name, x, y - .96, -.45, .38, "milk"); p[name] = some([u], [0, 0, .5]);
+  }
+  return model(g, [base, ...Object.values(p).map(a => a.u[0])], [-.2, .2, 1], p);
 }
 const grid = (u, rows, w, h, mat) => rows.forEach((r, i) => r.forEach((s, j) => tag(u, s, (j - (r.length - 1) / 2) * (w + .06), ((rows.length - 1) / 2 - i) * (h + .06), w, h, mat(i, j), h * .5, i ? "glow" : "milk")));
 const truth = () => solo(u => grid(u, [["A", "B", "Q"], [0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]], 2, 1.2, (i, j) => i ? j === 2 ? "green" : "body" : "blue"));
 const decoder = () => solo(u => { u.box("body", 3.4, 6, 1.2, 0, 0, 0, .2).box("chip", 3, 5.6, 1.26, 0, 0, 0, .1); [["1", 1], ["0", -1]].forEach(([b, y]) => { txt(u, b, -4.6, y, 0, .9, "milk"); go(u, [[-3.9, y], [-1.75, y]]); }); range(4).forEach(i => { const y = 2.1 - i * 1.4, on = i === 2; txt(u, i, .9, y, .66, .6, on ? "glow" : "alu"); go(u, [[1.75, y], [3.7, y]], on ? "green" : "dark", .09); ball(u, on ? "glow" : "dark", .3, 4.2, y, 0); }); });
 const flipflop = () => solo(u => { u.box("body", 4, 5, 1.2, 0, 0, 0, .2).box("chip", 3.6, 4.6, 1.26, 0, 0, 0, .1); txt(u, "D", -1.1, 1.3, .66, .9); txt(u, "Q", 1.1, 1.3, .66, .9); triangle(u, "glow", -1.45, -1.3, .6, .4); go(u, [[-4.6, 1.3], [-2.05, 1.3]]); go(u, [[2.05, 1.3], [4.6, 1.3]]); u.ring("glow", .2, .07, 2.25, -1.3, 0); go(u, [[2.5, -1.3], [4.6, -1.3]]); wire(u, [[-6.4, -1.7, 0], [-5.8, -1.7, 0], [-5.8, -.9, 0], [-5, -.9, 0], [-5, -1.7, 0], [-4.2, -1.7, 0], [-4.2, -.9, 0], [-3.4, -.9, 0], [-3.4, -1.3, 0], [-2, -1.3, 0]], .07, "glow"); });
-function halfAdder() { const g = new THREE.Group(), x = gate(g, "xor", 1, 1.6), a = gate(g, "and", 1, -1.6), w = new Unit(g), z = -.05; for (const p of [[[-4, 2], [.2, 2]], [[-4, 1.2], [.2, 1.2]], [[-2.8, 2], [-2.8, -1.2], [.1, -1.2]], [[-1.7, 1.2], [-1.7, -2], [.1, -2]], [[2, 1.6], [4, 1.6]], [[1.9, -1.6], [4, -1.6]]]) wire(w, p.map(([a, b]) => [a, b, z]), .06); ball(w, "glow", .14, -2.8, 2, z); ball(w, "glow", .14, -1.7, 1.2, z); [["A", -4.6, 2.1], ["B", -4.6, 1], ["S", 4.6, 1.6], ["C", 4.6, -1.6]].forEach(([s, x, y]) => txt(w, s, x, y, 0, .7, "milk")); return model(g, [x, a, w], [-.2, .2, 1], { all: some([x, a, w]) }); }
+function halfAdder() { const g = new THREE.Group(), x = gate(g, "xor", 1, 1.6), a = gate(g, "and", 1, -1.6), w = new Unit(g), z = -.05; for (const p of [[[-4, 2], [.2, 2]], [[-4, 1.2], [.2, 1.2]], [[-2.8, 2], [-2.8, -1.2], [.1, -1.2]], [[-1.7, 1.2], [-1.7, -2], [.1, -2]], [[2, 1.6], [4, 1.6]], [[1.9, -1.6], [4, -1.6]]]) wire(w, p.map(([a, b]) => [a, b, z]), .06); ball(w, "glow", .14, -2.8, 2, z); ball(w, "glow", .14, -1.7, 1.2, z); [["A", -4.6, 2.1], ["B", -4.6, 1], ["S", 4.6, 1.6], ["C", 4.6, -1.6]].forEach(([s, x, y]) => txt(w, s, x, y, 0, .7, "milk")); return model(g, [x, a, w], [-.2, .2, 1], { xor: some([x]), and: some([a]), all: some([x, a, w]) }); }
 const karnaugh = () => solo(u => { const v = ["0110", "0110", "1000", "1000"], q = ["00", "01", "11", "10"]; v.forEach((r, i) => { txt(u, q[i], -3.9, 2.1 - i * 1.4, 0, .5, "alu"); txt(u, q[i], (i - 1.5) * 1.4, 3.4, 0, .5, "alu"); [...r].forEach((b, j) => tag(u, b, (j - 1.5) * 1.4, 2.1 - i * 1.4, 1.3, 1.3, b === "1" ? "body" : "dark", .65, b === "1" ? "glow" : "alu")); }); const loop = (x, y, w, h, m) => { for (const s of [-1, 1]) u.box(m, w, .14, .2, x, y + s * h / 2, .5, .06).box(m, .14, h, .2, x + s * w / 2, y, .5, .06); }; loop(0, 1.4, 2.8, 2.8, "green"); loop(-2.1, -1.4, 1.4, 2.8, "blue"); });
 
 // Khuôn lệnh LEGv8 32 bit: bề rộng ô tỉ lệ với số bit
@@ -1520,7 +1526,7 @@ const MAKE = { ...MORE, pc: computer, inside, system, datapath, adder,
   lan, media, osi, shake,
   // phần mở rộng: hệ thống máy tính
   disk: diskParts, byte, binary, hexa, twos, overflow, float, ascii, little: () => endian(false), big: () => endian(true), shiftL: () => shiftBits(true), shiftR: () => shiftBits(false),
-  not: () => oneGate("not"), nand: () => oneGate("nand"), nor: () => oneGate("nor"), xnor: () => oneGate("xnor"), truth, karnaugh, half: halfAdder, decoder, flipflop,
+  gates, truth, karnaugh, half: halfAdder, decoder, flipflop,
   rtype: rType, itype: iType, btype: bType, risc: () => isa(true), cisc: () => isa(false), x86, chain: toolchain, steps: stage5, pipeline, sp: spPointer, ra: returnAddr, segments,
   pyramid, hit: () => cacheTry(true), miss: () => cacheTry(false), direct: directMap, address: addrFields, irq: () => ioWay("irq"), poll: () => ioWay("poll"), dma: () => ioWay("dma"),
   // phần mở rộng: cấu trúc dữ liệu và giải thuật
@@ -1633,19 +1639,19 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "ASCII code", "A table that gives each character a number so computers can store text. A is 65, B is 66."],
     ]],
     ["Mạch logic", "Digital logic", [
-      ["adder", "and", "cổng AND", "Ra 1 khi mọi ngõ vào đều là 1.",
+      ["gates", "and", "cổng AND", "Ra 1 khi mọi ngõ vào đều là 1.",
         "AND gate", "Outputs 1 when every input is 1."],
-      ["adder", "or", "cổng OR", "Ra 1 khi có ít nhất một ngõ vào là 1.",
+      ["gates", "or", "cổng OR", "Ra 1 khi có ít nhất một ngõ vào là 1.",
         "OR gate", "Outputs 1 when at least one input is 1."],
-      ["adder", "xor", "cổng XOR", "Ra 1 khi hai ngõ vào khác nhau.",
+      ["gates", "xor", "cổng XOR", "Ra 1 khi hai ngõ vào khác nhau.",
         "XOR gate", "Outputs 1 when its two inputs differ."],
-      ["not", "all", "cổng NOT", "Đảo ngược ngõ vào: 1 thành 0, 0 thành 1.",
+      ["gates", "not", "cổng NOT", "Đảo ngược ngõ vào: 1 thành 0, 0 thành 1.",
         "NOT gate", "Flips its input: 1 becomes 0, and 0 becomes 1."],
-      ["nand", "all", "cổng NAND", "AND rồi đảo lại: chỉ ra 0 khi mọi ngõ vào là 1. Chỉ cần loại cổng này là ráp được mọi mạch.",
+      ["gates", "nand", "cổng NAND", "AND rồi đảo lại: chỉ ra 0 khi mọi ngõ vào là 1. Chỉ cần loại cổng này là ráp được mọi mạch.",
         "NAND gate", "AND, then flipped: 0 only when every input is 1. Any circuit can be built from this gate alone."],
-      ["nor", "all", "cổng NOR", "OR rồi đảo lại: chỉ ra 1 khi mọi ngõ vào là 0.",
+      ["gates", "nor", "cổng NOR", "OR rồi đảo lại: chỉ ra 1 khi mọi ngõ vào là 0.",
         "NOR gate", "OR, then flipped: 1 only when every input is 0."],
-      ["xnor", "all", "cổng XNOR", "XOR rồi đảo lại: ra 1 khi hai ngõ vào giống nhau. Hợp để so sánh hai bit.",
+      ["gates", "xnor", "cổng XNOR", "XOR rồi đảo lại: ra 1 khi hai ngõ vào giống nhau. Hợp để so sánh hai bit.",
         "XNOR gate", "XOR, then flipped: 1 when both inputs match. Handy for comparing two bits."],
       ["truth", "all", "bảng chân trị", "Liệt kê mọi tổ hợp ngõ vào và kết quả của từng dòng. Bảng này là của cổng XOR.",
         "truth table", "Lists every input combination and its output. This one describes an XOR gate."],
@@ -2252,6 +2258,7 @@ function modelOf(k) { // dựng mô hình khi cần tới lần đầu, để tr
   m.ball = new THREE.Box3().setFromObject(m.g).getBoundingSphere(new THREE.Sphere());
   const size = new THREE.Box3().setFromObject(m.g).getSize(V(0, 0, 0)); m.size = size; m.mid = new THREE.Box3().setFromObject(m.g).getCenter(V(0, 0, 0)); if (!m.near && size.z < Math.max(size.x, size.y) * .4) m.flat = size; // hình dẹt thì canh vừa màn hình theo rộng và cao
   if (k === "pc") { m.flat = null; m.near = 1.3; m.ball.center.y = -.9; m.p.rom.near = .8; m.p.ssd.near = 1; } // ngắm vào bo mạch thay vì tâm cả khối, vì bộ nguồn kéo tâm xuống thấp
+  if (k === "gates") m.flat = size.clone().multiplyScalar(.82); // bảng gần vuông nên lại gần thêm chút cho dễ đọc, dễ bấm
   if (k === "openBox") { m.size.set(4.4, 6.2, 4.4); m.mid.y += .9; } // chừa chỗ cho nắp nhấc lên
   m.g.visible = false; return m;
 }
@@ -2295,6 +2302,7 @@ const GOLD = "#ffc258", RED = "#ff5a45", MINT = "#4fe3a0", STEEL = "#cdd8e6";
 function wear(on) { for (const m of lit) { m.material = on ? m.userData.real : m.userData.xray; m.castShadow = on; } }
 // Bộ phận xuất hiện ở nhiều mô hình thì dùng chung một câu hỏi, như thanh RAM trong sơ đồ hệ thống
 const SAME = { "system:cpu": "pc:cpu", "system:mem": "pc:ram", "system:disk": "pc:hdd", "chain:mem": "pc:ram", "datapath:regs": "inside:regs", "datapath:alu": "inside:alu" }; for (const k of ["denorm", "inf", "nan"]) for (const p of ["sign", "exp", "frac"]) SAME[k + ":" + p] = "float:" + p;
+for (const k of ["and", "or", "xor", "not", "nand", "nor", "xnor"]) SAME["adder:" + k] = SAME["half:" + k] = SAME[k + ":all"] = "gates:" + k; // k:all là tên cũ, còn nằm trong tiến độ đã lưu
 const BY_ID = Object.fromEntries(ALL.map(q => [q[0] + ":" + q[1], q])), askOf = (k, p) => BY_ID[k + ":" + p] ?? BY_ID[SAME[k + ":" + p]];
 const around = q => { const m = modelOf(q[0]); return m.svg ? [] : Object.keys(m.p).map(p => askOf(q[0], p)).filter(x => x && x !== q); }; // những câu hỏi khác bấm tới được từ mô hình này
 const poseOf = (q, whole) => q[0] + ":" + (whole ? "" : q[1]);
@@ -2450,7 +2458,7 @@ function slots(box, name, text, state) {
 
 /* ---------- Đi lại giữa các trang ---------- */
 let topic = "sys", chap, deck = [], passed = [], q, latest, score, total, locked = true, wait, demo;
-const stored = () => { try { const a = JSON.parse(saved("known")); return Array.isArray(a) ? a : []; } catch { return []; } }; // dữ liệu lưu bị hỏng thì coi như chưa có gì
+const stored = () => { try { const a = JSON.parse(saved("known")); return Array.isArray(a) ? a.map(k => BY_ID[k] ? k : SAME[k] ?? k) : []; } catch { return []; } }; // dữ liệu lưu bị hỏng thì coi như chưa có gì
 const known = new Set(stored()), keyOf = q => q[0] + ":" + q[1], topicOf = q => Object.keys(TOPICS).find(t => TOPICS[t].includes(q)); // known: những câu đã làm đúng, không hỏi lại
 function setTopic(t, c) { topic = t; chap = c; } // c: chỉ chơi một chương, bỏ trống là cả môn
 // Bộ câu hỏi để chơi, chia theo chương. Thứ nhìn thấy ngoài đời thì gọi tên trên mô hình 3D, khái niệm trừu tượng thì tự tay làm (thư mục js). Thư viện vẫn giữ đủ mọi phần
