@@ -35,7 +35,7 @@ From a single bit to a CPU running LEGv8 instructions, and its cache. From linke
 
 ## Revise at your own pace
 
-There is no clock. Play a whole subject or a single chapter, and stop whenever you like. Correct answers are saved, missed ones come back next round, and the results page shows which chapters need work.
+There is no clock. Play a whole subject or a single chapter, and stop whenever you like. Correct answers are saved, missed ones can be retried at once or come back next round, and the results page shows which chapters need work.
 
 To read first, open the [library](https://hinastique07.github.io/thau-quiz/#library): 327 parts, each with a picture and a short explanation. Switch to EN in the top corner.
 

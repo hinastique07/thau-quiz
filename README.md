@@ -35,7 +35,7 @@ Từ một bit tới CPU chạy lệnh LEGv8 và cache. Từ danh sách liên k�
 
 ## Ôn theo nhịp của bạn
 
-Không tính giờ. Chơi cả môn hoặc chọn một chương, dừng lúc nào cũng được. Câu đúng được lưu lại, câu sai quay lại ở lượt sau, và trang kết quả cho biết bạn còn yếu chương nào.
+Không tính giờ. Chơi cả môn hoặc chọn một chương, dừng lúc nào cũng được. Câu đúng được lưu lại, câu sai thì làm lại ngay hoặc gặp lại ở lượt sau, và trang kết quả cho biết bạn còn yếu chương nào.
 
 Muốn đọc trước thì mở [thư viện](https://hinastique07.github.io/thau-quiz/#library): 327 phần, phần nào cũng có hình và lời giải thích ngắn bằng tiếng Việt lẫn tiếng Anh.
 
