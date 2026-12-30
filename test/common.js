@@ -33,4 +33,4 @@ function run(subject, check) {
   }
   console.log(`Đúng hết: ${all.length} kiểu, mỗi kiểu 400 câu.`);
 }
-module.exports = { assert, nums, up, film, firstBad, turnsOf, moves, run };
+module.exports = { page, stamp, assert, nums, up, film, firstBad, turnsOf, moves, run };

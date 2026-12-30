@@ -37,7 +37,7 @@ Từ một bit tới CPU chạy lệnh LEGv8 và cache. Từ danh sách liên k�
 
 Không tính giờ. Chơi cả môn hoặc chọn một chương, dừng lúc nào cũng được. Câu đúng được lưu lại, câu sai thì làm lại ngay hoặc gặp lại ở lượt sau, và trang kết quả cho biết bạn còn yếu chương nào.
 
-Muốn đọc trước thì mở [thư viện](https://hinastique07.github.io/thau-quiz/#library): 327 phần, phần nào cũng có hình và lời giải thích ngắn bằng tiếng Việt lẫn tiếng Anh.
+Muốn đọc trước thì mở [thư viện](https://hinastique07.github.io/thau-quiz/#library): 327 phần, phần nào cũng có hình, ý chính cần nhớ, công thức và chỗ dễ nhầm, bằng tiếng Việt lẫn tiếng Anh. Tìm được theo tên hoặc theo nội dung.
 
 ## Bên trong dự án
 
@@ -55,6 +55,7 @@ js/lab.js       bộ máy chung của các câu tự tay làm
 js/sys.js       40 kiểu bài môn Hệ thống máy tính
 js/dsa.js       41 kiểu bài môn Cấu trúc dữ liệu và giải thuật
 js/net.js       44 kiểu bài môn Mạng máy tính
+js/notes.js     ý cần nhớ của 327 phần trong thư viện
 test/           tính lại đáp án của cả ba môn
 ```
 
@@ -74,6 +75,8 @@ Sửa tên gọi hay lời giải thích: tìm `const BANK` trong `index.html`. 
   "RAM", "The English note."],
 // mô hình, bộ phận, tên và giải thích tiếng Việt, tên và giải thích tiếng Anh
 ```
+
+Ý cần nhớ và chỗ dễ nhầm của phần đó nằm trong `js/notes.js`, dòng `"pc:ram"`. Sửa xong thì chạy `node --test`, nó sẽ báo nếu thiếu gì.
 
 </details>
 

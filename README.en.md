@@ -37,7 +37,7 @@ From a single bit to a CPU running LEGv8 instructions, and its cache. From linke
 
 There is no clock. Play a whole subject or a single chapter, and stop whenever you like. Correct answers are saved, missed ones can be retried at once or come back next round, and the results page shows which chapters need work.
 
-To read first, open the [library](https://hinastique07.github.io/thau-quiz/#library): 327 parts, each with a picture and a short explanation. Switch to EN in the top corner.
+To read first, open the [library](https://hinastique07.github.io/thau-quiz/#library): 327 parts, each with a picture, key points, formulas and common mix-ups. Search by name or by content. Switch to EN in the top corner.
 
 ## Under the hood
 
@@ -55,6 +55,7 @@ js/lab.js       shared engine for the hands-on questions
 js/sys.js       40 kinds for computer systems
 js/dsa.js       41 kinds for data structures and algorithms
 js/net.js       44 kinds for computer networking
+js/notes.js     study notes for the library's 327 parts
 test/           recomputes the answers for all three
 ```
 
@@ -74,6 +75,8 @@ To edit a name or an explanation, find `const BANK` in `index.html`. Each part i
   "RAM", "The English note."],
 // model, part, Vietnamese name and note, English name and note
 ```
+
+Its key points and common mix-up are in `js/notes.js`, on the `"pc:ram"` line. Then run `node --test`, which reports anything missing.
 
 </details>
 
