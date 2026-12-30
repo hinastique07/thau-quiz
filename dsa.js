@@ -5,6 +5,7 @@
 //   need: phải bấm đúng mấy lần
 //   want(k, done): đã bấm đúng "done" rồi thì bấm tiếp k có đúng không
 //   draw(done): các hình cần vẽ lúc này. Hình nào có k thì bấm được, hình cùng id thì trượt sang chỗ mới
+//   mode: để trống là bấm; "flick" gạt trái phải, "watch" bắt lỗi khi máy chạy, "wire" kéo dây
 //   count: có đánh số thứ tự lên các hình đã bấm không
 const Dsa = (() => {
   const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), one = a => a[int(0, a.length - 1)], range = n => [...Array(n).keys()];
@@ -237,29 +238,194 @@ const Dsa = (() => {
     },
   };
 
+  /* ---------- Gạt: từng thứ rơi xuống, gạt sang trái ("L") hoặc phải ("R") ---------- */
+  const sides = (names, y) => names.map((n, i) => card("LR"[i], i ? 150 : -150, y, 270, 62, i ? n + "  →" : "←  " + n, "side", "LR"[i], 22));
+  // list: [chữ, bên đúng]; wide: thẻ chữ thay cho ô số
+  const flick = (list, names, wide) => {
+    const pace = i => wide ? 5000 - i * 260 : 3300 - i * 210, wait = i => i ? 0 : 1800, turns = list.map(x => x[1]);
+    return { mode: "flick", need: list.length, want: (k, done) => k === turns[done.length], limit: i => wait(i) + pace(i),
+      draw: (done, lang) => [...sides(names[lang], 130), ...list.slice(0, done.length + 1).map(([t, side], i) => {
+        const s = side === "L" ? -1 : 1, text = wide ? t[lang] : t; if (i === done.length) return { ...(wide ? card("f" + i, 0, -170, 440, 62, text, "key", undefined, 23) : card("f" + i, 0, -170, 58, 58, text, "key")), fall: { dy: 210, ms: pace(i), wait: wait(i) } };
+        const j = list.slice(0, i).filter(x => x[1] === side).length; return wide && done.length === list.length ? label("f" + i, s * 150, 72 - j * 34, text, "", 16) : wide ? card("f" + i, s * 150, 130, 440, 62, text, "gone", undefined, 23) : card("f" + i, s * (92 + j % 4 * 52), 62 - Math.floor(j / 4) * 52, 46, 46, text, "set", undefined, 20);
+      })] };
+  };
+  const mixTwo = (a, b, n) => { const k = int(2, n - 2); return shuffle([...shuffle(a).slice(0, k).map(t => [t, "L"]), ...shuffle(b).slice(0, n - k).map(t => [t, "R"])]); };
+  const only = (list, side, lang) => list.filter(x => x[1] === side).map(x => x[0][lang]).join(", ");
+  const FLICK = {
+    sweep() {
+      const { p, a } = until(() => { const a = some(9, 1, 40), p = a.pop(), n = a.filter(x => x < p).length; return n > 1 && n < 7 && { p, a }; }), small = a.filter(x => x < p);
+      return { about: ["partition", "all"], ask: [`Phân hoạch với chốt ${p}: gạt từng số sang bên trái hoặc bên phải chốt.`, `Partition around pivot ${p}: flick each number to the left or right of it.`], why: [`Nhỏ hơn ${p} sang trái: ${list(small)}. Lớn hơn sang phải: ${list(a.filter(x => x > p))}.`, `Smaller than ${p} goes left: ${list(small)}. Larger goes right: ${list(a.filter(x => x > p))}.`],
+        ...flick(a.map(x => [x, x < p ? "L" : "R"]), [[`nhỏ hơn ${p}`, `lớn hơn ${p}`], [`less than ${p}`, `more than ${p}`]]) };
+    },
+    line() {
+      const a = mixTwo([["Nút Quay lại của trình duyệt", "The browser's Back button"], ["Bấm Ctrl + Z để hoàn tác", "Undo with Ctrl + Z"], ["Các hàm gọi đệ quy", "Recursive function calls"], ["DFS", "DFS"], ["Tính biểu thức hậu tố", "Evaluating postfix"], ["Kiểm tra cặp dấu ngoặc", "Matching brackets"], ["Đảo ngược một chuỗi", "Reversing a string"]],
+        [["Các bản in chờ tới lượt", "Print jobs waiting their turn"], ["BFS", "BFS"], ["Duyệt cây theo mức", "Level order on a tree"], ["Xếp hàng mua vé", "A line at the ticket desk"], ["Tin nhắn đang chờ gửi", "Messages waiting to be sent"], ["Phím vừa gõ chờ xử lý", "Keystrokes waiting to be read"]], 6);
+      return { about: [one(["stack", "queue"]), "all"], ask: ["Việc này cần ngăn xếp hay hàng đợi? Gạt sang đúng bên.", "Does this need a stack or a queue? Flick it to the correct side."], why: [`Vào sau ra trước là ngăn xếp: ${only(a, "L", 0)}. Vào trước ra trước là hàng đợi: ${only(a, "R", 0)}.`, `Last in, first out is a stack: ${only(a, "L", 1)}. First in, first out is a queue: ${only(a, "R", 1)}.`], ...flick(a, [["ngăn xếp", "hàng đợi"], ["stack", "queue"]], true) };
+    },
+    cost() {
+      const a = mixTwo([["Đọc a[i] trong mảng", "Reading a[i] in an array"], ["Xem đỉnh ngăn xếp", "Reading the top of a stack"], ["Tìm trong cây AVL", "Searching an AVL tree"], ["Tìm kiếm nhị phân", "Binary search"], ["Chèn vào đầu danh sách liên kết", "Inserting at a linked list's head"], ["Xem số lớn nhất của max-heap", "Reading the max of a max-heap"], ["Lấy số lớn nhất ra khỏi max-heap", "Removing the max of a max-heap"]],
+        [["Tìm trong mảng chưa sắp xếp", "Searching an unsorted array"], ["Chèn vào đầu mảng", "Inserting at an array's front"], ["Tìm trong danh sách liên kết", "Searching a linked list"], ["Duyệt hết một cây", "Visiting every node of a tree"], ["Trộn hai dãy đã xếp", "Merging two sorted lists"], ["Sắp xếp chèn", "Insertion sort"], ["Tìm trong cây lệch hẳn một bên", "Searching a one-sided tree"]], 6);
+      return { about: ["growth", "log"], ask: ["Trường hợp xấu nhất chạy mất bao lâu? Gạt sang đúng bên.", "How long in the worst case? Flick it to the correct side."], why: [`Không phải đi hết dữ liệu: ${only(a, "L", 0)}. Phải đi qua từng phần tử: ${only(a, "R", 0)}.`, `No need to touch all the data: ${only(a, "L", 1)}. Has to go through the elements: ${only(a, "R", 1)}.`], ...flick(a, [["O(log n) trở xuống", "O(n) trở lên"], ["O(log n) or less", "O(n) or more"]], true) };
+    },
+    roll() { // khóa lăn xuống cây, tới mỗi nút thì gạt trái hay phải
+      const { t, keys, stops } = until(() => { const t = randomTree(6, 3), keys = some(12, 1, 99).filter(v => !find(t, v)).slice(0, 2); if (keys.length < 2) return; let tree = t; const stops = []; for (const v of keys) { const path = route(tree, v); if (path.length > 3) return; for (const at of path) stops.push({ tree, v, at, side: v < at ? "L" : "R" }); tree = add(tree, v); } return stops.length > 4 && { t, keys, stops, tree }; }), whole = keys.reduce(add, t);
+      const text = lang => keys.map(v => steps(stops.filter(s => s.v === v).map(s => s.at), v)[lang]).join(" ");
+      return { mode: "flick", about: ["bst", "all"], need: stops.length, ask: [`Chèn ${keys[0]} rồi ${keys[1]}. Tới mỗi nút, gạt khóa sang trái hay phải.`, `Insert ${keys[0]}, then ${keys[1]}. At each node, flick the key left or right.`], why: [text(0), text(1)], want: (k, done) => k === stops[done.length].side,
+        draw: (done, lang) => { const s = stops[done.length], tree = s?.tree ?? whole, pos = s && at(spots(tree).find(n => n.v === s.at).i, 520); return [{ id: "room", x: 0, y: 100, w: 540, h: 350, c: "", s: "" }, ...plant(tree, { click: false, W: 520, paint: v => keys.includes(v) ? "key" : "" }), ...(s ? [disc("n" + s.v, pos[0], pos[1] - 53, s.v, "key")] : []), ...sides([["sang trái", "sang phải"], ["go left", "go right"]][lang], 345)]; } };
+    },
+  };
+
+  /* ---------- Bắt lỗi: máy tự chạy, sai đúng một bước ---------- */
+  // frames[0] là lúc chưa chạy; mỗi khung { say, pic }, pic trả về các hình, hình nào có odd là chỗ sai
+  const watch = (frames, bug, y, say = -150) => ({ mode: "watch", keys: ["stop"], step: 0, bug, pace: 1900, need: 1, last: frames.length - 1,
+    want(k) { return k === "stop" && (this.step === bug || this.step === bug + 1); }, // chậm một nhịp vẫn tính
+    draw(done, lang) { const f = frames[Math.min(this.step, frames.length - 1)], over = done.length || this.still; return [...f.pic.map(s => over && s.odd ? { ...s, c: s.c + " no" } : s), label("say", 0, say, f.say[lang], "say", 25), { id: "room", x: 0, y: (say + y) / 2, w: 540, h: y - say, c: "", s: "" }, ...(over ? [] : [card("stop", 0, y, 270, 62, ["Dừng, sai rồi!", "Stop, that's wrong!"][lang], "alarm", "stop", 24)])]; } });
+  const READY = ["Máy chuẩn bị chạy", "The machine is about to start"];
+  const WATCH = {
+    eyeBubble() {
+      const { a, plan, bug } = until(() => { const a = some(6, 1, 30), bug = int(2, 7), b = [...a], plan = []; for (let i = 0; i < 2; i++) for (let j = 0; j < 5 - i; j++) { const right = b[j] > b[j + 1], n = plan.length + 1, act = n === bug ? !right : right, pair = [b[j], b[j + 1]]; if (act) [b[j], b[j + 1]] = [b[j + 1], b[j]]; plan.push({ pair, act, row: [...b] }); } return plan.slice(0, bug).some(p => p.act) && plan.slice(0, bug).some(p => !p.act) && { a, plan, bug }; }), { pair: [x, y] } = plan[bug - 1];
+      return { about: ["bubble", "all"], ask: ["Máy đang sắp xếp nổi bọt, từ nhỏ tới lớn. Thấy bước sai thì bấm Dừng.", "The machine is bubble sorting, smallest first. Press Stop when a step is wrong."], why: x > y ? [`${x} lớn hơn ${y} mà đứng trước, nên phải đổi chỗ. Máy lại giữ nguyên.`, `${x} is larger than ${y} and stands before it, so they must swap. The machine left them.`] : [`${x} nhỏ hơn ${y} và đã đứng trước, nên phải giữ nguyên. Máy lại đổi chỗ.`, `${x} is smaller than ${y} and already comes first, so they must stay. The machine swapped them.`],
+        ...watch([{ say: READY, pic: row(a, 0, { k: false }) }, ...plan.map(({ pair: [x, y], act, row: r }, i) => ({ say: [`So ${x} với ${y}: ${act ? "đổi chỗ" : "giữ nguyên"}`, `Compare ${x} and ${y}: ${act ? "swap" : "keep"}`], pic: row(r, 0, { k: false, paint: v => v === x || v === y ? "key" : "" }).map(s => i + 1 === bug && (s.t === x || s.t === y) ? { ...s, odd: true } : s) }))], bug, 130, -90) };
+    },
+    eyeWave() {
+      const deep = Math.random() < .5, { g, path, from, bug, went } = until(() => {
+        const g = town(int(1, 2)), s = int(0, 5), path = [s], from = {}; if (deep) { const go = i => g.near(i).forEach(j => { if (!path.includes(j)) { path.push(j); from[j] = i; go(j); } }); go(s); } else for (const i of path) for (const j of g.near(i)) if (!path.includes(j)) { path.push(j); from[j] = i; }
+        const bug = int(2, 4), been = path.slice(0, bug), bad = shuffle(range(6)).find(i => !been.includes(i) && i !== path[bug] && g.near(i).some(j => been.includes(j))); return bad !== undefined && { g, path, from, bug, went: [...been, bad, ...path.slice(bug).filter(i => i !== bad)] };
+      }), nm = i => g.names[i];
+      return { about: [deep ? "dfs" : "bfs", "all"], ask: [`Máy chạy ${deep ? "DFS" : "BFS"} từ ${nm(path[0])}, có nhiều lựa chọn thì lấy chữ đứng trước. Thấy đi sai thì bấm Dừng.`, `The machine runs ${deep ? "DFS" : "BFS"} from ${nm(path[0])}, ties go to the earlier letter. Press Stop when it goes wrong.`],
+        why: deep ? [`Lúc đó phải tới ${nm(path[bug])}, vì nó kề ${nm(from[path[bug]])}. DFS đi sâu tiếp từ đỉnh mới nhất, hết đường mới quay lại.`, `It should visit ${nm(path[bug])}, next to ${nm(from[path[bug]])}. DFS keeps going from the newest vertex and backs up only when stuck.`] : [`Lúc đó phải tới ${nm(path[bug])}, vì nó kề ${nm(from[path[bug]])}. BFS đi hết đỉnh kề của đỉnh tới trước, rồi mới sang đỉnh tới sau.`, `It should visit ${nm(path[bug])}, next to ${nm(from[path[bug]])}. BFS finishes the neighbors of earlier vertices first.`],
+        ...watch(went.map((v, n) => ({ say: n ? [`Tới ${nm(v)}`, `Visit ${nm(v)}`] : [`Bắt đầu từ ${nm(v)}`, `Start at ${nm(v)}`], pic: [...g.roads.map(([a, b]) => line(`r${a}${b}`, ...PLACE[a], ...PLACE[b])), ...people(g.names, i => i === v ? "key" : went.indexOf(i) < n ? "been" : "", false).map((p, i) => n === bug && i === v ? { ...p, odd: true } : p)] })), bug, 230, -196) };
+    },
+    eyeHalve() {
+      const { a, v, plan, bug } = until(() => {
+        const a = some(9, 1, 99).sort(up), v = one(a), real = []; let l = 0, r = 8; for (;;) { const m = (l + r) >> 1; real.push(m); if (a[m] === v) break; if (a[m] < v) l = m + 1; else r = m - 1; } if (real.length < 3) return;
+        const bug = int(1, real.length - 1), plan = []; l = 0; r = 8; while (l <= r) { const m = (l + r) >> 1, n = plan.length + 1; if (a[m] === v) { plan.push({ m, l: m, r: m, found: true }); break; } const right = (a[m] < v) !== (n === bug); if (right) l = m + 1; else r = m - 1; plan.push({ m, l, r, right }); } return { a, v, plan, bug };
+      }), x = a[plan[bug - 1].m];
+      return { about: ["binSearch", "all"], ask: [`Máy tìm ${v} bằng tìm kiếm nhị phân. Thấy nó bỏ nhầm nửa thì bấm Dừng.`, `The machine binary searches for ${v}. Press Stop when it drops the wrong half.`], why: x < v ? [`${x} nhỏ hơn ${v}, nên ${v} nằm bên phải. Phải bỏ nửa trái.`, `${x} is smaller than ${v}, so ${v} is to the right. The left half should go.`] : [`${x} lớn hơn ${v}, nên ${v} nằm bên trái. Phải bỏ nửa phải.`, `${x} is larger than ${v}, so ${v} is to the left. The right half should go.`],
+        ...watch([{ say: READY, pic: row(a, 0, { w: 54, k: false }) }, ...plan.map((p, i) => ({ say: p.found ? [`Xem ${a[p.m]}: tìm thấy`, `Look at ${a[p.m]}: found`] : [`Xem ${a[p.m]}: bỏ nửa ${p.right ? "trái" : "phải"}`, `Look at ${a[p.m]}: drop the ${p.right ? "left" : "right"} half`], pic: row(a, 0, { w: 54, k: false, paint: (_, j) => j === p.m ? "key" : j < p.l || j > p.r ? "dim" : "" }).map((s, j) => i + 1 === bug && j === p.m ? { ...s, odd: true } : s) }))], bug, 130, -90) };
+    },
+    eyeTray() {
+      const isStack = Math.random() < .5, { plan, bug } = until(() => {
+        const nums = some(5, 1, 9), box = [], plan = []; let i = 0; while (plan.length < 8) { if (box.length > 1 && (i > 4 || Math.random() < .42)) { plan.push({ pop: true, full: [...box] }); isStack ? box.pop() : box.shift(); } else if (i < 5) { box.push(nums[i]); plan.push({ v: nums[i++] }); } else break; }
+        const pops = plan.flatMap((p, n) => p.pop && n < 7 ? [n + 1] : []); if (pops.length < 2) return; const bug = one(pops), b = []; plan.forEach((p, n) => { if (p.pop) { p.good = isStack ? b.at(-1) : b[0]; p.v = (n + 1 === bug) !== isStack ? b.pop() : b.shift(); } else b.push(p.v); p.box = [...b]; }); return plan.every(p => p.v !== undefined) && { plan, bug };
+      }), spot = i => isStack ? [0, 110 - i * 50] : [-150 + i * 76, 20], cellAt = (v, x, y, c) => card("b" + v, x, y, isStack ? 130 : 66, isStack ? 44 : 60, v, c), p = plan[bug - 1];
+      const shelf = isStack ? { id: "shelf", x: 0, y: 12, w: 160, h: 250, c: "edge", s: '<path d="M-78 -120V126H78V-120"/>' } : { id: "shelf", x: 0, y: 20, w: 420, h: 90, c: "edge", s: '<path d="M-205 -42H205M-205 42H205"/>' };
+      return { about: [isStack ? "pop" : "queue", "all"], ask: isStack ? ["Máy đang chạy một ngăn xếp. Thấy nó lấy ra sai số thì bấm Dừng.", "The machine is running a stack. Press Stop when it takes out the wrong number."] : ["Máy đang chạy một hàng đợi, đầu hàng ở bên trái. Thấy nó lấy ra sai số thì bấm Dừng.", "The machine is running a queue, front on the left. Press Stop when it takes out the wrong number."],
+        why: isStack ? [`Ngăn xếp vào sau ra trước, nên phải lấy ${p.good} ở trên cùng, không phải ${p.v}.`, `A stack is last in, first out, so it should take ${p.good} from the top, not ${p.v}.`] : [`Hàng đợi vào trước ra trước, nên phải lấy ${p.good} ở đầu hàng, không phải ${p.v}.`, `A queue is first in, first out, so it should take ${p.good} from the front, not ${p.v}.`],
+        ...watch([{ say: READY, pic: [shelf] }, ...plan.map((p, n) => ({ say: p.pop ? [`pop: lấy ra ${p.v}`, `pop: takes out ${p.v}`] : [`push ${p.v}`, `push ${p.v}`], pic: [shelf, ...p.box.map((v, i) => cellAt(v, ...spot(i), v === p.v ? "key" : "")), ...(p.pop ? [{ ...cellAt(p.v, isStack ? 180 : -245, isStack ? -60 : -50, "key"), odd: n + 1 === bug }] : [])] }))], bug, isStack ? 200 : 150, -150) };
+    },
+    eyeMerge() {
+      const { l, r, plan, bug } = until(() => { const a = some(7, 1, 40), l = a.slice(0, 4).sort(up), r = a.slice(4).sort(up), bug = int(2, 4), plan = []; let i = 0, j = 0; while (i < 4 || j < 3) { const n = plan.length + 1, both = i < 4 && j < 3; if (n === bug && !both) return; const left = !both ? i < 4 : (l[i] < r[j]) !== (n === bug); plan.push({ v: left ? l[i] : r[j], heads: [l[i], r[j]] }); left ? i++ : j++; } return { l, r, plan, bug }; }), out = plan.map(p => p.v), h = plan[bug - 1].heads, small = Math.min(...h), big = Math.max(...h);
+      return { about: ["merge", "all"], ask: ["Máy đang trộn hai dãy đã xếp thành một, từ nhỏ tới lớn. Thấy lấy sai số thì bấm Dừng.", "The machine is merging two sorted lists, smallest first. Press Stop when it takes the wrong number."], why: [`Hai số đứng đầu là ${h[0]} và ${h[1]}. Phải lấy ${small} trước, máy lại lấy ${big}.`, `The two front numbers are ${h[0]} and ${h[1]}. It should take ${small} first, but it took ${big}.`],
+        ...watch(range(8).map(n => ({ say: n ? [`Lấy ${out[n - 1]}`, `Take ${out[n - 1]}`] : READY, pic: [...range(7).map(i => ({ ...hole("q" + i, (i - 3) * 66, 100), c: "hole still", w: 58, h: 58, s: '<rect x="-29" y="-29" width="58" height="58" rx="7"/>' })), ...[...l.map((v, i) => [v, -238 + i * 64]), ...r.map((v, i) => [v, 58 + i * 64])].map(([v, x]) => { const k = out.indexOf(v); return k < n ? { ...card("c" + v, (k - 3) * 66, 100, 58, 58, v, k === n - 1 ? "key" : "set"), odd: n === bug && k === n - 1 } : card("c" + v, x, 0, 58, 58, v); })] })), bug, 214, -90) };
+    },
+    eyeNear() { // Dijkstra: số xanh là tổng đường đi ngắn nhất tới lúc này
+      const { g, w, plan, bug, good } = until(() => {
+        const g = town(2), w = g.roads.map(() => int(1, 9)), s = int(0, 5), bug = int(1, 3), far = Array(6).fill(Infinity), shut = [s], plan = []; let good; far[s] = 0;
+        const spread = i => g.roads.forEach(([a, b], j) => { if (a === i && !shut.includes(b)) far[b] = Math.min(far[b], far[a] + w[j]); if (b === i && !shut.includes(a)) far[a] = Math.min(far[a], far[b] + w[j]); }); spread(s); plan.push({ v: s, far: [...far], shut: [...shut] });
+        while (shut.length < 6) { const open = range(6).filter(i => !shut.includes(i) && far[i] < Infinity).sort((a, b) => far[a] - far[b]), n = plan.length; if (open.length > 1 && far[open[0]] === far[open[1]] && n <= bug + 1) return; if (n === bug) { if (open.length < 2) return; good = open[0]; } const v = open[n === bug ? int(1, open.length - 1) : 0]; shut.push(v); const seen = [...far]; spread(v); plan.push({ v, far: [...far], seen, shut: [...shut] }); } return { g, w, plan, bug, good };
+      }), nm = i => g.names[i], bad = plan[bug];
+      return { about: ["short", "all"], ask: [`Máy chạy Dijkstra từ ${nm(plan[0].v)}. Số xanh là đường ngắn nhất biết được tới lúc này. Thấy chốt sai đỉnh thì bấm Dừng.`, `Dijkstra from ${nm(plan[0].v)}. Green numbers are the best totals so far. Press Stop when it settles the wrong vertex.`], why: [`Phải chốt ${nm(good)} trước vì ${bad.seen[good]} nhỏ hơn ${bad.seen[bad.v]}. Luôn chốt đỉnh có số nhỏ nhất.`, `${nm(good)} comes first because ${bad.seen[good]} is smaller than ${bad.seen[bad.v]}. Always settle the smallest total.`],
+        ...watch(plan.map((p, n) => ({ say: n ? [`Chốt ${nm(p.v)}`, `Settle ${nm(p.v)}`] : [`Bắt đầu từ ${nm(p.v)}`, `Start at ${nm(p.v)}`], pic: [...g.roads.map(([a, b], j) => line(`r${a}${b}`, ...PLACE[a], ...PLACE[b], { t: w[j] })), ...people(g.names, i => i === p.v ? "key" : p.shut.includes(i) ? "been" : "", false).map((s, i) => n === bug && i === p.v ? { ...s, odd: true } : s), ...range(6).filter(i => (n === bug ? p.seen : p.far)[i] < Infinity).map(i => label("d" + i, PLACE[i][0], PLACE[i][1] + (PLACE[i][1] < 0 ? -44 : 44), (n === bug ? p.seen : p.far)[i], "sum", 21))] })), bug, 250, -206) };
+    },
+  };
+
+  /* ---------- Nối dây: kéo từ một chỗ (grip) sang một nút (drop). Khóa có dạng "từ>tới" ---------- */
+  const rope = (id, x1, y1, x2, y2, bend = 0, c = "") => { // dây cong có mũi tên
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, d = Math.hypot(x2 - x1, y2 - y1), cx = -(y2 - y1) / d * bend, cy = (x2 - x1) / d * bend, tx = x2 - mx - cx, ty = y2 - my - cy, t = Math.hypot(tx, ty), ux = tx / t, uy = ty / t, ex = x2 - mx, ey = y2 - my, n = v => v.toFixed(1);
+    return { id, x: mx, y: my, w: Math.abs(x2 - x1), h: Math.abs(y2 - y1), c: "edge " + c, s: `<path d="M${n(x1 - mx)} ${n(y1 - my)}Q${n(cx)} ${n(cy)} ${n(ex - ux * 9)} ${n(ey - uy * 9)}"/><path class="tip" d="M${n(ex)} ${n(ey)}L${n(ex - ux * 13 - uy * 7)} ${n(ey - uy * 13 + ux * 7)}L${n(ex - ux * 13 + uy * 7)} ${n(ey - uy * 13 - ux * 7)}z"/>` };
+  };
+  const plug = (from, x, y, t) => ({ id: "g" + from, x, y, w: 24, h: 24, c: "plug", grip: String(from), t, s: '<circle class="touch" r="25"/><circle r="10"/>' });
+  const box = (v, x, y, c = "") => ({ ...card("n" + v, x, y, 68, 54, v, c), drop: String(v) }), pairs = (from, to) => from.flatMap(a => to.filter(b => String(b) !== String(a)).map(b => `${a}>${b}`));
+  const WIRE = {
+    tieIn() {
+      const [a, b, v] = some(3, 1, 9), need = [`${v}>${b}`, `${a}>${v}`];
+      return { mode: "wire", about: ["list", "ptr"], need: 2, keys: pairs([a, v], [a, b, v]), want: inOrder(need), ask: [`Chèn ${v} vào giữa ${a} và ${b}. Kéo chấm vàng tới nút nó phải trỏ vào.`, `Insert ${v} between ${a} and ${b}. Drag each gold dot to the node it should point to.`], why: [`Cho ${v} trỏ vào ${b} trước, rồi ${a} mới trỏ sang ${v}. Làm ngược lại thì không còn ai giữ ${b}.`, `Point ${v} at ${b} first, and only then point ${a} at ${v}. The other way round, nothing holds ${b}.`],
+        draw: done => [{ id: "room", x: 0, y: 60, w: 480, h: 210, c: "", s: "" }, box(a, -180, 0), box(b, 180, 0), box(v, 0, 120, "key"), done.length > 1 ? rope("ab", -134, 0, -38, 106, 0) : rope("ab", -134, 0, 142, 0), ...(done.length ? [rope("vb", 46, 120, 146, 26, 0)] : []), plug(a, -146, 0, a), plug(v, 34, 120, v)] };
+    },
+    cutOut() {
+      const a = some(4, 1, 9), i = int(1, 2), x = j => (j - 1.5) * 142;
+      return { mode: "wire", about: ["list", "ptr"], need: 1, keys: pairs(a.slice(0, 3), a), want: inOrder([`${a[i - 1]}>${a[i + 1]}`]), ask: [`Bỏ ${a[i]} ra khỏi danh sách bằng cách nối lại một dây. Kéo chấm vàng tới nút mới.`, `Take ${a[i]} out of the list by moving one pointer. Drag a gold dot to its new node.`], why: [`${a[i - 1]} đứng trước ${a[i]}, nên cho nó trỏ thẳng sang ${a[i + 1]}.`, `${a[i - 1]} comes before ${a[i]}, so point it straight at ${a[i + 1]}.`],
+        draw: done => [{ id: "room", x: 0, y: 10, w: 520, h: 190, c: "", s: "" }, ...a.map((v, j) => box(v, x(j), 0, j === i ? done.length ? "dim" : "key" : "")), ...range(3).map(j => done.length && j === i - 1 ? rope("w" + j, x(j) + 40, 10, x(j + 2) - 10, 31, 75) : rope("w" + j, x(j) + 46, 0, x(j + 1) - 38, 0, 0, done.length && j === i ? "dim" : "")), ...range(3).map(j => plug(a[j], x(j) + 34, 0, a[j]))] };
+    },
+    flip() {
+      const a = some(4, 1, 9), x = j => (j - 1.5) * 136, need = range(3).map(j => `${a[j + 1]}>${a[j]}`);
+      return { mode: "wire", about: ["list", "all"], need: 3, keys: pairs(a, a), want: within(need), ask: ["Đảo ngược danh sách: kéo chấm vàng để từng nút trỏ về nút đứng trước nó.", "Reverse the list: drag the gold dots so each node points to the one before it."], why: [`Mũi tên phải quay lại hết: ${[...a].reverse().join(" → ")}. Khi viết code, nhớ giữ nút phía sau trước khi đổi dây.`, `Every arrow turns around: ${[...a].reverse().join(" → ")}. In code, remember the next node before you move a pointer.`],
+        draw: done => [{ id: "room", x: 0, y: 20, w: 500, h: 190, c: "", s: "" }, ...a.map((v, j) => box(v, x(j), 0)), ...range(3).filter(j => !done.some(k => k.startsWith(a[j] + ">")) && !(j === 0 && done.includes(need[0]))).map(j => rope("f" + j, x(j) + 38, 0, x(j + 1) - 38, 0)), ...range(3).filter(j => done.includes(need[j])).map(j => rope("b" + j, x(j + 1) - 8, 38, x(j) + 14, 31, 34, "ok")), ...a.slice(1).map((v, j) => plug(v, x(j + 1), 28, v))] };
+    },
+    spin() { // xoay AVL: đổi hai dây
+      const n = some(6, 1, 99).sort(up), left = Math.random() < .5, m = left ? 1 : -1, [far, z, t, y, x, w] = left ? n : [...n].reverse(), need = [`${z}>${t}`, `${y}>${z}`];
+      const before = { [z]: [0, 0], [far]: [-130, 84], [y]: [130, 84], [t]: [56, 168], [x]: [204, 168], [w]: [250, 252] }, after = { [y]: [0, 0], [z]: [-130, 84], [x]: [130, 84], [far]: [-195, 168], [t]: [-65, 168], [w]: [195, 168] };
+      return { mode: "wire", about: [left ? "rotL" : "rotR", "all"], need: 2, keys: pairs([z, y], n), want: inOrder(need), ask: [`Xoay ${left ? "trái" : "phải"} để ${y} lên thay ${z}. Kéo hai chấm vàng tới nút con mới, đừng để mất ${t}.`, `Rotate ${left ? "left" : "right"} so ${y} replaces ${z}. Drag the two gold dots to their new child, without losing ${t}.`], why: [`Cho ${z} nhận ${t} làm con trước, rồi ${y} mới nhận ${z} làm con. Làm ngược lại thì không còn ai giữ ${t}.`, `First ${z} takes ${t} as its child, then ${y} takes ${z}. The other way round, nothing holds ${t}.`],
+        draw: done => { const P = done.length > 1 ? after : before, p = v => [P[v][0] * m, P[v][1]], dot = v => ({ ...disc("n" + v, ...p(v), v, v === t ? "key" : ""), drop: String(v) }), e = (a, b, c) => line(`e${a}-${b}`, ...p(a), ...p(b), { c }), s = done.length > 1 ? 1 : 0; return [{ id: "room", x: 0, y: 120, w: 560, h: 310, c: "", s: "" }, e(z, far), e(y, x), e(x, w), ...(done.length ? [e(z, t, "ok")] : [e(z, y)]), ...(s ? [e(y, z, "ok")] : [e(y, t)]), ...n.map(dot), ...(s ? [] : [plug(z, p(z)[0] + m * 23, p(z)[1] + 15, z), plug(y, p(y)[0] - m * 18, p(y)[1] + 20, y)])]; } };
+    },
+    chain() {
+      const keys = until(() => { const a = some(4, 10, 60), s = new Set(a.map(v => v % 5)); return s.size === 3 && a; });
+      return { mode: "wire", about: ["hash", "clash"], need: 4, keys: pairs(keys, range(5).map(i => "s" + i)), want: within(keys.map(v => `${v}>s${v % 5}`)), ask: ["Bảng băm lấy khóa chia 5 dư mấy thì vào ô đó. Kéo từng khóa vào ô của nó.", "The slot is the key mod 5. Drag each key into its slot."], why: [`${keys.map(v => `${v} dư ${v % 5}`).join(", ")}. Hai khóa rơi vào cùng một ô gọi là đụng độ, ở đây chúng nối thành chuỗi.`, `${keys.map(v => `${v} mod 5 is ${v % 5}`).join(", ")}. Two keys in one slot is a collision; here they form a chain.`],
+        draw: done => { const into = done.map(k => k.split(">")); return [{ id: "room", x: 0, y: 0, w: 520, h: 370, c: "", s: "" }, ...range(5).flatMap(i => [{ ...card("s" + i, (i - 2) * 104, -40, 84, 66, "", "hole"), t: i, drop: "s" + i }, label("i" + i, (i - 2) * 104, 14, i, "", 18)]), ...keys.map((v, j) => { const n = into.findIndex(p => +p[0] === v); if (n < 0) return { ...card("k" + v, (j - 1.5) * 112, 140, 74, 58, v, "key"), grip: String(v) }; const c = into.slice(0, n).filter(p => p[1] === into[n][1]).length; return card("k" + v, (v % 5 - 2) * 104, -40 - c * 62, 68, 50, v, "ok"); })]; } };
+    },
+    sketch() {
+      const N = [..."ABCDE"], P = N.map((_, i) => [95 + Math.sin(i * 1.2566) * 135, -Math.cos(i * 1.2566) * 125 + 10]), all = range(5).flatMap(a => range(5).filter(b => b > a).map(b => [a, b])), roads = until(() => { const r = shuffle(all).slice(0, 5), seen = new Set([0]); for (let k = 0; k < 5; k++) for (const [a, b] of r) { if (seen.has(a)) seen.add(b); if (seen.has(b)) seen.add(a); } return seen.size === 5 && r; });
+      const near = i => roads.flatMap(([a, b]) => a === i ? [b] : b === i ? [a] : []).sort(up).map(j => N[j]), has = (k, [a, b]) => k === `${N[a]}>${N[b]}` || k === `${N[b]}>${N[a]}`, text = code(N.map((c, i) => `${c}: ${near(i).join(", ")}`), 0)[0];
+      return { mode: "wire", about: ["adj", "all"], need: 5, keys: pairs(N, N), want: (k, done) => { const r = roads.find(r => has(k, r)); return !!r && !done.some(d => has(d, r)); }, ask: ["Danh sách kề ghi mỗi đỉnh nối với ai. Kéo từ đỉnh này sang đỉnh kia để vẽ lại đồ thị.", "The adjacency list says who is joined to whom. Drag from vertex to vertex to draw the graph."], why: [`Có 5 cạnh: ${roads.map(([a, b]) => N[a] + N[b]).join(", ")}. Đồ thị vô hướng nên mỗi cạnh được ghi hai lần, ở cả hai đỉnh.`, `There are 5 edges: ${roads.map(([a, b]) => N[a] + N[b]).join(", ")}. The graph is undirected, so each edge is listed twice, once at each end.`],
+        draw: done => [{ ...text, x: -185, y: 0 }, ...roads.filter(r => done.some(k => has(k, r))).map(([a, b]) => line(`r${a}${b}`, ...P[a], ...P[b], { c: "ok" })), ...N.map((c, i) => ({ ...disc("n" + c, ...P[i], c), grip: c, drop: c }))] };
+    },
+  };
+
+  const GROUPS = { tap: Object.keys(KINDS), flick: Object.keys(FLICK), watch: Object.keys(WATCH), wire: Object.keys(WIRE) }; Object.assign(KINDS, FLICK, WATCH, WIRE);
   const make = kind => ({ kind, ...KINDS[kind]() });
+  const bags = {}, draws = name => { if (!bags[name]?.length) bags[name] = shuffle(GROUPS[name]); return bags[name].pop(); }; // hết dạng mới xáo lại từ đầu
+  const deal = () => { const beat = ["tap", "flick", "tap", "watch", "wire"], from = int(0, 4); return range(10).map(i => make(draws(beat[(i + from) % 5]))); }; // mười câu, không có hai câu liền nhau cùng thao tác
+  const keysOf = (task, done) => task.keys ?? task.draw(done, 0).map(s => s.k).filter(k => k !== undefined);
   function solve(task) { // tự giải bằng chính luật của câu, dùng để hiện lời giải và để kiểm tra
-    const done = []; while (done.length < task.need) { const k = task.draw(done, 0).map(s => s.k).find(k => k !== undefined && task.want(k, done)); if (k === undefined) throw new Error("Không giải được: " + task.kind); done.push(k); } return done;
+    if (task.mode === "watch") { task.step = task.bug; task.still = true; }
+    const done = []; while (done.length < task.need) { const k = keysOf(task, done).find(k => task.want(k, done)); if (k === undefined) throw new Error("Không giải được: " + task.kind); done.push(k); } return done;
+  }
+  function marks(task, done, wrong) { // tô chỗ đúng và chỗ bấm sai khi hiện lời giải, theo id của hình
+    if (task.mode === "watch") { task.step = task.bug; task.still = true; return {}; }
+    const items = task.draw(done, 0), mark = {}; if (task.mode !== "wire") { for (const s of items) if (s.k !== undefined && task.want(s.k, done)) mark[s.id] = "want"; else if (s.k !== undefined && s.k === wrong) mark[s.id] = "no"; return mark; }
+    const [a, b] = keysOf(task, done).find(k => task.want(k, done)).split(">"), from = items.find(s => s.grip === a), to = items.find(s => s.drop === b), bad = wrong && items.find(s => s.drop === wrong.split(">")[1]); if (bad) mark[bad.id] = "no"; mark[from.id] = mark[to.id] = "want"; mark.hint = [from.x, from.y, to.x, to.y]; return mark;
   }
 
   /* ---------- Vẽ lên trang ---------- */
-  // mark: { khóa: "ok" | "no" | "want" }; press(k): gọi khi người chơi bấm, bỏ trống thì chỉ để xem
+  const NS = "http://www.w3.org/2000/svg";
+  // mark: { id: "ok" | "no" | "want" }; press(k): gọi khi người chơi bấm, bỏ trống thì chỉ để xem
   function paint(svg, task, done, lang, mark = {}, press) {
-    const items = task.draw(done, lang), old = new Map([...svg.children].map(g => [g.dataset.id, g]));
+    const items = task.draw(done, lang), old = new Map([...svg.children].map(g => [g.dataset.id, g])); svg.armed = null; svg.onpointerdown = svg.onpointerup = svg.onpointermove = svg.onpointercancel = null;
     if (!old.size) {
       const x0 = Math.min(...items.map(s => s.x - s.w / 2)) - 24, x1 = Math.max(...items.map(s => s.x + s.w / 2)) + 24, y0 = Math.min(...items.map(s => s.y - s.h / 2)) - 24, y1 = Math.max(...items.map(s => s.y + s.h / 2)) + 24;
       svg.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`); svg.style.maxWidth = (x1 - x0) * 1.3 + "px"; svg.style.maxHeight = (y1 - y0) * 1.3 + "px";
     }
     for (const s of items) {
-      const g = old.get(s.id) ?? document.createElementNS("http://www.w3.org/2000/svg", "g"), n = done.indexOf(s.k), live = press && s.k !== undefined && n < 0; old.delete(s.id);
-      g.dataset.id = s.id; if (s.k !== undefined) g.dataset.k = s.k; g.style.transform = `translate(${s.x}px, ${s.y}px)`; g.setAttribute("class", [s.c, mark[s.k] ?? (n >= 0 && !task.free ? "ok" : ""), live ? "live" : ""].join(" "));
+      const g = old.get(s.id) ?? document.createElementNS(NS, "g"), n = task.mode === "flick" || s.k === undefined ? -1 : done.indexOf(s.k), live = press && s.k !== undefined && n < 0, hand = press && (s.grip ?? s.drop) !== undefined, fresh = !g.parentNode; old.delete(s.id);
+      g.dataset.id = s.id; if (s.k !== undefined) g.dataset.k = s.k; if (s.drop !== undefined) g.dataset.drop = s.drop; if (s.grip !== undefined) g.dataset.grip = s.grip; else delete g.dataset.grip;
+      if (s.fall && !press && !fresh) { const now = getComputedStyle(g).transform; g.style.transition = "none"; g.style.transform = now; } // đang rơi thì đứng lại đúng chỗ đó
+      else { g.style.transition = ""; g.style.transform = `translate(${s.x}px, ${s.y}px)`; }
+      g.setAttribute("class", [s.c, mark[s.id] ?? (n >= 0 && !task.free ? "ok" : ""), live ? "live" : "", hand ? s.grip !== undefined ? "live grip" : "drop" : ""].join(" "));
       const html = s.s + (task.count && n >= 0 ? `<g class="badge" transform="translate(${s.c.includes("mono") ? s.w / 2 - 6 : 21} ${s.c.includes("mono") ? 0 : -24})"><circle r="13"/><text font-size="16">${n + 1}</text></g>` : ""); if (g.src !== html) { g.innerHTML = html; g.src = html; }
-      if (live) { g.setAttribute("role", "button"); g.setAttribute("tabindex", 0); g.setAttribute("aria-label", s.t || s.k); g.onclick = () => press(s.k); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(s.k); } }; }
-      else { for (const a of ["role", "tabindex", "aria-label"]) g.removeAttribute(a); g.onclick = g.onkeydown = null; }
-      if (g.parentNode !== svg) svg.append(g);
+      const act = live ? () => press(s.k) : hand ? () => choose(svg, s, press) : null; g.onclick = live ? act : null; g.onkeydown = act && (e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); act(); } });
+      if (act) { g.setAttribute("role", "button"); g.setAttribute("tabindex", 0); g.setAttribute("aria-label", (hand && s.c === "plug" ? ["Con trỏ của ", "Pointer of "][lang] : "") + (s.t === undefined || s.t === "" ? s.k : s.t)); } else for (const a of ["role", "tabindex", "aria-label"]) g.removeAttribute(a);
+      if (fresh) svg.append(g);
+      if (s.fall && press && !matchMedia("(prefers-reduced-motion: reduce)").matches) { g.getBoundingClientRect(); g.style.transition = `transform ${s.fall.ms}ms linear ${s.fall.wait}ms`; g.style.transform = `translate(${s.x}px, ${s.y + s.fall.dy}px)`; }
     }
     old.forEach(g => g.remove());
+    if (mark.hint) { const [x1, y1, x2, y2] = mark.hint, g = document.createElementNS(NS, "g"); g.dataset.id = "hint"; g.setAttribute("class", "hint"); g.innerHTML = `<path d="M${x1} ${y1}Q${(x1 + x2) / 2 + (y2 - y1) * .18} ${(y1 + y2) / 2 - Math.abs(x2 - x1) * .28} ${x2} ${y2}"/>`; svg.prepend(g); }
+    if (press && task.mode === "flick") { let x; svg.onpointerdown = e => { x = e.clientX; }; svg.onpointerup = e => { if (Math.abs(e.clientX - x) > 30) press(e.clientX < x ? "L" : "R"); x = undefined; }; }
+    if (press && task.mode === "wire") svg.onpointerdown = e => drag(svg, items, e, press);
   }
-  return { KINDS, make, solve, paint, shuffle, orders, passes };
+  function choose(svg, s, press) { // chọn chỗ bắt đầu rồi chọn chỗ tới, dùng cho bàn phím và cho ai thích bấm hơn kéo
+    if (svg.armed !== null && s.drop !== undefined && s.drop !== svg.armed) return press(`${svg.armed}>${s.drop}`);
+    if (s.grip === undefined) return; svg.armed = svg.armed === s.grip ? null : s.grip; for (const g of svg.children) g.classList.toggle("armed", svg.armed !== null && g.dataset.grip === svg.armed);
+  }
+  function drag(svg, items, e, press) {
+    const el = e.target.closest?.("[data-id]"), s = items.find(i => i.id === el?.dataset.id); if (!s || (s.grip ?? s.drop) === undefined) return; if (svg.armed !== null || s.grip === undefined) return choose(svg, s, press);
+    const at = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; }, card = s.id[0] === "k", start = at(e), rope = document.createElementNS(NS, "path"); rope.dataset.id = "pull"; rope.setAttribute("class", "pull"); let far = 0, near;
+    e.preventDefault(); el.focus({ preventScroll: true }); svg.setPointerCapture(e.pointerId); if (card) el.style.transition = "none"; else svg.append(rope);
+    const aim = p => items.filter(i => i.drop !== undefined && i.drop !== s.grip).map(i => [Math.max(Math.abs(p[0] - i.x) - i.w / 2, Math.abs(p[1] - i.y) - i.h / 2), i]).filter(d => d[0] < 22).sort((a, b) => a[0] - b[0])[0]?.[1];
+    const tidy = () => { rope.remove(); svg.onpointermove = svg.onpointerup = svg.onpointercancel = null; for (const g of svg.children) g.classList.remove("near"); if (card) { el.style.transition = ""; el.style.transform = `translate(${s.x}px, ${s.y}px)`; } };
+    svg.onpointermove = e => { const p = at(e); far = Math.max(far, Math.hypot(p[0] - start[0], p[1] - start[1])); if (card) el.style.transform = `translate(${s.x + p[0] - start[0]}px, ${s.y + p[1] - start[1]}px)`; else rope.setAttribute("d", `M${s.x} ${s.y}L${p[0]} ${p[1]}`); const t = aim(p); if (t !== near) { near = t; for (const g of svg.children) g.classList.toggle("near", !!t && g.dataset.id === t.id); } };
+    svg.onpointerup = e => { const t = aim(at(e)); tidy(); if (far < 8) choose(svg, s, press); else if (t) press(`${s.grip}>${t.drop}`); }; svg.onpointercancel = tidy;
+  }
+  return { KINDS, GROUPS, make, deal, solve, marks, paint, keysOf, shuffle, orders, passes };
 })();
 if (typeof module !== "undefined") module.exports = Dsa;

@@ -168,6 +168,10 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 .board .live { cursor: pointer; pointer-events: all; outline: none; } .board .live:hover :is(circle, rect) { fill: var(--c-dark); stroke: var(--text); } .board .live:focus-visible :is(circle, rect) { stroke: var(--gold); stroke-width: 4; } .board .live:is(:hover, :focus-visible) > path { stroke: var(--text); }
 .board .ok :is(circle, rect) { stroke: var(--mint); fill: color-mix(in srgb, var(--mint) 20%, var(--night)); } .board .want :is(circle, rect) { stroke: var(--mint); stroke-width: 4; fill: color-mix(in srgb, var(--mint) 26%, var(--night)); } .board .no :is(circle, rect) { stroke: var(--coral); fill: color-mix(in srgb, var(--coral) 22%, var(--night)); }
 .board .edge.ok path, .board .edge.want path { stroke: var(--mint); stroke-width: 5; } .board .edge.no path { stroke: var(--coral); } .board .badge circle { fill: var(--mint) !important; stroke: none !important; } .board .badge text { fill: #06281c; }
+.board .side rect { fill: transparent; } .board .side.want rect { fill: color-mix(in srgb, var(--mint) 26%, var(--night)); stroke: var(--mint); } .board .side.no rect { stroke: var(--coral); } .board .gone { opacity: 0; pointer-events: none; } .board .say text { fill: var(--text); } .board .been circle { fill: var(--c-dark); }
+.board .alarm rect { fill: var(--coral); stroke: var(--coral); } .board .alarm text { fill: #2b0b07; } .board .alarm.live:hover rect { fill: color-mix(in srgb, var(--coral) 84%, white); stroke: var(--coral); }
+.board .plug circle { fill: var(--gold); stroke: none; } .board .plug .touch { fill: transparent !important; stroke: none !important; } .board .plug.live:is(:hover, .armed) circle:not(.touch) { fill: var(--text); } .board .grip { cursor: grab; touch-action: none; } .board .drop { pointer-events: all; } .board .armed :is(circle, rect):not(.touch) { stroke: var(--text); stroke-width: 4; } .board .near :is(circle, rect) { stroke: var(--mint); stroke-width: 4; }
+.board .pull { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linecap: round; pointer-events: none; } .board .hint path { fill: none; stroke: var(--mint); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 10; } .board.swipe { touch-action: none; }
 .board .edge .touch { stroke: transparent !important; stroke-width: 36 !important; } .board rect.touch { fill: transparent !important; stroke: none !important; }
 
 @media (max-height: 520px) and (orientation: landscape) { .hands .bench { grid-template: minmax(0, 1fr) auto / 40% minmax(0, 1fr); padding: 96px var(--edge) 12px; column-gap: 20px; text-align: left; justify-items: start; } #ask { font-size: 17px; } #board { grid-area: 1 / 2 / 3 / 3; } .tell { min-height: 0; align-items: flex-start; gap: 8px; } #why { font-size: 14px; line-height: 1.45; } } /* điện thoại xoay ngang: chữ bên trái, hình bên phải */
@@ -2329,27 +2333,27 @@ renderer.setAnimationLoop(() => {
 /* ---------- Hai ngôn ngữ ---------- */
 const TOUCH = matchMedia("(hover: none)").matches; // màn hình cảm ứng thì không có phím Tab
 const TEXT = {
-  vi: { page: "Thấu: không còn hộp đen", title: "Không còn hộp\u00a0đen.", lead: "Gọi tên từng bộ phận 3D của máy tính và mạng, rồi tự tay chạy từng bước của thuật toán. Mỗi lượt 60 giây.",
+  vi: { page: "Thấu: không còn hộp đen", title: "Không còn hộp\u00a0đen.", lead: "Gọi tên từng bộ phận 3D của máy tính và mạng, rồi tự tay chạy từng bước của thuật toán. Mỗi lượt 60 đến 90 giây.",
     how: "Luật chơi", topics: "Môn học", library: "Thư viện", duel: "Đấu 1v1", sys: "Hệ thống máy tính", dsa: "Cấu trúc dữ liệu và giải thuật", net: "Mạng máy tính", play: "Vào chơi",
     howTitle: "Thấy nó sáng, gọi đúng tên.", s1: "Một bộ phận sáng lên", s1p: "Cả mô hình trong suốt như phim X-quang, chỉ phần cần gọi tên là hiện hình thật. Kéo để xoay.",
     s2: "Bạn gõ tên nó", s2p: "Chữ cái đầu của mỗi từ đã hiện sẵn. Gõ có dấu hay không dấu đều được.", s3: "Đúng thì đi tiếp", s3p: "Mỗi lượt có 14 phần trong 60 giây. Bí quá thì bấm Bỏ qua, cuối lượt xem lại kèm lời giải thích.",
-    sysText: "Từ một bit và một cổng logic, lên tới CPU, bộ nhớ và tập lệnh LEGv8.", dsaText: "Môn này bạn làm thay cho máy: chèn nút vào cây, đi BFS, trộn hai dãy. Bấm sai thì đồng hồ dừng để bạn đọc vì sao.", netText: "Đi theo một gói tin: từ trình duyệt xuống sợi cáp, qua router, tới máy chủ.",
+    sysText: "Từ một bit và một cổng logic, lên tới CPU, bộ nhớ và tập lệnh LEGv8.", dsaText: "Môn này bạn làm thay cho máy: gạt số quanh chốt, kéo lại con trỏ, bắt bước máy chạy sai. Làm sai thì đồng hồ dừng để bạn đọc vì sao.", netText: "Đi theo một gói tin: từ trình duyệt xuống sợi cáp, qua router, tới máy chủ.",
     libTitle: "Muốn soi kỹ, cứ thong thả.", libText: n => `Thư viện có đủ ${n} phần và không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xem hình, đọc lời giải thích ngắn.`, libOpen: "Mở thư viện",
     duelTitle: "Cùng một bộ phận. Ai\u00a0gọi tên trước?", duelText: "Hai người thấy cùng một mô hình và đua nhau trong 60 giây. Chế độ này đang được làm, hiện giờ bạn luyện một mình trước đã.", you: "Bạn", rival: "Đối thủ", soon: "Sắp có",
     about: "Tên gọi có thể hơi khác giữa các giáo trình. Khi đó cứ theo lớp của bạn.", toTop: "Lên đầu trang", code: "GitHub",
     search: "Tìm theo tên, ví dụ: cache", none: "Không có phần nào tên như vậy. Thử từ ngắn hơn hoặc tên tiếng Anh.", legend: "Chấm xanh là phần bạn đã làm đúng khi chơi.", back: "Danh sách", prev: "Phần trước", next: "Phần sau",
-    quit: "Thoát", again: "Chơi lượt nữa", change: "Đổi môn", ask: "Bạn chơi môn nào?", askText: "Bấm vào một môn là bắt đầu luôn. Mỗi lượt 60 giây.", byName: "Gọi tên bộ phận đang sáng", byHand: "Tự tay chạy từng bước", pass: "Bỏ qua", nextTask: "Câu tiếp", toResult: "Xem kết quả", wrong: "Mấy câu này bạn chưa làm được. Bấm vào để xem hình đã giải:", clean: "Hết giờ. Câu nào kịp làm bạn cũng đúng.", ace: (n, s) => `Bạn làm đúng cả ${n} câu, còn dư ${s} giây.`, input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
+    quit: "Thoát", again: "Chơi lượt nữa", change: "Đổi môn", ask: "Bạn chơi môn nào?", askText: "Bấm vào một môn là bắt đầu luôn.", byName: "Gõ tên bộ phận đang sáng, 60 giây", byHand: "Bấm, gạt, bắt lỗi, nối dây, 90 giây", flick: TOUCH ? "Vuốt hoặc bấm." : "Vuốt, bấm hoặc dùng phím mũi tên.", watch: TOUCH ? "" : "Bấm nút hoặc phím cách.", wire: "Kéo, hoặc bấm chỗ bắt đầu rồi bấm chỗ tới.", soon1: "Chưa sai, máy sẽ sai ở bước này.", late1: "Trễ mất rồi, máy đã sai ở bước này.", pass: "Bỏ qua", nextTask: "Câu tiếp", toResult: "Xem kết quả", wrong: "Mấy câu này bạn chưa làm được. Bấm vào để xem hình đã giải:", clean: "Hết giờ. Câu nào kịp làm bạn cũng đúng.", ace: (n, s) => `Bạn làm đúng cả ${n} câu, còn dư ${s} giây.`, input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
     points: n => n + " điểm", verdict: (n, of) => `${n} trên ${of}`, missed: "Mấy phần này chưa gọi được tên. Bấm vào để soi lại:", perfect: (n, s) => `Bạn gọi đúng tên cả ${n} phần, còn dư ${s} giây.` },
-  en: { page: "Thấu: no more black boxes", title: "No more black\u00a0boxes.", lead: "Name the 3D parts of computers and networks, then run algorithms by hand, one step at a time. Each round lasts 60 seconds.",
+  en: { page: "Thấu: no more black boxes", title: "No more black\u00a0boxes.", lead: "Name the 3D parts of computers and networks, then run algorithms by hand, one step at a time. Each round lasts 60 to 90 seconds.",
     how: "Rules", topics: "Subjects", library: "Library", duel: "1v1 duel", sys: "Computer systems", dsa: "Data structures and algorithms", net: "Computer networking", play: "Start playing",
     howTitle: "It lights up. You name it.", s1: "A part lights up", s1p: "The whole model is clear like an X-ray. Only the part to name turns solid. Drag to rotate.",
     s2: "You type its name", s2p: "The first letter of each word is already there. Capitals, spaces and hyphens don't matter.", s3: "Get it right to move on", s3p: "Each round has 14 parts in 60 seconds. Stuck? Skip it, then review it with an explanation at the end.",
-    sysText: "From a single bit and a single logic gate up to the CPU, memory and LEGv8 instructions.", dsaText: "Here you do the machine's work: insert into a tree, walk a BFS, merge two lists. Get one wrong and the clock stops while you read why.", netText: "Follow one packet: from the browser down to the cable, through routers, to the server.",
+    sysText: "From a single bit and a single logic gate up to the CPU, memory and LEGv8 instructions.", dsaText: "Here you do the machine's work: flick numbers around a pivot, rewire pointers, catch the step the machine gets wrong. Make a mistake and the clock stops while you read why.", netText: "Follow one packet: from the browser down to the cable, through routers, to the server.",
     libTitle: "Take your time and look closer.", libText: n => `The library holds all ${n} parts, with no clock. Search by English or Vietnamese name, look at the picture and read a short explanation.`, libOpen: "Open the library",
     duelTitle: "Same part. Who\u00a0names it first?", duelText: "Two players see the same model and race for 60 seconds. This mode is still being built, so for now you can train solo.", you: "You", rival: "Rival", soon: "Coming soon",
     about: "Textbooks sometimes use slightly different names. When yours differs, go with your class.", toTop: "Back to top", code: "GitHub",
     search: "Search by name, e.g. cache", none: "No part has that name. Try a shorter word or the Vietnamese name.", legend: "A green dot marks a part you got right in a round.", back: "All parts", prev: "Previous", next: "Next",
-    quit: "Quit", again: "Play another round", change: "Change subject", ask: "Which subject?", askText: "Select one and the round starts. You get 60 seconds.", byName: "Name the glowing part", byHand: "Run each step by hand", pass: "Skip", nextTask: "Next question", toResult: "See results", wrong: "You did not get these. Select one to see it solved:", clean: "Time is up. Everything you answered was right.", ace: (n, s) => `You got all ${n} right with ${s} ${s === 1 ? "second" : "seconds"} left.`, input: "Name of the glowing part", tip: "Drag to rotate.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
+    quit: "Quit", again: "Play another round", change: "Change subject", ask: "Which subject?", askText: "Select one and the round starts.", byName: "Type the glowing part's name, 60 seconds", byHand: "Tap, flick, spot, connect, 90 seconds", flick: TOUCH ? "Swipe or tap." : "Swipe, click or use the arrow keys.", watch: TOUCH ? "" : "Press the button or the space bar.", wire: "Drag, or select the start and then the end.", soon1: "Too early. The mistake comes at this step.", late1: "Too late. The mistake was at this step.", pass: "Skip", nextTask: "Next question", toResult: "See results", wrong: "You did not get these. Select one to see it solved:", clean: "Time is up. Everything you answered was right.", ace: (n, s) => `You got all ${n} right with ${s} ${s === 1 ? "second" : "seconds"} left.`, input: "Name of the glowing part", tip: "Drag to rotate.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
     points: n => n + (n === 1 ? " point" : " points"), verdict: (n, of) => `${n} out of ${of}`, missed: "You didn't name these. Select one to see it again:", perfect: (n, s) => `You named all ${n} parts with ${s} ${s === 1 ? "second" : "seconds"} left.` },
 };
 let lang = "vi";
@@ -2485,50 +2489,57 @@ $("search").oninput = drawList; $("prev").onclick = () => turnTo(-1); $("nextPar
 
 /* ---------- Luật chơi ---------- */
 const ROUND = 14; // số phần mỗi lượt, để 60 giây vẫn có thể gọi đúng hết
-const TASKS = 10; // môn DSA: mỗi câu phải làm tay nên ít câu hơn
 const dot = cls => { $("track").children[total - deck.length - 1].className = cls; };
 function next() { if (!deck.length) return finish(); q = deck.pop(); locked = false; dot("now"); if (q.about) return pose(); $("input").value = ""; focus(q); slots($("slots"), nameOf(q), ""); }
 // Câu tự tay làm (dsa.js): bấm đúng thì đi tiếp từng bước, bấm sai thì đồng hồ dừng lại để đọc vì sao
-let moves = [], board;
+let moves = [], board, beat, full = 60; // full: số giây của lượt; beat: nhịp máy tự chạy hoặc số đang rơi
 const L = () => lang === "en" ? 1 : 0, sheet = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "board"); return s; };
 function pose() {
-  moves = []; board = sheet(); $("board").replaceChildren(board); $("ask").textContent = q.ask[L()]; $("why").textContent = ""; $("go").hidden = true; $("pass").hidden = false; Dsa.paint(board, q, moves, L(), {}, press); $("board").focus({ preventScroll: true }); // để phím Tab đi thẳng vào hình
+  moves = []; board = sheet(); board.classList.toggle("swipe", !!q.mode && q.mode !== "watch"); $("board").replaceChildren(board); $("ask").textContent = q.ask[L()]; $("why").textContent = q.mode ? T(q.mode) : ""; $("go").hidden = true; $("pass").hidden = false; Dsa.paint(board, q, moves, L(), {}, press); pulse(); $("board").focus({ preventScroll: true }); // để phím Tab đi thẳng vào hình
 }
 function press(k) {
   if (locked) return; if (!q.want(k, moves)) return settle(false, k);
-  moves.push(k); const over = moves.length === q.need; Dsa.paint(board, q, moves, L(), {}, over ? undefined : press); if (over) settle(true);
+  moves.push(k); const over = moves.length === q.need; if (q.mode === "watch") q.step = q.bug; Dsa.paint(board, q, moves, L(), {}, over ? undefined : press); if (over) settle(true); else pulse();
 }
+function pulse() { // gạt: rơi tới nơi mà chưa gạt là lỡ. Bắt lỗi: máy tự đi từng bước, qua chỗ sai hai bước là lỡ
+  clearTimeout(beat); if (q.limit && !calm) beat = setTimeout(() => settle(false), q.limit(moves.length));
+  if (q.mode === "watch") beat = setTimeout(() => { if (++q.step > q.bug + 1) return settle(false); Dsa.paint(board, q, moves, L(), {}, press); pulse(); }, q.pace);
+}
+addEventListener("keydown", e => { // gạt bằng phím mũi tên, bấm Dừng bằng phím cách
+  if (view !== "play" || locked || !q.mode || e.repeat) return; const side = { ArrowLeft: "L", ArrowRight: "R" }[e.key];
+  if (q.mode === "flick" && side) { e.preventDefault(); press(side); } else if (q.mode === "watch" && e.key === " " && !e.target.closest("button")) { e.preventDefault(); press("stop"); }
+});
 function explain(k) {
-  const mark = {}; for (const s of q.draw(moves, L())) if (s.k !== undefined && q.want(s.k, moves)) mark[s.k] = "want"; if (k) mark[k] = "no";
-  Dsa.paint(board, q, moves, L(), mark); $("why").textContent = q.why[L()]; $("pass").hidden = true; $("go").textContent = T(deck.length ? "nextTask" : "toResult"); $("go").hidden = false; $("go").focus({ preventScroll: true });
+  const soon = q.mode === "watch" && k && q.step < q.bug, late = q.mode === "watch" && !k && q.step > q.bug;
+  Dsa.paint(board, q, moves, L(), Dsa.marks(q, moves, k)); $("why").textContent = (soon ? T("soon1") + " " : late ? T("late1") + " " : "") + q.why[L()]; $("pass").hidden = true; $("go").textContent = T(deck.length ? "nextTask" : "toResult"); $("go").hidden = false; $("go").focus({ preventScroll: true });
 }
 $("go").onclick = () => { if (deck.length) run(); next(); }; $("pass").onclick = () => settle(false);
 const solved = t => { const svg = sheet(); Dsa.paint(svg, t, Dsa.solve(t), L()); return { svg, g: new THREE.Group(), units: [], p: {} }; }; // hình đã giải xong, cho trang kết quả
 function settle(ok, k) {
   if (locked) return;
   if (leaving && !q.about) { clearTimeout(swapping); put(...seen); } // trả lời nhanh hơn cả lúc đổi mô hình: đổi luôn để kịp tô màu đúng sai
-  locked = true; dot(ok ? "ok" : "no");
+  locked = true; clearTimeout(beat); dot(ok ? "ok" : "no");
   if (ok) { score++; $("points").textContent = T("points")(score); known.add(keyOf(q.about ?? q)); save("known", JSON.stringify([...known])); tone(MINT); }
   else { passed.push(q); tone(RED); } // phần bỏ qua không hỏi lại, chỉ hiện ở kết quả
   if (!deck.length || q.about && !ok) clearInterval(timer); // hết bộ câu hỏi, hoặc dừng để đọc lời giải
-  if (q.about) { if (ok) wait = setTimeout(next, 900); else explain(k); return; }
+  if (q.about) { if (ok) wait = setTimeout(next, q.mode === "watch" ? 1500 : 900); else explain(k); return; }
   slots($("slots"), nameOf(q), "", ok ? "right" : "skip"); wait = setTimeout(next, ok ? 750 : 1300);
 }
 const bag = {}; // chơi lại thì hỏi tiếp phần chưa gặp, gần hết bộ mới xáo lại từ đầu
 function deal() {
-  const hands = topic === "dsa", n = hands ? TASKS : ROUND; if (!(bag[topic]?.length >= n)) bag[topic] = shuffle(hands ? Object.keys(Dsa.KINDS) : TOPICS[topic]);
-  const d = bag[topic].splice(0, n); return hands ? d.map(Dsa.make) : d;
+  if (topic === "dsa") return Dsa.deal(); if (!(bag[topic]?.length >= ROUND)) bag[topic] = shuffle(TOPICS[topic]);
+  return bag[topic].splice(0, ROUND);
 }
 function start() {
-  stop(); score = 0; left = 60; passed = []; deck = deal(); total = deck.length;
+  stop(); score = 0; left = full = topic === "dsa" ? 90 : 60; passed = []; deck = deal(); total = deck.length;
   $("subject").textContent = T(topic); $("points").textContent = T("points")(0); $("time").textContent = left; $("fuse").style.transform = ""; $("track").replaceChildren(...deck.map(() => el("i"))); $("play").classList.remove("late"); $("play").classList.toggle("hands", topic === "dsa");
   if (topic === "dsa") { clearTimeout(swapping); leaving = "all"; part = null; document.documentElement.dataset.world = world = topic; }
   show("play"); next(); if (topic !== "dsa") $("input").focus(); run();
 }
 function run() {
-  clearInterval(timer); timer = setInterval(() => { $("time").textContent = --left; $("fuse").style.transform = `scaleX(${left / 60})`; $("play").classList.toggle("late", left <= 10); if (left <= 0) finish(); }, 1000);
+  clearInterval(timer); timer = setInterval(() => { $("time").textContent = --left; $("fuse").style.transform = `scaleX(${left / full})`; $("play").classList.toggle("late", left <= 10); if (left <= 0) finish(); }, 1000);
 }
-function stop() { clearInterval(timer); clearTimeout(demo); clearTimeout(wait); locked = true; }
+function stop() { clearInterval(timer); clearTimeout(demo); clearTimeout(wait); clearTimeout(beat); locked = true; }
 let last; // kết quả lượt gần nhất, để đổi ngôn ngữ hay bấm quay lại vẫn xem được
 function finish() {
   const open = !locked; stop(); last = { missed: [...new Set([...passed, ...(open ? [q] : []), ...(q.about ? [] : deck)])], score, left, total, q }; // missed: những phần chưa gọi đúng tên

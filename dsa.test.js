@@ -6,11 +6,41 @@ const cells = items => items.filter(s => /^c\d+$/.test(s.id)).sort((a, b) => a.x
 function treeOf(items) { // dựng lại cây từ vị trí các nút trên hình
   const n = items.filter(s => /^n\d+$/.test(s.id)), by = {}; for (const s of n) { const d = Math.round(s.y / 84), i = Math.round((s.x / W(items) + .5) * 2 ** d - .5) + 2 ** d; by[i] = +s.id.slice(1); } return by;
 }
-const W = items => items.some(s => s.c === "hole") ? 580 : items.some(s => /^p\d/.test(s.k ?? "")) ? 480 : 540;
+const W = items => items.some(s => s.id === "room") ? 520 : items.some(s => s.c === "hole") ? 580 : items.some(s => /^p\d/.test(s.k ?? "")) ? 480 : 540;
 const height = (t, i) => t[i] === undefined ? 0 : 1 + Math.max(height(t, 2 * i), height(t, 2 * i + 1));
 const graphOf = items => { const name = {}, e = []; for (const s of items) { if (/^v\d$/.test(s.id)) name[s.id[1]] = s.t; if (/^r\d\d$/.test(s.id)) e.push([+s.id[1], +s.id[2], s.t]); } return { name, e }; };
 
+const film = t => Array.from({ length: t.last + 1 }, (_, n) => { t.step = n; t.still = false; const items = t.draw([], 0), on = items.find(s => /^v\d$/.test(s.id) && s.c.includes("key")); return { items, say: items.find(s => s.id === "say").s.replace(/<[^>]*>/g, ""), on: on && +on.id[1] }; }); // xem lại từng khung máy chạy
+const firstBad = (t, ok) => assert.equal(film(t).findIndex((f, n) => n && !ok(f, n)), t.bug); // chỗ sai đầu tiên phải đúng là chỗ câu hỏi nói
+const turnsOf = t => { const done = [], fell = []; while (done.length < t.need) { fell.push(t.draw(done, 0).find(s => s.fall).t); done.push(t.want("L", done) ? "L" : "R"); assert(t.want(done.at(-1), done.slice(0, -1)) && !t.want(done.at(-1) === "L" ? "R" : "L", done.slice(0, -1))); } return fell.map((x, i) => [x, done[i]]); };
+const moves = ks => ks.map(k => k.split(">"));
+
 const check = {
+  sweep(t) { const p = nums(t.ask[0])[0]; for (const [x, side] of turnsOf(t)) assert.equal(side, x < p ? "L" : "R"); },
+  line(t) { for (const [x, side] of turnsOf(t)) assert.equal(side, /Quay lại|hoàn tác|đệ quy|DFS|hậu tố|ngoặc|Đảo ngược/.test(x) ? "L" : "R", x); },
+  cost(t) { for (const [x, side] of turnsOf(t)) assert.equal(side, /a\[i\]|đỉnh|AVL|nhị phân|đầu danh sách liên kết|max-heap/.test(x) ? "L" : "R", x); },
+  roll(t, ks, items) { const keys = nums(t.ask[0]), tree = treeOf(items.filter(s => s.id !== "n" + keys[0])), out = []; for (const v of keys) { let i = 1; while (tree[i] !== undefined) { out.push(v < tree[i] ? "L" : "R"); i = v < tree[i] ? 2 * i : 2 * i + 1; } tree[i] = v; } assert.deepEqual(ks, out); },
+  eyeBubble(t, _, items) { t.step = 0; t.still = false; const a = cells(t.draw([], 0)), rows = [[...a]]; for (let i = 0; i < 5; i++) for (let j = 0; j < 5 - i; j++) { if (a[j] > a[j + 1]) [a[j], a[j + 1]] = [a[j + 1], a[j]]; rows.push([...a]); } firstBad(t, (f, n) => String(cells(f.items)) === String(rows[n])); },
+  eyeWave(t) {
+    const went = film(t).map(f => f.on), { name, e } = graphOf(film(t)[0].items), seen = [], todo = [went[0]], deep = t.about[0] === "dfs", near = i => e.flatMap(([a, b]) => a === i ? [b] : b === i ? [a] : []).sort((a, b) => name[a].localeCompare(name[b]));
+    while (todo.length) { const i = deep ? todo.pop() : todo.shift(); if (seen.includes(i)) continue; seen.push(i); todo.push(...(deep ? near(i).reverse() : near(i))); } firstBad(t, (f, n) => f.on === seen[n]);
+  },
+  eyeHalve(t) { const v = nums(t.ask[0])[0]; let l = 0, r = 8; firstBad(t, f => { const a = cells(f.items), x = nums(f.say)[0], m = (l + r) >> 1; assert.equal(x, a[m]); if (f.say.includes("tìm thấy")) return x === v; const right = f.say.includes("trái"); if (right) l = m + 1; else r = m - 1; return right === x < v; }); },
+  eyeTray(t) { const box = []; let off = false; firstBad(t, f => { const v = nums(f.say)[0]; if (off) return false; if (f.say.startsWith("push")) { box.push(v); return true; } const good = t.about[0] === "pop" ? box.pop() : box.shift(); off = good !== v; return !off; }); },
+  eyeMerge(t) { const f = film(t), all = f[0].items.filter(s => /^c\d/.test(s.id)).map(s => s.t).sort(up); assert.equal(all.length, 7); firstBad(t, (f, n) => nums(f.say)[0] === all[n - 1]); },
+  eyeNear(t) {
+    const f0 = film(t), { e } = graphOf(f0[0].items), d = Array(6).fill(1e9), left = new Set([0, 1, 2, 3, 4, 5]); d[f0[0].on] = 0; left.delete(f0[0].on); for (let r = 0; r < 6; r++) for (const [a, b, w] of e) { d[b] = Math.min(d[b], d[a] + w); d[a] = Math.min(d[a], d[b] + w); }
+    firstBad(t, f => { const good = [...left].every(i => d[f.on] <= d[i]); left.delete(f.on); return good; }); for (const f of f0.slice(0, t.bug)) assert.equal(+f.items.find(s => s.id === "d" + f.on).s.replace(/<[^>]*>/g, ""), d[f.on]); // lúc chốt, số xanh phải là đường ngắn nhất thật
+  },
+  tieIn(t, ks) { const [v, a, b] = nums(t.ask[0]), to = { [a]: b }; for (const [x, y] of moves(ks)) { to[x] = +y; assert(Object.values(to).includes(b)); } assert(to[a] === v && to[v] === b); assert(!t.want(`${a}>${v}`, [])); },
+  cutOut(t, ks, items) { const a = items.filter(s => /^n\d/.test(s.id)).sort((x, y) => x.x - y.x).map(s => s.t), to = Object.fromEntries(a.map((v, i) => [v, a[i + 1]])), out = []; for (const [x, y] of moves(ks)) to[x] = +y; for (let v = a[0]; v !== undefined; v = to[v]) out.push(v); assert.deepEqual(out, a.filter(v => v !== nums(t.ask[0])[0])); },
+  flip(t, ks, items) { const a = items.filter(s => /^n\d/.test(s.id)).sort((x, y) => x.x - y.x).map(s => s.t), to = {}, out = []; for (const [x, y] of moves(ks)) to[x] = +y; for (let v = a[3]; v !== undefined; v = to[v]) out.push(v); assert.deepEqual(out, a.reverse()); },
+  spin(t, ks, items) { // trước và sau khi xoay: vẫn là cây, và đọc từ trái sang phải vẫn tăng dần
+    for (const pic of [items, t.draw(ks, 0)]) { const n = pic.filter(s => /^n\d/.test(s.id)).sort((a, b) => a.x - b.x).map(s => s.t), kids = pic.filter(s => /^e\d/.test(s.id)).map(s => s.id.split("-")[1]); assert.deepEqual(n, [...n].sort(up)); assert(kids.length === 5 && new Set(kids).size === 5); }
+    const y = +ks[1].split(">")[0], end = t.draw(ks, 0); assert(end.filter(s => /^n\d/.test(s.id)).every(s => s.y >= end.find(s => s.id === "n" + y).y)); assert(!t.want(ks[1], []));
+  },
+  chain(t, ks, items) { const keys = items.filter(s => s.id[0] === "k").map(s => s.t); assert.deepEqual([...ks].sort(), keys.map(v => `${v}>s${v % 5}`).sort()); },
+  sketch(t, ks, items) { const want = [...items[0].s.matchAll(/([A-E]): ([A-E, ]+)/g)].flatMap(m => m[2].split(", ").map(b => m[1] + ">" + b)); assert.equal(want.length, 10); assert.deepEqual(ks.flatMap(k => [k, k[2] + ">" + k[0]]).sort(), want.sort()); },
   insert(t, [k], items) { const v = nums(t.ask[0])[0], tree = treeOf(items); let i = 1; while (tree[i] !== undefined) i = v < tree[i] ? 2 * i : 2 * i + 1; assert.equal(k, "h" + i); },
   search(t, ks, items) { const v = nums(t.ask[0])[0], tree = treeOf(items), path = []; let i = 1; for (; tree[i] !== v; i = v < tree[i] ? 2 * i : 2 * i + 1) path.push("n" + tree[i]); assert.deepEqual(ks, [...path, "n" + v]); },
   walk(t, ks, items) { const tree = treeOf(items), out = [], go = i => { if (tree[i] === undefined) return; if (t.about[0] === "pre") out.push(tree[i]); go(2 * i); if (t.about[0] === "in") out.push(tree[i]); go(2 * i + 1); if (t.about[0] === "post") out.push(tree[i]); }; if (t.about[0] === "level") out.push(...Object.keys(tree).map(Number).sort(up).map(i => tree[i])); else go(1); assert.deepEqual(ks, out.map(v => "n" + v)); },
@@ -57,7 +87,13 @@ for (const kind in Dsa.KINDS) {
     const t = Dsa.make(kind), items = t.draw([], 0), done = Dsa.solve(t); check[kind](t, done, items);
     for (const lang of [0, 1]) { assert(t.ask[lang] && t.why[lang] && !/undefined|NaN|Infinity/.test(t.ask[lang] + t.why[lang] + JSON.stringify(t.draw(done, lang))), kind); }
     const ids = items.map(s => s.id); assert.equal(new Set(ids).size, ids.length, kind + ": trùng id"); const w = Math.max(...items.map(s => s.x + s.w / 2)) - Math.min(...items.map(s => s.x - s.w / 2)); assert(w <= 600, `${kind}: rộng ${w}`);
-    assert(items.filter(s => s.k !== undefined && t.want(s.k, [])).length < items.filter(s => s.k !== undefined).length, kind + ": bấm đâu cũng đúng"); assert(page.includes(`["${t.about[0]}", "${t.about[1]}", `), kind + ": không có trong thư viện");
+    if (t.mode) { // hình không được chạy ra ngoài khung đã tính lúc đầu
+      if (t.mode === "watch") { t.step = 0; t.still = false; assert(!t.want("stop")); t.step = t.bug; assert(t.want("stop") && t.last >= t.bug); }
+      const edge = s => [s.x - s.w / 2, s.x + s.w / 2, s.y - s.h / 2, s.y + s.h / 2], box = items.map(edge), lim = [0, 1, 2, 3].map(i => Math[i % 2 ? "max" : "min"](...box.map(b => b[i]))), pics = t.mode === "watch" ? film(t).map(f => f.items) : done.map((_, n) => t.draw(done.slice(0, n + 1), 0));
+      for (const s of pics.flat()) if (s.c !== "gone") { const b = edge(s); assert(b[0] >= lim[0] - 24 && b[1] <= lim[1] + 24 && b[2] >= lim[2] - 24 && b[3] <= lim[3] + 24, `${kind}: ${s.id} ra ngoài khung ${b} / ${lim}`); }
+    }
+    assert(Dsa.keysOf(t, []).filter(k => t.want(k, [])).length < Dsa.keysOf(t, []).length || t.mode === "watch", kind + ": bấm đâu cũng đúng"); assert(page.includes(`["${t.about[0]}", "${t.about[1]}", `), kind + ": không có trong thư viện");
   }
 }
+for (let i = 0; i < 200; i++) { const m = Dsa.deal().map(t => t.mode ?? "tap"); assert.equal(m.length, 10); assert.equal(new Set(m).size, 4); assert(m.every((x, j) => !j || x !== m[j - 1]), "hai câu liền nhau cùng thao tác"); }
 console.log(`Đúng hết: ${Object.keys(Dsa.KINDS).length} kiểu, mỗi kiểu 400 câu.`);
