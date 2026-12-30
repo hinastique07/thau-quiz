@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Một bộ phận 3D sáng lên, bạn gõ tên nó. Trò chơi ôn tập cho sinh viên công nghệ thông tin.
+  Gọi tên bộ phận 3D, tự tay chạy thuật toán. Trò chơi ôn tập cho sinh viên công nghệ thông tin.
 </p>
 
 <h3 align="center"><a href="https://hinastique07.github.io/thau-quiz/">Chơi ngay trên trình duyệt</a></h3>
@@ -14,14 +14,19 @@
   <img src="docs/choi-thu.webp" alt="Đang chơi: RAM, card đồ họa, ALU và cache lần lượt sáng lên rồi được gõ đúng tên" width="880">
 </p>
 
-Mỗi lượt có 14 phần trong 60 giây. Gõ có dấu hay không dấu đều được. Bí thì bỏ qua, cuối lượt xem lại đúng những phần đó kèm lời giải thích.
+Mỗi lượt 60 giây, và mỗi môn chơi theo cách hợp với nó:
+
+- **Hệ thống máy tính, mạng máy tính:** một bộ phận 3D sáng lên, bạn gõ tên nó. Có dấu hay không dấu đều được.
+- **Cấu trúc dữ liệu và giải thuật:** bạn làm thay cho máy. Chèn nút vào cây, đi BFS, trộn hai dãy, tìm ô trong bảng băm. Có 25 kiểu thử thách, số liệu sinh ngẫu nhiên nên lượt nào cũng khác. Bấm sai thì đồng hồ dừng để bạn đọc vì sao.
+
+Cuối lượt, bạn xem lại đúng những câu chưa làm được kèm lời giải.
 
 ## Ba môn, 310 phần
 
 <table>
   <tr>
     <td width="33%"><img src="docs/mon-he-thong.jpg" alt="Mô hình 3D dàn máy tính"></td>
-    <td width="33%"><img src="docs/mon-dsa.jpg" alt="Mô hình 3D cây đỏ đen"></td>
+    <td width="33%"><img src="docs/mon-dsa.jpg" alt="Đang chơi môn cấu trúc dữ liệu: bấm các nút theo thứ tự duyệt cây"></td>
     <td width="33%"><img src="docs/mon-mang.jpg" alt="Mô hình 3D mạng nội bộ nối ra Internet"></td>
   </tr>
   <tr>
@@ -31,20 +36,21 @@ Mỗi lượt có 14 phần trong 60 giây. Gõ có dấu hay không dấu đề
   </tr>
 </table>
 
-Mỗi phần có hình 3D, tên và lời giải thích ngắn bằng tiếng Việt lẫn tiếng Anh. Các chủ đề được chọn theo nội dung hay gặp khi học và thi ba môn này, câu chữ do dự án tự viết.
+Mỗi phần có hình vẽ, tên và lời giải thích ngắn bằng tiếng Việt lẫn tiếng Anh. Các chủ đề được chọn theo nội dung hay gặp khi học và thi ba môn này, câu chữ do dự án tự viết.
 
 ## Thư viện để soi kỹ
 
 <img src="docs/thu-vien.jpg" alt="Thư viện đang mở phần cây khung nhỏ nhất">
 
-Không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xoay mô hình, đọc giải thích. Phần nào đã gọi đúng khi chơi sẽ có chấm xanh.
+Không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xem hình, đọc giải thích. Phần nào đã làm đúng khi chơi sẽ có chấm xanh.
 
 ## Bên trong dự án
 
 | | |
 | --- | --- |
-| **Công nghệ** | HTML, CSS, JavaScript thuần và [Three.js](https://threejs.org). Tất cả nằm trong một tệp `index.html`, không có bước build. |
-| **Mô hình 3D** | Vẽ hoàn toàn bằng code, không dùng tệp 3D có sẵn. Mô hình chỉ được dựng khi cần tới để trang mở nhanh. |
+| **Công nghệ** | HTML, CSS, JavaScript thuần và [Three.js](https://threejs.org). Trang nằm trong `index.html`, các thử thách thuật toán nằm trong `dsa.js`. Không có bước build. |
+| **Mô hình 3D** | Vẽ hoàn toàn bằng code, không dùng tệp 3D có sẵn. Mô hình chỉ được dựng khi cần tới để trang mở nhanh. Khái niệm thuật toán thì vẽ phẳng bằng SVG cho rõ. |
+| **Kiểm tra đáp án** | `node dsa.test.js` sinh 10.000 câu rồi tính lại từng đáp án bằng một cách khác để so. |
 | **Hiệu ứng X-quang** | Cả khối trong suốt, chỉ phần cần gọi tên hiện hình thật. |
 | **Dữ liệu người chơi** | Lưu trong trình duyệt bằng `localStorage`, không gửi đi đâu. |
 | **Dễ tiếp cận** | Trả lời hoàn toàn bằng bàn phím, tự bỏ hiệu ứng chuyển động nếu máy bật chế độ đó. |
@@ -55,7 +61,7 @@ Tải kho này về rồi nhấp đúp vào `index.html`. Không cần cài gì,
 
 ### Thêm hoặc sửa câu hỏi
 
-Mở `index.html`, tìm `const BANK`. Mỗi câu ghi theo thứ tự này:
+Muốn thêm một kiểu thử thách thuật toán, mở `dsa.js` và viết thêm một hàm trong `KINDS`. Muốn sửa tên gọi hay lời giải thích, mở `index.html`, tìm `const BANK`. Mỗi câu ghi theo thứ tự này:
 
 ```js
 ["pc", "ram", "RAM", "Lời giải thích tiếng Việt.",
@@ -69,7 +75,7 @@ Mở `index.html`, tìm `const BANK`. Mỗi câu ghi theo thứ tự này:
 
 ## In English
 
-**Thấu** (Vietnamese for "to see through") is a 3D revision game for computer science students. A part of a model lights up and you type its name: 14 parts, 60 seconds. It covers computer systems, data structures and algorithms, and networking, with 310 parts in Vietnamese and English. Every model is drawn in code with Three.js, in a single HTML file with no build step. [Play it in your browser](https://hinastique07.github.io/thau-quiz/) and switch to EN in the top corner.
+**Thấu** (Vietnamese for "to see through") is a revision game for computer science students, in Vietnamese and English. In computer systems and networking, a part of a 3D model lights up and you type its name. In data structures and algorithms you do the machine's work instead: insert into a tree, walk a BFS, merge two lists. There are 25 kinds of challenge with random data, and `node dsa.test.js` checks 10,000 generated answers. A library explains all 310 parts. Everything is drawn in code with Three.js and SVG, with no build step. [Play it in your browser](https://hinastique07.github.io/thau-quiz/) and switch to EN in the top corner.
 
 ---
 
