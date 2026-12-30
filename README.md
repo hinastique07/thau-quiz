@@ -25,7 +25,7 @@ Tự ôn không tính giờ: làm hết cả môn, hoặc bấm Kết thúc lúc
 
   Có 41 kiểu thử thách, số liệu sinh ngẫu nhiên nên lượt nào cũng khác.
 
-Cuối cùng, bạn xem lại đúng những câu chưa làm được kèm lời giải. Ở môn hệ thống và môn mạng, lần sau vào lại thì phần chưa từng đúng được hỏi trước.
+Cuối cùng, bạn xem lại đúng những câu chưa làm được kèm lời giải. Mỗi lần chơi, câu hỏi ra theo thứ tự ngẫu nhiên.
 
 ## Ba môn, 310 phần
 

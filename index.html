@@ -355,7 +355,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 <div id="noGl" hidden>Không tải được phần 3D. Kiểm tra kết nối mạng rồi tải lại trang.<br>Could not load the 3D scene. Check your connection and reload.</div>
 <script>window.addEventListener("error", () => { if (!window.ready) document.getElementById("noGl").hidden = false; }, true);</script>
 
-<script src="dsa.js?v=ff9a0fe5"></script>
+<script src="dsa.js?v=020bffd2"></script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -2519,7 +2519,7 @@ function settle(ok, k) {
   if (q.about) { if (ok) wait = setTimeout(next, q.mode === "watch" ? 1500 : 900); else explain(k); return; }
   slots($("slots"), nameOf(q), "", ok ? "right" : "skip"); wait = setTimeout(next, ok ? 750 : 1300);
 }
-const deal = () => topic === "dsa" ? Dsa.deal() : shuffle(TOPICS[topic]).sort((a, b) => known.has(keyOf(b)) - known.has(keyOf(a))); // lấy từ cuối mảng, nên phần chưa từng đúng được hỏi trước
+const deal = () => topic === "dsa" ? Dsa.deal() : shuffle(TOPICS[topic]);
 function start() {
   stop(); score = 0; passed = []; deck = deal(); total = deck.length;
   $("subject").textContent = T(topic); $("points").textContent = T("points")(0); $("of").textContent = "/ " + total; $("play").classList.toggle("hands", topic === "dsa");

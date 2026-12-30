@@ -374,8 +374,8 @@ const Dsa = (() => {
 
   const GROUPS = { tap: Object.keys(KINDS), flick: Object.keys(FLICK), watch: Object.keys(WATCH), wire: Object.keys(WIRE) }; Object.assign(KINDS, FLICK, WATCH, WIRE);
   const make = kind => ({ kind, ...KINDS[kind]() });
-  const deal = () => { // cả môn, mỗi kiểu một câu: cứ một hai câu bấm lại tới một câu gạt, bắt lỗi hoặc nối dây
-    const [taps, ...rest] = ["tap", ...shuffle(["flick", "watch", "wire"])].map(g => shuffle(GROUPS[g])), others = range(Math.max(...rest.map(g => g.length))).flatMap(i => rest.flatMap(g => g[i] ?? [])), twice = shuffle(range(others.length)).slice(0, taps.length - others.length);
+  const deal = () => { // cả môn, mỗi kiểu một câu, thứ tự ngẫu nhiên: cứ một hai câu bấm lại tới một câu gạt, bắt lỗi hoặc nối dây
+    const taps = shuffle(GROUPS.tap), others = shuffle([...GROUPS.flick, ...GROUPS.watch, ...GROUPS.wire]), twice = shuffle(range(others.length)).slice(0, taps.length - others.length);
     return others.flatMap((k, i) => [...taps.splice(0, twice.includes(i) ? 2 : 1), k]).map(make);
   };
   const keysOf = (task, done) => task.keys ?? task.draw(done, 0).map(s => s.k).filter(k => k !== undefined);
