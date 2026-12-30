@@ -97,5 +97,8 @@ for (const kind in Dsa.KINDS) {
     assert(Dsa.keysOf(t, []).filter(k => t.want(k, [])).length < Dsa.keysOf(t, []).length || t.mode === "watch", kind + ": bấm đâu cũng đúng"); assert(page.includes(`["${t.about[0]}", "${t.about[1]}", `), kind + ": không có trong thư viện");
   }
 }
-for (let i = 0; i < 200; i++) { const d = Dsa.deal(), m = d.map(t => t.mode ?? "tap"); assert.deepEqual(d.map(t => t.kind).sort(), Object.keys(Dsa.KINDS).sort()); assert(m.every((x, j) => x === "tap" ? j < 2 || m[j - 1] !== "tap" || m[j - 2] !== "tap" : m[j - 1] === "tap"), "một thao tác lặp quá nhiều câu liền: " + m); }
+for (let i = 0; i < 600; i++) { // cả môn, rồi những phần còn lại bất kỳ của môn
+  const all = Object.keys(Dsa.KINDS), kinds = i < 200 ? all : Dsa.shuffle(all).slice(0, i % 42), d = Dsa.deal(kinds), m = d.map(t => t.mode ? "x" : "-").join(""); assert.deepEqual(d.map(t => t.kind).sort(), [...kinds].sort());
+  const n = m.split("x").length - 1, few = Math.min(n, m.length - n), run = Math.max(0, ...m.match(/x+|-+/g)?.map(r => r.length) ?? []); assert(run <= Math.max(2, Math.ceil((m.length - few) / (few + 1))), "một nhóm thao tác lặp quá nhiều câu liền: " + m);
+}
 console.log(`Đúng hết: ${Object.keys(Dsa.KINDS).length} kiểu, mỗi kiểu 400 câu.`);

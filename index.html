@@ -85,12 +85,16 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 #choose > :not(.stage) { animation: fade .5s ease-out .24s backwards; } /* mô hình trượt về chỗ mới trước, chữ hiện sau */
 #choose h1 { grid-area: 2 / 1; font-size: clamp(32px, 4.4vw, 76px); line-height: 1.12; } #choose p { grid-area: 3 / 1; color: var(--soft); margin-top: 16px; } #choose .topics { grid-area: 4 / 1; } #choose .stage { grid-area: 1 / 2 / -1; }
 .topics { margin-top: 34px; border-top: 1px solid var(--line); pointer-events: auto; }
-.topics button { width: 100%; padding: 24px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 20px; }
+.topics > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 24px; border-bottom: 1px solid var(--line); }
+.topics > li::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--mint); transform: scaleX(var(--done, 0)); transform-origin: left; transition: transform .8s var(--out); } /* vạch dưới mỗi môn dài theo số câu đã đúng */
+.topics [value] { padding: 24px 0; display: flex; align-items: center; gap: 20px; } .topics [value]:disabled { cursor: default; opacity: .55; }
+.more { color: var(--soft); font-size: 15px; padding: 12px 0; transition: color .16s; } .more:hover, .more[aria-expanded=true] { color: var(--text); } .more::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 10px; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .3s var(--out); } .more[aria-expanded=true]::after { transform: translateY(4px) rotate(225deg); }
+.parts { grid-column: 1 / -1; padding-bottom: 20px; animation: fade .35s ease-out; } .parts .chapters { margin: 0; border: 0; column-count: 2; column-gap: 40px; } .parts .chapters li { break-inside: avoid; } .wipe { color: var(--soft); font-size: 15px; margin-top: 12px; padding: 8px 0; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line); } .wipe:hover { color: var(--text); } .wipe.sure { color: var(--coral); }
 .topics svg { flex: none; width: 36px; height: 36px; filter: grayscale(1); opacity: .38; transition: filter .25s, opacity .25s; } .topics .on svg { filter: none; opacity: 1; }
 .topics b { font: 600 clamp(19px, 1.9vw, 32px)/1.25 var(--display); letter-spacing: -.02em; word-spacing: .07em; color: var(--soft); transition: color .2s; } .topics .on b { color: var(--text); }
-.topics b, .topics span { display: block; } .topics span { color: var(--soft); font-size: 16px; margin-top: 2px; }
+.topics b, .topics [value] span { display: block; } .topics [value] span { color: var(--soft); font-size: 16px; margin-top: 2px; }
 
-.how { text-align: center; } .how h2 { margin: 0 auto; max-width: 18ch; } .how .callout { padding: 0 0 5vh; min-height: 0; }
+.how { text-align: center; } .how h2 { margin: 0 auto; max-width: 18ch; } .how .callout { padding: 0 0 5vh; min-height: 0; } .how .slots { min-height: 56px; align-items: center; } .say { color: var(--soft); max-width: 58ch; line-height: 1.5; animation: fade .4s ease-out; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(20px, 3vw, 48px); counter-reset: s; text-align: left; }
 .steps li { counter-increment: s; position: relative; border-top: 2px solid var(--line); padding: 20px 0 0 44px; }
 .steps li::before { content: counter(s); position: absolute; left: 0; font: 600 26px/1.25 var(--display); color: var(--soft); transition: color .35s; }
@@ -105,18 +109,13 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 .chapters { margin-top: 26px; border-bottom: 1px solid var(--line); }
 .chapters button { position: relative; display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 10px 0; line-height: 1.4; border-top: 1px solid var(--line); transition: color .16s; }
 .chapters button:is(:hover, :focus-visible) { color: var(--gold); }
-.chapters span { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; margin-left: auto; }
+.chapters span { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; margin-left: auto; } .chapters button:disabled { color: var(--soft); cursor: default; } .chapters button:disabled span { color: var(--mint); }
 
 .wall { grid-template: auto auto auto / minmax(0, 1.55fr) minmax(0, 1fr); gap: 0 3vw; align-content: center; }
 .wall .stage { grid-area: 1 / 2 / -1; margin-block: -10vh; } .wall p { margin-top: 18px; } .wall .acts { margin-top: 34px; }
 .names { display: flex; flex-wrap: wrap; gap: 0 .85em; margin: 26px 0 0; font: 600 clamp(22px, 2.75vw, 46px)/1.2 var(--display); letter-spacing: -.03em; }
 .names button { letter-spacing: inherit; padding: .16em 0; color: color-mix(in srgb, var(--film) 52%, transparent); transition: color .25s; }
 .names button:hover { color: var(--text); } .names button.on { color: var(--gold); }
-
-.duel { align-content: center; gap: 4vh 0; grid-template: auto minmax(0, 46vh) auto / minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); text-align: center; }
-.duel h2, .duel .foot { grid-column: 1 / -1; } .duel h2 { max-width: 20ch; margin: 0 auto; }
-.duel .side { align-self: center; } .duel .side > span:first-child { display: block; font: 600 24px/1.3 var(--display); margin-bottom: 22px; }
-.duel .foot p { margin: 0 auto; } .soon { display: inline-block; color: var(--gold); font-weight: 600; margin-top: 12px; }
 
 /* Cuối trang: chiếc hộp trong logo mở ra, khép lại đúng câu mở đầu */
 .end { grid-template: minmax(240px, 1fr) auto auto / minmax(0, 1fr); padding-bottom: 28px; }
@@ -127,7 +126,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 /* Đang chơi */
 .hud { position: fixed; z-index: 3; inset: 0 0 auto; padding: 22px var(--edge) 56px; background: linear-gradient(color-mix(in srgb, var(--night) 80%, transparent) 30%, transparent); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; pointer-events: none; }
 .hud b { font-weight: 600; display: block; } .hud span { color: var(--soft); font-size: 16px; }
-.hud button { pointer-events: auto; justify-self: end; color: var(--soft); padding: 8px 0; } .hud button:hover { color: var(--text); }
+.tools { justify-self: end; display: flex; align-items: center; gap: 22px; } .hud button { pointer-events: auto; color: var(--soft); padding: 8px 0; } #sound svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #sound .off, #sound[aria-pressed=false] .wave { display: none; } #sound[aria-pressed=false] .off { display: inline; } .hud button:hover { color: var(--text); }
 .clock { font: 600 46px/1 var(--display); font-variant-numeric: tabular-nums; } #nth { font-size: 1em; color: var(--text); } #of { font-size: .5em; color: var(--soft); }
 #fill { position: fixed; z-index: 4; inset: 0 0 auto; height: 4px; background: var(--gold); transform-origin: left; transition: transform .6s var(--out); }
 .answer { position: fixed; z-index: 3; inset: auto 0 0; padding: 70px 16px 28px; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 85%, transparent) 55%); text-align: center; }
@@ -142,7 +141,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 .slot.bad { color: var(--coral); border-color: var(--coral); }
 .slot.right { color: var(--mint); border-color: var(--mint); } .slot.skip { color: var(--coral); border-color: var(--coral); }
 .slot.new { animation: key .18s var(--out); }
-.callout .slot, .duel .slot { width: 24px; height: 40px; font-size: 25px; line-height: 36px; }
+.callout .slot { width: 24px; height: 40px; font-size: 25px; line-height: 36px; }
 .tip { color: var(--soft); font-size: 15px; margin-top: 8px; }
 .tip button { color: var(--text); text-decoration: underline; text-underline-offset: 4px; padding: 6px; }
 
@@ -176,7 +175,8 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 /* Kết quả */
 #result { position: fixed; z-index: 2; inset: 0 auto 0 0; width: min(560px, 47vw); padding: calc(var(--bar) + 20px) 0 40px var(--edge); display: flex; flex-direction: column; justify-content: center; }
 #verdict { font-size: clamp(38px, 4.6vw, 72px); } #summary { color: var(--soft); margin: 16px 0; max-width: 42ch; }
-.review { overflow-y: auto; margin-bottom: 26px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--film) 34%, var(--night)) transparent; }
+#review { overflow-y: auto; margin-top: 0; min-height: 0; margin-bottom: 26px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--film) 34%, var(--night)) transparent; }
+.sides { display: flex; gap: 26px; margin-bottom: 6px; } .sides button { color: var(--soft); padding: 8px 0; border-bottom: 2px solid transparent; transition: color .16s, border-color .16s; } .sides button:hover { color: var(--text); } .sides button[aria-pressed=true] { color: var(--text); border-color: var(--gold); }
 .review button { display: block; width: 100%; padding: 13px 14px 13px 0; color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); }
 .review b { color: var(--text); font-weight: 600; font-size: 18px; } .review i { font-style: normal; margin-left: 10px; } .review span { display: block; margin-top: 2px; }
 .review button[aria-pressed=true] b { color: var(--gold); }
@@ -209,12 +209,15 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 #home { animation: fade .45s; } .hero .text > * { animation: rise .9s var(--out) backwards; } .hero .lead { animation-delay: .09s; } .dock { animation: rise .9s var(--out) .18s backwards; }
 .shelf, .sheet, .hud, .answer, #result { animation: fade .5s ease-out; }
 
+/* Máy không có 3D: nền phẳng, chỉ chơi được môn DSA */
+.flatland canvas { width: 100%; height: 100%; background: radial-gradient(circle at 70% 45%, color-mix(in srgb, var(--film) 24%, var(--night)), var(--night) 62%); }
+
 /* Màn chờ trong lúc dựng mô hình */
 #boot { position: fixed; z-index: 8; inset: 0; display: grid; place-items: center; background: #050c16; transition: opacity .7s, visibility .7s; } #boot.gone { opacity: 0; visibility: hidden; }
 #boot svg { width: 64px; height: 64px; animation: breathe 1.5s ease-in-out infinite alternate; } @keyframes breathe { from { opacity: .35; } to { opacity: 1; } }
 
 #noGl { position: fixed; z-index: 9; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; background: var(--night); }
-@media (max-width: 1100px) { .duel .slot { width: 15px; font-size: 20px; } .duel .word { gap: 4px; } .sheet { grid-template-columns: 1fr; padding-left: 32px; } .base { flex-direction: column; align-items: center; text-align: center; } .top nav { gap: 20px; } .top { --gap: 22px; } h1 { font-size: clamp(46px, 6.7vw, 138px); } }
+@media (max-width: 1100px) { .sheet { grid-template-columns: 1fr; padding-left: 32px; } .base { flex-direction: column; align-items: center; text-align: center; } .top nav { gap: 20px; } .top { --gap: 22px; } h1 { font-size: clamp(46px, 6.7vw, 138px); } }
 @media (max-width: 1100px) and (orientation: portrait) { .hero .slots { padding-left: 0; } .hero .slot { width: 17px; font-size: 21px; } .hero .word { gap: 4px; } .top nav { gap: 15px; } .top { --gap: 16px; } #home .subject { grid-template: auto minmax(38svh, 1fr) auto / minmax(0, 1fr); } #home .subject > * { grid-area: auto; } #choose { grid-template: auto auto minmax(200px, 1fr) auto / minmax(0, 1fr); } #choose > * { grid-area: auto !important; } #choose .topics { margin-top: 0; } .chapters { column-count: 2; column-gap: 32px; border: 0; } .chapters li { break-inside: avoid; }}
 @media (max-width: 760px) {
   :root { --bar: 60px; } body { font-size: 16px; }
@@ -222,21 +225,20 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   .langs button { padding: 7px 9px; font-size: 13px; }
   .scene { padding: calc(var(--bar) + 16px) var(--edge) 48px; grid-template: none / minmax(0, 1fr); align-content: start; } .scene .stage { flex: none; height: 40svh; min-height: 0; } #home .subject { grid-template: none / minmax(0, 1fr); }
   .hero { padding-bottom: 28px; grid-template: auto 1fr auto / minmax(0, 1fr); } .hero > * { grid-area: auto !important; } .hero .lead { font-size: 17px; margin-top: 14px; } .hero .stage { flex: 1; height: auto; min-height: 26svh; }
-  .hero .slots { justify-content: center; padding: 0; } .callout { min-height: 62px; padding: 10px 0; } .callout .slot, .duel .slot { width: 19px; height: 31px; font-size: 20px; line-height: 28px; }
-  .dock { margin-top: 0; } .dock .play { width: 100%; } #choose p { margin-top: 10px; } .topics button { padding: 17px 0; gap: 14px; } .topics svg { width: 28px; height: 28px; } .topics b { font-size: 17px; } .topics span { font-size: 14px; }
+  .hero .slots { justify-content: center; padding: 0; } .callout { min-height: 62px; padding: 10px 0; } .callout .slot { width: 19px; height: 31px; font-size: 20px; line-height: 28px; }
+  .dock { margin-top: 0; } .dock .play { width: 100%; } #choose p { margin-top: 10px; } .topics [value] { padding: 17px 0; gap: 14px; } .topics > li { gap: 0 12px; } .more { font-size: 14px; } #choose { grid-template-rows: auto auto minmax(150px, 1fr) auto; } .parts .chapters { column-count: 1; } .topics svg { width: 28px; height: 28px; } .topics b { font-size: 17px; } .topics [value] span { font-size: 14px; }
   .how .show { margin-top: 18px; } .steps { grid-template-columns: 1fr; gap: 22px; } .how .callout { padding: 0 0 28px; }
   .chapters { column-count: 1; } .top.ask nav { display: none; } .go .play { padding: 8px 14px; font-size: 14px; }
   .wall .stage { grid-area: auto; order: 1; margin-block: 0; } .wall .names { order: 2; } .wall .acts { order: 3; } .names { gap: 0 .7em; }
-  .duel { grid-template-columns: repeat(2, minmax(0, 1fr)); } .duel .slot { width: 11px; font-size: 16px; } .duel .word { gap: 3px; } .duel .stage { grid-column: 1 / -1; order: 1; } .duel .side { order: 2; } .duel .foot { order: 3; margin-top: 28px; } .duel h2 { order: 0; }
-  .end { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); align-content: stretch; padding-bottom: 20px; } .end .stage { height: auto; } .base { margin-top: 5vh; }
+  .end { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); align-content: stretch; padding-bottom: 20px; } .end .stage { height: auto; } .base { margin-top: 5vh; } .base nav { flex-wrap: wrap; justify-content: center; gap: 0 18px; font-size: 14px; }
   .hud { padding: 14px 18px 44px; } .clock { font-size: 34px; } .hud span, .hud b { font-size: 14px; } #subject { display: none; }
   .hands .bench { padding: 84px 14px 14px; gap: 8px; } #ask { font-size: 18px; } .tell { min-height: 112px; gap: 8px; } #why { font-size: 15px; line-height: 1.5; } #go { width: 100%; }
   .answer { padding-bottom: 16px; } .answer .slot { width: 21px; height: 38px; font-size: 23px; line-height: 34px; } .answer .slot.fixed { width: auto; } .word { gap: 4px; } .slots { gap: 8px 18px; }
-  #result { inset: auto 0 0; width: auto; max-height: 68%; padding: 70px var(--edge) 22px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 95%, transparent) 60px); } #result .play { flex: 1 0 100%; }
+  #verdict { font-size: 34px; } #summary { margin: 8px 0 10px; } #review { margin-bottom: 16px; } #result .acts { gap: 6px 30px; } #result { inset: auto 0 0; width: auto; max-height: 72%; padding: 64px var(--edge) 22px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 95%, transparent) 60px); } #result .play { flex: 1 0 100%; }
   .shelf { width: 100%; border: 0; padding-left: var(--edge); background: var(--deep); } .sheet { left: 0; padding: 70px var(--edge) 22px; grid-template-columns: 1fr; } .sheet .acts button { flex: 1; text-align: center; }
   #library.open .shelf { display: none; } #library:not(.open) .sheet { display: none; } #back { display: block; }
 }
-@media (max-height: 800px) and (min-width: 761px) { .wall .stage { margin-block: 0; } .wall .acts { margin-top: 22px; } .wall p { margin-top: 12px; } h1 { font-size: clamp(44px, 6.4vw, 96px); } .subject h2 { font-size: clamp(30px, 3.7vw, 56px); } .chapters { margin-top: 16px; } .names { font-size: clamp(20px, 2.3vw, 32px); } .chapters button { padding: 6px 0; font-size: 16px; } .hero .lead { margin-top: 18px; } .dock { margin-top: 28px; } .topics { margin-top: 24px; } .topics button { padding: 18px 0; } .callout { min-height: 72px; padding-top: 12px; } }
+@media (max-height: 800px) and (min-width: 761px) { .wall .stage { margin-block: 0; } .wall .acts { margin-top: 22px; } .wall p { margin-top: 12px; } h1 { font-size: clamp(44px, 6.4vw, 96px); } .subject h2 { font-size: clamp(30px, 3.7vw, 56px); } .chapters { margin-top: 16px; } .names { font-size: clamp(20px, 2.3vw, 32px); } .chapters button { padding: 6px 0; font-size: 16px; } .hero .lead { margin-top: 18px; } .dock { margin-top: 28px; } .topics { margin-top: 24px; } .topics [value] { padding: 18px 0; } .callout { min-height: 72px; padding-top: 12px; } }
 @media (max-width: 760px) and (max-height: 720px) { .hero .lead { display: none; } }
 @media (max-height: 520px) and (min-width: 761px) { #result { inset: var(--bar) auto 0 0; padding-block: 12px; overflow-y: auto; justify-content: flex-start; } #review { flex: none; max-height: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
@@ -254,7 +256,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 
 <header class="top" id="top">
   <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>Thấu</a>
-  <nav id="menu"><a href="#how" data-t="how"></a><a href="#sys" data-t="topics"></a><a href="#library" data-t="library"></a><a href="#duel" data-t="duel"></a></nav>
+  <nav id="menu"><a href="#how" data-t="how"></a><a href="#sys" data-t="topics"></a><a href="#library" data-t="library"></a></nav>
   <div class="langs" id="langs"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button data-lang="en" lang="en" aria-label="English">EN</button></div>
   <div class="go"><button class="play" data-play data-t="play"></button></div>
 </header>
@@ -299,14 +301,6 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
     <div class="stage"></div>
   </section>
 
-  <section class="scene duel" id="duel" data-scene="duel">
-    <h2 data-t="duelTitle"></h2>
-    <div class="side" aria-hidden="true"><span data-t="you"></span><span class="slots" id="mine"></span></div>
-    <div class="stage"></div>
-    <div class="side" aria-hidden="true"><span data-t="rival"></span><span class="slots" id="theirs"></span></div>
-    <div class="foot"><p data-t="duelText"></p><span class="soon" data-t="soon"></span></div>
-  </section>
-
   <footer class="scene end" data-scene="end">
     <div class="stage"></div>
     <h2 data-t="title"></h2>
@@ -318,9 +312,9 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   <h1 data-t="ask"></h1><p data-t="askText"></p>
   <div class="stage"></div>
   <ul class="topics" id="topics">
-    <li><button value="sys"><svg aria-hidden="true"><use href="#logo"/></svg><div><b data-t="sys"></b><span data-t="bySys"></span></div></button></li>
-    <li><button value="dsa"><svg aria-hidden="true"><use href="#logo"/></svg><div><b data-t="dsa"></b><span data-t="byHand"></span></div></button></li>
-    <li><button value="net"><svg aria-hidden="true"><use href="#logo"/></svg><div><b data-t="net"></b><span data-t="byNet"></span></div></button></li>
+    <li><button value="sys"><svg aria-hidden="true"><use href="#logo"/></svg><div><b data-t="sys"></b><span></span></div></button><button class="more"></button><div class="parts" hidden></div></li>
+    <li><button value="dsa"><svg aria-hidden="true"><use href="#logo"/></svg><div><b data-t="dsa"></b><span></span></div></button><button class="more"></button><div class="parts" hidden></div></li>
+    <li><button value="net"><svg aria-hidden="true"><use href="#logo"/></svg><div><b data-t="net"></b><span></span></div></button><button class="more"></button><div class="parts" hidden></div></li>
   </ul>
 </main>
 
@@ -337,7 +331,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 
 <main id="play" hidden>
   <div id="fill" aria-hidden="true"></div>
-  <div class="hud"><div><b id="subject"></b><span id="points"></span></div><div class="clock"><span id="nth"></span> <span id="of"></span></div><button id="quit" data-t="quit"></button></div>
+  <div class="hud"><div><b id="subject"></b><span id="points"></span></div><div class="clock"><span id="nth"></span> <span id="of"></span></div><div class="tools"><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="wave" d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="off" d="M16 9.700l4.600 4.600M20.600 9.700L16 14.300"/></svg></button><button id="quit" data-t="quit"></button></div></div>
   <div class="bench"><h1 id="ask" aria-live="polite"></h1><div id="board" tabindex="-1"></div><div class="tell"><p id="why" aria-live="polite"></p><button class="play" id="go" hidden></button><button class="link" id="pass" data-t="pass"></button></div></div>
   <div class="answer">
     <label><span class="slots" id="slots" aria-hidden="true"></span>
@@ -349,13 +343,14 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 <main id="result" hidden>
   <h1 id="verdict"></h1>
   <p id="summary"></p>
-  <ul class="review" id="review"></ul>
-  <div class="acts"><button class="play" id="again" data-t="again"></button><a class="link" href="#choose" data-t="change"></a><a class="link" href="#library" data-t="library"></a></div>
+  <div class="sides" id="sides"></div>
+  <ul id="review"></ul>
+  <div class="acts"><button class="play" id="again"></button><a class="link" href="#choose" data-t="change"></a><a class="link" href="#library" data-t="library"></a></div>
 </main>
 <div id="noGl" hidden>Không tải được phần 3D. Kiểm tra kết nối mạng rồi tải lại trang.<br>Could not load the 3D scene. Check your connection and reload.</div>
 <script>window.addEventListener("error", () => { if (!window.ready) document.getElementById("noGl").hidden = false; }, true);</script>
 
-<script src="dsa.js?v=020bffd2"></script>
+<script src="dsa.js?v=018ffcd0"></script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -371,7 +366,11 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /* ---------- Sân khấu ---------- */
-const renderer = new THREE.WebGLRenderer({ powerPreference: "high-performance" });
+let renderer, flatland = false; // flatland: máy không bật được 3D. Khi đó vẽ vào chỗ trống, các hình phẳng và môn DSA vẫn chạy bình thường
+try { renderer = new THREE.WebGLRenderer({ powerPreference: "high-performance" }); } catch {
+  flatland = true; document.documentElement.classList.add("flatland"); const no = () => {};
+  renderer = { domElement: document.createElement("canvas"), shadowMap: {}, setPixelRatio: no, getPixelRatio: () => 1, setSize: no, setRenderTarget: no, render: no, getDrawingBufferSize: no, setAnimationLoop(f) { requestAnimationFrame(function again() { requestAnimationFrame(again); f(); }); } };
+}
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.prepend(renderer.domElement);
@@ -382,7 +381,7 @@ const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, .1,
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
   }
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(room, .015).texture;
+  if (!flatland) scene.environment = new THREE.PMREMGenerator(renderer).fromScene(room, .015).texture;
 }
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const key = new THREE.DirectionalLight("#fff1d8", 2.4); key.position.set(-9, 14, 18); key.castShadow = true;
@@ -404,7 +403,7 @@ const sky = { base: { value: new THREE.Color(WORLD.sys[0]) }, halo: { value: new
 }
 const controls = new OrbitControls(camera, renderer.domElement);
 Object.assign(controls, { enableDamping: true, enablePan: false, autoRotate: !calm, autoRotateSpeed: .9, minDistance: 5, maxDistance: 160 });
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+const composer = flatland ? { addPass() {}, setPixelRatio() {}, setSize() {}, render() {} } : new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
 composer.addPass(new RenderPass(scene, camera));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .3, .55, .95));
 composer.addPass(new OutputPass());
@@ -2235,7 +2234,7 @@ function stage() { // khung chữ nhật trên màn hình dành cho mô hình
 }
 let world = "sys", sway = 0;
 function paint(q) { // đổi màu nền theo môn của thứ đang được soi
-  world = topicOf(q) ?? Object.keys(TOPICS).find(t => TOPICS[t].some(x => x[0] === q[0])) ?? topic; document.documentElement.dataset.world = world;
+  world = q[0].svg ? "dsa" : topicOf(q) ?? Object.keys(TOPICS).find(t => TOPICS[t].some(x => x[0] === q[0])) ?? topic; document.documentElement.dataset.world = world;
 }
 const mixer = new THREE.Color(), blend = (c, hex, k) => c.lerp(mixer.set(hex), k);
 function reach(m, box, dir) { // khoảng cách gần nhất mà cả khối vẫn nằm gọn trong khung, kể cả khi đung đưa
@@ -2331,27 +2330,31 @@ renderer.setAnimationLoop(() => {
 const TOUCH = matchMedia("(hover: none)").matches; // màn hình cảm ứng thì không có phím Tab
 const TEXT = {
   vi: { page: "Thấu: không còn hộp đen", title: "Không còn hộp\u00a0đen.", lead: "Gọi tên từng bộ phận 3D của máy tính và mạng, rồi tự tay chạy từng bước của thuật toán. Ôn theo tốc độ của bạn, không tính giờ.",
-    how: "Luật chơi", topics: "Môn học", library: "Thư viện", duel: "Đấu 1v1", sys: "Hệ thống máy tính", dsa: "Cấu trúc dữ liệu và giải thuật", net: "Mạng máy tính", play: "Vào chơi",
-    howTitle: "Thấy nó sáng, gọi đúng tên.", s1: "Một bộ phận sáng lên", s1p: "Cả mô hình trong suốt như phim X-quang, chỉ phần cần gọi tên là hiện hình thật. Kéo để xoay.",
-    s2: "Bạn gõ tên nó", s2p: "Chữ cái đầu của mỗi từ đã hiện sẵn. Gõ có dấu hay không dấu đều được.", s3: "Đúng thì đi tiếp", s3p: "Không tính giờ, bí quá thì bấm Bỏ qua. Làm hết cả môn hoặc bấm Kết thúc lúc nào cũng được, rồi xem lại phần chưa đúng kèm lời giải thích.",
+    how: "Luật chơi", topics: "Môn học", library: "Thư viện", sys: "Hệ thống máy tính", dsa: "Cấu trúc dữ liệu và giải thuật", net: "Mạng máy tính", play: "Vào chơi",
+    howTitle: "Gọi tên nó. Tự\u00a0tay chạy nó.", s1: "Gọi tên bộ phận", s1p: "Môn Hệ thống và môn Mạng: một phần của mô hình sáng lên, bạn gõ tên nó. Gõ có dấu hay không dấu đều được.",
+    s2: "Tự tay chạy thuật toán", s2p: "Môn Cấu trúc dữ liệu: bấm theo thứ tự, gạt số sang hai bên, nối dây, hoặc bắt bước máy làm sai.", s3: "Đúng thì xong, sai thì gặp lại", s3p: "Câu đúng được lưu và không hỏi lại. Câu sai hoặc chưa làm sẽ quay lại ở lượt sau. Không tính giờ, nghỉ lúc nào cũng được.",
     sysText: "Từ một bit và một cổng logic, lên tới CPU, bộ nhớ và tập lệnh LEGv8.", dsaText: "Môn này bạn làm thay cho máy: gạt số quanh chốt, kéo lại con trỏ, bắt bước máy chạy sai. Làm sai thì có ngay lời giải để bạn đọc vì sao.", netText: "Đi theo một gói tin: từ trình duyệt xuống sợi cáp, qua router, tới máy chủ.",
     libTitle: "Muốn soi kỹ, cứ thong thả.", libText: n => `Thư viện có đủ ${n} phần và không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xem hình, đọc lời giải thích ngắn.`, libOpen: "Mở thư viện",
-    duelTitle: "Cùng một bộ phận. Ai\u00a0gọi tên trước?", duelText: "Hai người thấy cùng một mô hình và đua nhau trong 60 giây. Chế độ này đang được làm, hiện giờ bạn luyện một mình trước đã.", you: "Bạn", rival: "Đối thủ", soon: "Sắp có",
-    about: "Tên gọi có thể hơi khác giữa các giáo trình. Khi đó cứ theo lớp của bạn.", toTop: "Lên đầu trang", code: "GitHub",
+    about: "Tên gọi có thể hơi khác giữa các giáo trình, khi đó cứ theo lớp của bạn. Chế độ đấu 1v1 đang được làm.", toTop: "Lên đầu trang", code: "GitHub",
     search: "Tìm theo tên, ví dụ: cache", none: "Không có phần nào tên như vậy. Thử từ ngắn hơn hoặc tên tiếng Anh.", legend: "Chấm xanh là phần bạn đã làm đúng khi chơi.", back: "Danh sách", prev: "Phần trước", next: "Phần sau",
-    quit: "Kết thúc", again: "Chơi lượt nữa", change: "Đổi môn", ask: "Bạn chơi môn nào?", askText: "Bấm vào một môn là bắt đầu luôn. Không tính giờ, muốn dừng lúc nào thì bấm Kết thúc.", bySys: () => `Gõ tên bộ phận đang sáng, ${TOPICS.sys.length} phần`, byNet: () => `Gõ tên bộ phận đang sáng, ${TOPICS.net.length} phần`, byHand: () => `Bấm, gạt, bắt lỗi, nối dây, ${Object.keys(Dsa.KINDS).length} câu`, flick: TOUCH ? "Vuốt hoặc bấm." : "Vuốt, bấm hoặc dùng phím mũi tên.", watch: TOUCH ? "" : "Bấm nút hoặc phím cách.", wire: "Kéo, hoặc bấm chỗ bắt đầu rồi bấm chỗ tới.", soon1: "Chưa sai, máy sẽ sai ở bước này.", late1: "Trễ mất rồi, máy đã sai ở bước này.", pass: "Bỏ qua", nextTask: "Câu tiếp", toResult: "Xem kết quả", wrong: "Mấy câu này bạn chưa làm được. Bấm vào để xem hình đã giải:", rest: n => `Còn ${n} câu bạn chưa làm.`, clean: "Câu nào đã làm bạn cũng đúng.", ace: n => `Bạn làm đúng cả ${n} câu của môn này.`, input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
-    points: n => n + " điểm", verdict: (n, of) => `${n} trên ${of}`, missed: "Mấy phần này chưa gọi được tên. Bấm vào để soi lại:", perfect: n => `Bạn gọi đúng tên cả ${n} phần của môn này.` },
+    quit: "Kết thúc", change: "Đổi môn", ask: "Bạn chơi môn nào?", askText: "Bấm vào một môn là bắt đầu luôn. Câu đúng được lưu lại, câu sai hoặc chưa làm sẽ gặp lại ở lượt sau.",
+    byName: n => `Gõ tên bộ phận đang sáng, ${n} câu`, byHand: n => `Bấm, gạt, bắt lỗi, nối dây, ${n} câu`, some: (n, of) => `Đã đúng ${n}/${of}, còn ${of - n} câu`, full: n => `Đã đúng hết ${n} câu`, chapters: "Chọn chương", wipe: "Làm lại từ đầu", sure: n => `Xóa ${n} câu đã đúng? Bấm lần nữa để xóa`,
+    no3d: "Trình duyệt này chưa bật được 3D nên hiện chỉ chơi được môn Cấu trúc dữ liệu và giải thuật. Bạn thử bật tăng tốc phần cứng trong cài đặt, hoặc dùng trình duyệt khác.", need3d: "Môn này cần 3D", sound: "Âm thanh",
+    flick: TOUCH ? "Vuốt hoặc bấm." : "Vuốt, bấm hoặc dùng phím mũi tên.", watch: TOUCH ? "" : "Bấm nút hoặc phím cách.", wire: "Kéo, hoặc bấm chỗ bắt đầu rồi bấm chỗ tới.", soon1: "Chưa sai, máy sẽ sai ở bước này.", late1: "Trễ mất rồi, máy đã sai ở bước này.", pass: "Bỏ qua", nextTask: "Câu tiếp", toResult: "Xem kết quả", got: (n, of) => `Đã đúng ${n}/${of}`, more: n => `Làm tiếp ${n} câu`, whole: "Làm tiếp cả môn", review: n => `Cần xem lại (${n})`, byChapter: "Theo chương", missedP: "Mấy câu chưa đúng sẽ được hỏi lại ở lượt sau.", cleanP: "Câu nào đã làm bạn cũng đúng.", all: (n, part) => `Bạn đã làm đúng hết ${n} câu của ${part ? "chương" : "môn"} này.`, input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
+    verdict: (n, of) => `${n} trên ${of}` },
   en: { page: "Thấu: no more black boxes", title: "No more black\u00a0boxes.", lead: "Name the 3D parts of computers and networks, then run algorithms by hand, one step at a time. Go at your own pace, there is no clock.",
-    how: "Rules", topics: "Subjects", library: "Library", duel: "1v1 duel", sys: "Computer systems", dsa: "Data structures and algorithms", net: "Computer networking", play: "Start playing",
-    howTitle: "It lights up. You name it.", s1: "A part lights up", s1p: "The whole model is clear like an X-ray. Only the part to name turns solid. Drag to rotate.",
-    s2: "You type its name", s2p: "The first letter of each word is already there. Capitals, spaces and hyphens don't matter.", s3: "Get it right to move on", s3p: "There is no clock. Stuck? Skip it. Go through the whole subject or press Finish at any point, then review what you missed with an explanation.",
+    how: "Rules", topics: "Subjects", library: "Library", sys: "Computer systems", dsa: "Data structures and algorithms", net: "Computer networking", play: "Start playing",
+    howTitle: "Name it. Then\u00a0run it yourself.", s1: "Name the part", s1p: "Computer systems and networking: one part of the model lights up and you type its name. Capitals, spaces and hyphens don't matter.",
+    s2: "Run the algorithm by hand", s2p: "Data structures: tap in order, flick numbers to either side, connect pointers, or catch the step the machine gets wrong.", s3: "Right is done, wrong comes back", s3p: "Correct answers are saved and not asked again. Wrong or unanswered ones return next round. There is no clock, so stop whenever you like.",
     sysText: "From a single bit and a single logic gate up to the CPU, memory and LEGv8 instructions.", dsaText: "Here you do the machine's work: flick numbers around a pivot, rewire pointers, catch the step the machine gets wrong. Make a mistake and you see right away why.", netText: "Follow one packet: from the browser down to the cable, through routers, to the server.",
     libTitle: "Take your time and look closer.", libText: n => `The library holds all ${n} parts, with no clock. Search by English or Vietnamese name, look at the picture and read a short explanation.`, libOpen: "Open the library",
-    duelTitle: "Same part. Who\u00a0names it first?", duelText: "Two players see the same model and race for 60 seconds. This mode is still being built, so for now you can train solo.", you: "You", rival: "Rival", soon: "Coming soon",
-    about: "Textbooks sometimes use slightly different names. When yours differs, go with your class.", toTop: "Back to top", code: "GitHub",
+    about: "Textbooks sometimes use slightly different names. When yours differs, go with your class. A 1v1 mode is in the works.", toTop: "Back to top", code: "GitHub",
     search: "Search by name, e.g. cache", none: "No part has that name. Try a shorter word or the Vietnamese name.", legend: "A green dot marks a part you got right in a round.", back: "All parts", prev: "Previous", next: "Next",
-    quit: "Finish", again: "Play another round", change: "Change subject", ask: "Which subject?", askText: "Select one to begin. There is no clock. Press Finish whenever you want to stop.", bySys: () => `Type the glowing part's name, ${TOPICS.sys.length} parts`, byNet: () => `Type the glowing part's name, ${TOPICS.net.length} parts`, byHand: () => `Tap, flick, spot, connect, ${Object.keys(Dsa.KINDS).length} questions`, flick: TOUCH ? "Swipe or tap." : "Swipe, click or use the arrow keys.", watch: TOUCH ? "" : "Press the button or the space bar.", wire: "Drag, or select the start and then the end.", soon1: "Too early. The mistake comes at this step.", late1: "Too late. The mistake was at this step.", pass: "Skip", nextTask: "Next question", toResult: "See results", wrong: "You did not get these. Select one to see it solved:", rest: n => `${n} ${n === 1 ? "question is" : "questions are"} still unanswered.`, clean: "Everything you answered was right.", ace: n => `You got all ${n} questions in this subject right.`, input: "Name of the glowing part", tip: "Drag to rotate.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
-    points: n => n + (n === 1 ? " point" : " points"), verdict: (n, of) => `${n} out of ${of}`, missed: "You didn't name these. Select one to see it again:", perfect: n => `You named all ${n} parts in this subject.` },
+    quit: "Finish", change: "Change subject", ask: "Which subject?", askText: "Select one to begin. Correct answers are saved. Wrong or unanswered ones come back next round.",
+    byName: n => `Type the glowing part's name, ${n} questions`, byHand: n => `Tap, flick, spot, connect, ${n} questions`, some: (n, of) => `${n}/${of} correct, ${of - n} to go`, full: n => `All ${n} correct`, chapters: "Chapters", wipe: "Start over", sure: n => `Erase ${n} correct ${n === 1 ? "answer" : "answers"}? Select again to erase`,
+    no3d: "This browser could not turn on 3D, so only Data structures and algorithms can be played for now. Try enabling hardware acceleration in its settings, or use another browser.", need3d: "This subject needs 3D", sound: "Sound",
+    flick: TOUCH ? "Swipe or tap." : "Swipe, click or use the arrow keys.", watch: TOUCH ? "" : "Press the button or the space bar.", wire: "Drag, or select the start and then the end.", soon1: "Too early. The mistake comes at this step.", late1: "Too late. The mistake was at this step.", pass: "Skip", nextTask: "Next question", toResult: "See results", got: (n, of) => `${n}/${of} correct`, more: n => `Continue, ${n} to go`, whole: "Continue the subject", review: n => `To review (${n})`, byChapter: "By chapter", missedP: "The ones you missed come back next round.", cleanP: "Everything you answered was right.", all: (n, part) => `You have got all ${n} questions in this ${part ? "chapter" : "subject"} right.`, input: "Name of the glowing part", tip: "Drag to rotate.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
+    verdict: (n, of) => `${n} out of ${of}` },
 };
 let lang = "vi";
 const saved = k => { try { return localStorage.getItem(k); } catch { return null; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch {} }; // trình duyệt chặn lưu trữ thì vẫn chơi được
@@ -2360,16 +2363,16 @@ const T = k => TEXT[lang][k], nameOf = q => q[lang === "en" ? 4 : 2], otherOf = 
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 function speak(l) {
   lang = l; save("lang", l); document.documentElement.lang = l; document.title = T("page");
-  document.querySelectorAll("[data-t]").forEach(e => { const t = T(e.dataset.t); e.textContent = typeof t === "function" ? t(ALL.length) : t; });
+  document.querySelectorAll("[data-t]").forEach(e => { const t = T(flatland && ["lead", "askText"].includes(e.dataset.t) ? "no3d" : e.dataset.t); e.textContent = typeof t === "function" ? t(ALL.length) : t; });
+  $("sound").setAttribute("aria-label", T("sound")); drawTopics();
   $("input").setAttribute("aria-label", T("input")); $("search").placeholder = T("search"); $("search").setAttribute("aria-label", T("search"));
   $("langs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  for (const t in BANK) $(t).querySelector(".chapters").replaceChildren(...BANK[t].map(c => { // mỗi chương dẫn tới đúng chỗ trong thư viện
-    const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", c[2].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", c[2][0]); };
+  for (const t in BANK) $(t).querySelector(".chapters").replaceChildren(...BANK[t].map((c, i) => { // mỗi chương dẫn tới đúng chỗ trong thư viện
+    const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", SETS[t][i].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", c[2][0]); };
     b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(focus, 110, c[2][0], true); }; li.append(b); return li; // rê tới chương nào, mô hình của chương đó hiện ra
   }));
   $("names").replaceChildren(...SHELF.map(q => { const b = el("button", nameOf(q)); b.onclick = () => { setTopic(topicOf(q)); $("search").value = ""; visit("#library", q, true); }; b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(() => peek(q), 90); }; return b; }));
-  const same = ALL.find(q => q[0] === "collide"), n = nameOf(same).replace(SKIP, ""); slots($("mine"), nameOf(same), n.slice(0, -2)); slots($("theirs"), nameOf(same), n.slice(0, -4));
-  if (view === "library") { drawList(); if (picked) describe(picked); } else if (view === "home") enter(spot); else if (view === "result") result(); // trang chọn môn chỉ có chữ, đổi chữ là đủ
+  if (view === "library") { drawList(); if (picked) describe(picked); } else if (view === "home") enter(spot); else if (view === "result") result();
 }
 for (const t in BANK) $(t).querySelector(".chapters").onpointerleave = () => { if (view === "home" && spot === t) { clearTimeout(demo); demo = setTimeout(enter, 260, t); } };
 $("langs").onclick = e => { if (e.target.dataset.lang) speak(e.target.dataset.lang); };
@@ -2396,9 +2399,14 @@ function slots(box, name, text, state) {
 }
 
 /* ---------- Đi lại giữa các trang ---------- */
-let topic = "sys", deck = [], passed = [], q, latest, score, total, locked = true, wait, demo;
-const known = new Set(JSON.parse(saved("known") ?? "[]")), keyOf = q => q[0] + ":" + q[1], topicOf = q => Object.keys(TOPICS).find(t => TOPICS[t].includes(q)); // known: những phần đã gọi đúng tên
-function setTopic(t) { topic = t; }
+let topic = flatland ? "dsa" : "sys", chap, deck = [], passed = [], q, latest, score, total, locked = true, wait, demo;
+const known = new Set(JSON.parse(saved("known") ?? "[]")), keyOf = q => q[0] + ":" + q[1], topicOf = q => Object.keys(TOPICS).find(t => TOPICS[t].includes(q)); // known: những câu đã làm đúng, không hỏi lại
+function setTopic(t, c) { topic = t; chap = c; } // c: chỉ chơi một chương, bỏ trống là cả môn
+// Bộ câu hỏi để chơi, chia theo chương: môn hệ thống và mạng là các bộ phận, môn DSA là các kiểu câu trong dsa.js
+const SETS = Object.fromEntries(Object.entries(BANK).map(([t, cs]) => [t, cs.map(c => c[2])])), idOf = x => typeof x === "string" ? "do:" + x : keyOf(x);
+SETS.dsa = BANK.dsa.map(() => []); for (const k in Dsa.KINDS) { const [m, p] = Dsa.make(k).about; SETS.dsa[BANK.dsa.findIndex(c => c[2].some(q => q[0] === m && q[1] === p))].push(k); }
+const itemsOf = (t, c) => c === undefined ? SETS[t].flat() : SETS[t][c], todo = (t, c) => itemsOf(t, c).filter(x => !known.has(idOf(x))), gained = (t, c) => itemsOf(t, c).length - todo(t, c).length;
+const keep = () => save("known", JSON.stringify([...known]));
 let homeY; // chỗ đang đọc dở ở trang chủ, để bấm quay lại thì về đúng đó
 function show(id) {
   if (view === "home" && id !== "home") homeY = scrollY;
@@ -2408,7 +2416,7 @@ function show(id) {
 function mark() { // thanh trên cùng: đang ở mục nào
   const at = view === "library" ? "#library" : view !== "home" ? "" : ["dsa", "net"].includes(spot) ? "#sys" : "#" + spot;
   $("menu").querySelectorAll("a").forEach(a => a.getAttribute("href") === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-  $("top").classList.toggle("solid", view === "library" || view === "home" && scrollY > 40); $("top").classList.toggle("ask", view === "library" || view === "home" && spot !== "top"); // cả trang chỉ có một nút chơi: ở đầu trang chủ, cuộn đi thì nút nằm trên thanh này
+  $("top").classList.toggle("solid", view === "library" || view === "choose" && $("choose").scrollTop > 10 || view === "home" && scrollY > 40); $("top").classList.toggle("ask", view === "library" || view === "home" && spot !== "top"); // cả trang chỉ có một nút chơi: ở đầu trang chủ, cuộn đi thì nút nằm trên thanh này
 }
 function visit(hash, ...args) { if (location.hash !== hash) history.pushState(null, "", hash); route(true, ...args); }
 let exit;
@@ -2427,7 +2435,7 @@ addEventListener("popstate", () => route(false));
 document.addEventListener("click", e => { const a = e.target.closest?.('a[href^="#"]'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); visit(a.getAttribute("href")); } });
 
 /* ---------- Trang chủ: mỗi phần một cảnh 3D ---------- */
-const scenes = [...document.querySelectorAll("[data-scene]")], SHELF = ["CPU", "cache hit", "flip-flop", "Karnaugh map", "stack pointer", "interrupt", "pipeline", "red-black tree", "binary search", "hash table", "quick sort", "shortest path", "recursion", "router", "DNS", "three-way handshake", "VPN", "subnet mask"].map(n => ALL.find(q => q[4] === n));
+const scenes = [...document.querySelectorAll("[data-scene]")], SHELF = ["CPU", "cache hit", "flip-flop", "Karnaugh map", "stack pointer", "interrupt", "pipeline", "red-black tree", "binary search", "hash table", "quick sort", "shortest path", "recursion", "router", "DNS", "three-way handshake", "VPN", "subnet mask"].map(n => ALL.find(q => q[4] === n)).filter(q => !flatland || topicOf(q) === "dsa");
 function sense(now) { // phần nào đang nằm giữa màn hình
   if (view !== "home") return; mark(); const off = s => { const r = s.querySelector(".stage").getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); }, s = scenes.reduce((a, b) => off(b) < off(a) ? b : a);
   if (now || s.dataset.scene !== spot) enter(s.dataset.scene); // lúc này mô hình cũ đã tan hết theo tay cuộn
@@ -2435,30 +2443,58 @@ function sense(now) { // phần nào đang nằm giữa màn hình
 addEventListener("scroll", () => sense(), { passive: true });
 function enter(id) {
   clearTimeout(demo); spot = id; mark();
-  if (id === "top" || id === "how") play1(); else if (id === "shelf") peek(SHELF[0]); else if (id === "end") focus(["openBox", "open"]); else focus([FACE[id] ?? "collide"], true);
+  if (id === "top" || id === "how") play1(); else if (id === "shelf") peek(SHELF[0]); else if (id === "end") focus(["openBox", "open"]); else focus([FACE[id]], true);
 }
 function peek(q) { // lần lượt soi từng cái tên trong phần giới thiệu thư viện
   const i = SHELF.indexOf(q); [...$("names").children].forEach((b, k) => b.classList.toggle("on", k === i)); focus(q); clearTimeout(demo); if (!calm) demo = setTimeout(() => peek(SHELF[(i + 1) % SHELF.length]), 4200);
 }
 const BEST = ["pc", "disk", "inside", "lan", "media", "satellite", "tower"]; // mô hình lên hình đẹp nhất, dành cho trang chủ
+const step = n => [...$("steps").children].forEach((li, i) => li.classList.toggle("on", calm || i === n)), demoBox = () => document.querySelector(`[data-scene=${spot}] .slots`);
 function play1() { // tự chơi mẫu một phần: sáng lên, gõ tên, chuyển xanh
-  const box = document.querySelector(`[data-scene=${spot}] .slots`), step = n => [...$("steps").children].forEach((li, i) => li.classList.toggle("on", calm || i === n));
+  if (flatland) return play2(); const box = demoBox();
   let next; const pool = TOPICS[topic === "dsa" ? "sys" : topic].filter(x => BEST.includes(x[0])); do next = shuffle(pool)[0]; while (next === q || plain(nameOf(next)).length > 16); q = next;
   const name = nameOf(q), letters = [...name.replace(SKIP, "")]; focus(q); step(0); slots(box, name, "", calm ? "right" : undefined); if (calm) return;
   const type = n => {
-    step(1); slots(box, name, letters.slice(0, n).join("")); if (n < letters.length) { demo = setTimeout(type, 70 + Math.random() * 90, n + 1); return; }
-    slots(box, name, "", "right"); step(2); tone(MINT); demo = setTimeout(play1, 2200);
+    slots(box, name, letters.slice(0, n).join("")); if (n < letters.length) { demo = setTimeout(type, 70 + Math.random() * 90, n + 1); return; }
+    slots(box, name, "", "right"); tone(MINT); demo = setTimeout(spot === "how" ? play2 : play1, 2200);
   };
   demo = setTimeout(type, 1500, 1);
+}
+function play2() { // tự làm mẫu một câu của môn DSA, từng bước một
+  const t = Dsa.make(shuffle(["flip", "walk", "tieIn", "chain"])[0]), svg = sheet(), steps = Dsa.solve(t), n = calm ? steps.length : 0;
+  Dsa.paint(svg, t, steps.slice(0, n), L()); focus([{ svg, g: new THREE.Group(), units: [], p: {} }], true); step(1); demoBox().replaceChildren(el("span", t.ask[L()], "say")); if (calm) return;
+  const move = i => { Dsa.paint(svg, t, steps.slice(0, i), L()); if (i < steps.length) demo = setTimeout(move, 900, i + 1); else { step(2); demo = setTimeout(play1, 3600); } };
+  demo = setTimeout(move, 2800, 1);
 }
 
 /* ---------- Trang chọn môn ---------- */
 const FACE = { sys: "pc", dsa: "redBlack", net: "lan" }; // mô hình đại diện cho mỗi môn
-function choose() { stop(); show("choose"); look(topic); $("topics").querySelector(".on").focus({ preventScroll: true }); }
+function choose() { stop(); opened = undefined; drawTopics(); show("choose"); look(topic); $("topics").querySelector(".on").focus({ preventScroll: true }); }
 function look(t) { // rê tới môn nào thì mô hình và màu nền của môn đó hiện ra
-  setTopic(t); $("topics").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.value === t)); clearTimeout(demo); demo = setTimeout(focus, seen?.[0][0] === FACE[t] ? 0 : 90, [FACE[t]], true);
+  setTopic(t); $("topics").querySelectorAll("[value]").forEach(b => b.classList.toggle("on", b.value === t)); clearTimeout(demo); demo = setTimeout(focus, seen?.[0][0] === FACE[t] ? 0 : 90, [FACE[t]], true);
 }
-$("topics").querySelectorAll("button").forEach(b => { b.onpointerenter = b.onfocus = () => { if (view === "choose" && topic !== b.value) look(b.value); }; b.onclick = () => { setTopic(b.value); visit("#play"); }; });
+$("choose").onscroll = mark;
+let opened; // môn đang mở danh sách chương
+function rows(t) { // mỗi chương một dòng, bấm là chơi riêng chương đó. Chương xong rồi thì không bấm được nữa
+  return BANK[t].map((c, i) => { const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]), n = itemsOf(t, i).length, left = todo(t, i).length; b.append(el("span", `${n - left}/${n}`)); b.disabled = !left; b.onclick = () => { setTopic(t, i); visit("#play"); }; li.append(b); return li; });
+}
+function wiper(b, t, then) { // bấm hai lần mới xóa, để lỡ tay không mất tiến độ
+  const calmDown = () => { b.sure = false; b.classList.remove("sure"); b.textContent = T("wipe"); }; calmDown(); b.onblur = calmDown;
+  b.onclick = () => { if (!b.sure) { b.sure = true; b.classList.add("sure"); b.textContent = T("sure")(gained(t)); return; } b.onblur = null; for (const x of [...itemsOf(t), ...TOPICS[t]]) known.delete(idOf(x)); keep(); then(); };
+  return b;
+}
+function drawTopics() {
+  for (const li of $("topics").children) {
+    const [b, more, box] = li.children, t = b.value, all = itemsOf(t).length, n = gained(t), shut = flatland && t !== "dsa";
+    b.disabled = shut; more.hidden = shut; li.style.setProperty("--done", n / all); b.querySelector("span").textContent = shut ? T("need3d") : n === all ? T("full")(n) : n ? T("some")(n, all) : T(t === "dsa" ? "byHand" : "byName")(all);
+    more.textContent = T("chapters"); more.setAttribute("aria-label", T("chapters") + ": " + T(t)); more.setAttribute("aria-expanded", t === opened); box.hidden = t !== opened; if (box.hidden) continue;
+    const ul = el("ul", undefined, "chapters"); ul.append(...rows(t)); box.replaceChildren(ul, ...(n ? [wiper(el("button", undefined, "wipe"), t, () => { drawTopics(); more.focus(); })] : []));
+  }
+}
+for (const li of $("topics").children) {
+  const [b, more] = li.children; li.onpointerenter = b.onfocus = more.onfocus = () => { if (view === "choose" && topic !== b.value && !b.disabled) look(b.value); };
+  b.onclick = () => { setTopic(b.value); visit("#play"); }; more.onclick = () => { if (topic !== b.value) look(b.value); opened = opened === b.value ? undefined : b.value; drawTopics(); if (opened) li.scrollIntoView({ block: "nearest", behavior: calm ? "instant" : "smooth" }); };
+}
 
 /* ---------- Thư viện ---------- */
 let picked, shown = [];
@@ -2485,8 +2521,8 @@ const turnTo = d => { if (shown.length) pick(shown[(shown.indexOf(picked) + d + 
 $("search").oninput = drawList; $("prev").onclick = () => turnTo(-1); $("nextPart").onclick = () => turnTo(1); $("back").onclick = () => $("library").classList.remove("open");
 
 /* ---------- Luật chơi ---------- */
-// Tự ôn: không tính giờ, hỏi hết cả môn, lúc nào cũng kết thúc sớm được. Đồng hồ để dành cho đấu 1v1.
-function next() { if (!deck.length) return finish(); q = deck.pop(); locked = false; $("nth").textContent = total - deck.length; $("fill").style.transform = `scaleX(${(total - deck.length - 1) / total})`; if (q.about) return pose(); $("input").value = ""; focus(q); slots($("slots"), nameOf(q), ""); }
+// Tự ôn: không tính giờ, chỉ hỏi những câu chưa làm đúng, lúc nào cũng kết thúc sớm được. Đồng hồ để dành cho đấu 1v1.
+function next() { if (!deck.length) return finish(); q = deck.pop(); locked = false; $("nth").textContent = total - deck.length; if (q.about) return pose(); $("input").value = ""; focus(q); slots($("slots"), nameOf(q), ""); }
 // Câu tự tay làm (dsa.js): làm đúng thì đi tiếp từng bước, làm sai thì dừng lại để đọc vì sao
 let moves = [], board, beat; // beat: nhịp máy tự chạy ở câu bắt lỗi
 const L = () => lang === "en" ? 1 : 0, sheet = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "board"); return s; };
@@ -2514,15 +2550,22 @@ function settle(ok, k) {
   if (locked) return;
   if (leaving && !q.about) { clearTimeout(swapping); put(...seen); } // trả lời nhanh hơn cả lúc đổi mô hình: đổi luôn để kịp tô màu đúng sai
   locked = true; clearTimeout(beat); latest = q;
-  if (ok) { score++; $("points").textContent = T("points")(score); known.add(keyOf(q.about ?? q)); save("known", JSON.stringify([...known])); tone(MINT); }
-  else { passed.push(q); tone(RED); } // phần bỏ qua không hỏi lại, chỉ hiện ở kết quả
+  if (ok) { score++; known.add(idOf(q.kind ?? q)).add(keyOf(q.about ?? q)); keep(); tally(); tone(MINT); chime(660, 880); }
+  else { passed.push(q); tone(RED); chime(233, 196); } // câu sai hay bỏ qua thì để lượt sau hỏi lại
   if (q.about) { if (ok) wait = setTimeout(next, q.mode === "watch" ? 1500 : 900); else explain(k); return; }
   slots($("slots"), nameOf(q), "", ok ? "right" : "skip"); wait = setTimeout(next, ok ? 750 : 1300);
 }
-const deal = () => topic === "dsa" ? Dsa.deal() : shuffle(TOPICS[topic]);
+function tally() { const n = gained(topic, chap), all = itemsOf(topic, chap).length; $("points").textContent = T("got")(n, all); $("fill").style.transform = `scaleX(${n / all})`; }
+let loud = saved("sound") !== "off", air;
+function chime(...notes) { // vài nốt ngắn, tự tổng hợp nên không phải tải tệp âm thanh nào
+  if (!loud || !window.AudioContext) return; air ??= new AudioContext(); air.resume();
+  notes.forEach((f, i) => { const o = air.createOscillator(), g = air.createGain(), t = air.currentTime + i * .09; o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .012); g.gain.exponentialRampToValueAtTime(.0005, t + .32); o.connect(g).connect(air.destination); o.start(t); o.stop(t + .34); });
+}
+$("sound").setAttribute("aria-pressed", loud); $("sound").onclick = () => { loud = !loud; save("sound", loud ? "on" : "off"); $("sound").setAttribute("aria-pressed", loud); chime(660, 880); if (!q.about) $("input").focus(); };
 function start() {
-  stop(); score = 0; passed = []; deck = deal(); total = deck.length;
-  $("subject").textContent = T(topic); $("points").textContent = T("points")(0); $("of").textContent = "/ " + total; $("play").classList.toggle("hands", topic === "dsa");
+  const left = todo(topic, chap); stop(); score = 0; passed = []; total = left.length;
+  if (!total) { const n = itemsOf(topic, chap).length; last = { missed: [], score: n, rest: 0, total: n, t: topic, c: chap }; history.replaceState(null, "", "#result"); return result(); } // làm đúng hết rồi thì mời làm lại từ đầu
+  deck = topic === "dsa" ? Dsa.deal(left) : shuffle(left); $("subject").textContent = chap === undefined ? T(topic) : BANK[topic][chap][lang === "en" ? 1 : 0]; tally(); $("of").textContent = "/ " + total; $("play").classList.toggle("hands", topic === "dsa");
   if (topic === "dsa") { clearTimeout(swapping); leaving = "all"; part = null; document.documentElement.dataset.world = world = topic; }
   show("play"); next(); if (topic !== "dsa") $("input").focus();
 }
@@ -2530,27 +2573,30 @@ function stop() { clearTimeout(demo); clearTimeout(wait); clearTimeout(beat); lo
 let last; // kết quả lượt gần nhất, để đổi ngôn ngữ hay bấm quay lại vẫn xem được
 function finish() {
   const rest = deck.length + !locked; stop(); if (rest === total) return visit("#choose"); // chưa làm câu nào thì không có gì để xem
-  last = { missed: passed, score, rest, total, q: latest }; history.replaceState(null, "", "#result"); route(false);
+  last = { missed: passed, score, rest, total, q: latest, t: topic, c: chap }; if (!passed.length) chime(523, 659, 784); history.replaceState(null, "", "#result"); route(false);
 }
 function result() {
-  stop(); const { missed, score, rest, total, q } = last;
-  $("verdict").textContent = T("verdict")(score, total - rest); $("summary").textContent = (rest ? T("rest")(rest) + " " : "") + (missed.length ? T(q.about ? "wrong" : "missed") : rest ? T("clean") : T(q.about ? "ace" : "perfect")(score));
-  $("review").replaceChildren(...missed.map(m => {
+  stop(); const { missed, score, rest, total, q, t, c } = last, left = todo(t, c).length, size = itemsOf(t, c).length, more = left ? 0 : todo(t).length, again = $("again"); setTopic(t, c);
+  $("verdict").textContent = T("verdict")(score, total - rest); $("summary").textContent = left ? T("got")(size - left, size) + ". " + T(missed.length ? "missedP" : "cleanP") : T("all")(size, c !== undefined);
+  const list = missed.map(m => {
     const li = el("li"), b = el("button"), pic = m.about && [solved(m)]; if (pic) b.append(el("b", m.ask[L()]), el("span", m.why[L()])); else b.append(el("b", nameOf(m)), ...(plain(m[2]) !== plain(m[4]) ? [el("i", otherOf(m))] : []), el("span", noteOf(m))); b.setAttribute("aria-pressed", "false");
     b.onclick = () => { $("review").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (pic) focus(pic, true); else focus(m); };
     li.append(b); return li;
-  }));
-  show("result"); if (missed.length) $("review").querySelector("button").click(); else focus(q.about ? [solved(q)] : q, true); // đúng hết: cả mô hình hiện thật
-  $("again").focus({ preventScroll: true });
+  });
+  const side = k => { $("review").className = k ? "chapters" : "review"; $("review").replaceChildren(...(k ? rows(t) : list)); $("review").scrollTop = 0; [...$("sides").children].forEach((b, i) => b.setAttribute("aria-pressed", i === k)); };
+  $("sides").replaceChildren(...(missed.length ? [T("review")(missed.length), T("byChapter")].map((s, k) => { const b = el("button", s); b.onclick = () => side(k); return b; }) : [])); side(missed.length ? 0 : 1);
+  again.onblur = null; again.classList.remove("sure"); if (left || more) { again.textContent = left ? T("more")(left) : T("whole"); again.onclick = () => { if (!left) setTopic(t); visit("#play"); }; } else wiper(again, t, () => { setTopic(t); visit("#play"); });
+  show("result"); if (missed.length) $("review").querySelector("button").click(); else focus(q ? q.about ? [solved(q)] : q : [FACE[t]], true); // đúng hết: cả mô hình hiện thật
+  again.focus({ preventScroll: true });
 }
 document.querySelectorAll("[data-play]").forEach(b => b.onclick = () => { if (view === "home" && BANK[spot]) setTopic(spot); visit("#choose"); }); // đang đọc môn nào thì trang chọn môn mở sẵn mô hình môn đó
-$("again").onclick = () => visit("#play"); $("quit").onclick = finish;
+$("quit").onclick = finish;
 $("skip").onclick = () => { settle(false); $("input").focus(); };
 $("input").oninput = () => { if (locked) return; const v = $("input").value; slots($("slots"), nameOf(q), v); if (plain(v) === plain(nameOf(q))) settle(true); };
 $("input").onkeydown = e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); settle(false); } };
 renderer.domElement.addEventListener("pointerup", () => { if (view === "play" && !q.about) $("input").focus(); });
 if (["#play", "#result"].includes(location.hash)) history.replaceState(null, "", "#top"); // tải lại trang thì không tự vào trận
-history.scrollRestoration = "manual"; ["pc", "redBlack", "lan", "collide", "osi", "openBox"].forEach(warm); view = ""; speak(lang); route(false); window.ready = true;
+history.scrollRestoration = "manual"; ["pc", "redBlack", "lan", "osi", "openBox"].forEach(warm); view = ""; speak(lang); route(false); window.ready = true;
 setTimeout(() => requestAnimationFrame(() => $("boot").classList.add("gone")), 120); // vài khung hình đầu luôn nặng, để màn chờ che đi
 const later = [...new Set([...Object.values(BANK).flat().map(c => c[2][0][0]), ...SHELF.map(q => q[0]), ...BEST])]; // các mô hình khác của trang chủ thì dựng dần lúc máy rảnh
 setTimeout(function more() { if (!later.length) return; if (view === "home") warm(later.pop()); setTimeout(more, 250); }, 1500);

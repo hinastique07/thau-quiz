@@ -374,9 +374,9 @@ const Dsa = (() => {
 
   const GROUPS = { tap: Object.keys(KINDS), flick: Object.keys(FLICK), watch: Object.keys(WATCH), wire: Object.keys(WIRE) }; Object.assign(KINDS, FLICK, WATCH, WIRE);
   const make = kind => ({ kind, ...KINDS[kind]() });
-  const deal = () => { // cả môn, mỗi kiểu một câu, thứ tự ngẫu nhiên: cứ một hai câu bấm lại tới một câu gạt, bắt lỗi hoặc nối dây
-    const taps = shuffle(GROUPS.tap), others = shuffle([...GROUPS.flick, ...GROUPS.watch, ...GROUPS.wire]), twice = shuffle(range(others.length)).slice(0, taps.length - others.length);
-    return others.flatMap((k, i) => [...taps.splice(0, twice.includes(i) ? 2 : 1), k]).map(make);
+  const deal = (kinds = Object.keys(KINDS)) => { // mỗi kiểu một câu, thứ tự ngẫu nhiên, câu bấm và câu gạt / bắt lỗi / nối dây xen kẽ nhau: nhóm ít chen đều vào giữa nhóm nhiều
+    const tap = k => GROUPS.tap.includes(k), [few, many] = [kinds.filter(tap), kinds.filter(k => !tap(k))].map(shuffle).sort((a, b) => a.length - b.length), gaps = few.length + 1, each = Math.floor(many.length / gaps), extra = shuffle(range(gaps)).slice(0, many.length % gaps);
+    return range(gaps).flatMap(i => [...many.splice(0, each + extra.includes(i)), ...few.slice(i, i + 1)]).map(make);
   };
   const keysOf = (task, done) => task.keys ?? task.draw(done, 0).map(s => s.k).filter(k => k !== undefined);
   function solve(task) { // tự giải bằng chính luật của câu, dùng để hiện lời giải và để kiểm tra

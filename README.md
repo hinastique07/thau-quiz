@@ -14,7 +14,7 @@
   <img src="docs/choi-thu.webp" alt="Đang chơi: RAM, card đồ họa, ALU và cache lần lượt sáng lên rồi được gõ đúng tên" width="880">
 </p>
 
-Tự ôn không tính giờ: làm hết cả môn, hoặc bấm Kết thúc lúc nào cũng được để xem kết quả. Mỗi môn chơi theo cách hợp với nó:
+Tự ôn không tính giờ, chơi cả môn hoặc chọn riêng một chương, nghỉ lúc nào cũng được. Mỗi môn chơi theo cách hợp với nó:
 
 - **Hệ thống máy tính, mạng máy tính:** một bộ phận 3D sáng lên, bạn gõ tên nó. Có dấu hay không dấu đều được.
 - **Cấu trúc dữ liệu và giải thuật:** bốn cách chơi xen kẽ nhau. Làm sai thì có ngay lời giải để bạn đọc vì sao.
@@ -25,7 +25,7 @@ Tự ôn không tính giờ: làm hết cả môn, hoặc bấm Kết thúc lúc
 
   Có 41 kiểu thử thách, số liệu sinh ngẫu nhiên nên lượt nào cũng khác.
 
-Cuối cùng, bạn xem lại đúng những câu chưa làm được kèm lời giải. Mỗi lần chơi, câu hỏi ra theo thứ tự ngẫu nhiên.
+Câu làm đúng được lưu lại và không hỏi nữa. Câu sai hoặc chưa làm sẽ quay lại ở lượt sau, theo thứ tự ngẫu nhiên. Trang kết quả có lời giải cho từng câu sai và số câu đã đúng ở mỗi chương, để biết mình còn yếu chỗ nào.
 
 ## Ba môn, 310 phần
 
@@ -59,7 +59,8 @@ Không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xem hìn
 | **Kiểm tra đáp án** | `node dsa.test.js` sinh 16.400 câu rồi tính lại từng đáp án bằng một cách khác để so. |
 | **Hiệu ứng X-quang** | Cả khối trong suốt, chỉ phần cần gọi tên hiện hình thật. |
 | **Dữ liệu người chơi** | Lưu trong trình duyệt bằng `localStorage`, không gửi đi đâu. |
-| **Dễ tiếp cận** | Trả lời hoàn toàn bằng bàn phím, tự bỏ hiệu ứng chuyển động nếu máy bật chế độ đó. |
+| **Dễ tiếp cận** | Trả lời hoàn toàn bằng bàn phím, tự bỏ hiệu ứng chuyển động nếu máy bật chế độ đó. Máy không có 3D vẫn chơi được môn thuật toán. |
+| **Âm thanh** | Tổng hợp ngay trong trình duyệt bằng Web Audio, không cần tệp âm thanh. Có nút tắt. |
 
 ### Chạy trên máy
 
@@ -81,7 +82,7 @@ Muốn thêm một kiểu thử thách thuật toán, mở `dsa.js` và viết t
 
 ## In English
 
-**Thấu** (Vietnamese for "to see through") is a revision game for computer science students, in Vietnamese and English. In computer systems and networking, a part of a 3D model lights up and you type its name. In data structures and algorithms you do the machine's work instead: run a BFS by hand, flick numbers around a pivot, rewire a linked list, or stop the machine at the step it gets wrong. There are 41 kinds of challenge with random data, and `node dsa.test.js` checks 16,400 generated answers. A library explains all 310 parts. Everything is drawn in code with Three.js and SVG, with no build step. [Play it in your browser](https://hinastique07.github.io/thau-quiz/) and switch to EN in the top corner.
+**Thấu** (Vietnamese for "to see through") is a revision game for computer science students, in Vietnamese and English. In computer systems and networking, a part of a 3D model lights up and you type its name. In data structures and algorithms you do the machine's work instead: run a BFS by hand, flick numbers around a pivot, rewire a linked list, or stop the machine at the step it gets wrong. There are 41 kinds of challenge with random data, and `node dsa.test.js` checks 16,400 generated answers. Correct answers are saved; missed ones come back next round, and results are broken down by chapter. A library explains all 310 parts. Everything is drawn in code with Three.js and SVG, with no build step. [Play it in your browser](https://hinastique07.github.io/thau-quiz/) and switch to EN in the top corner.
 
 ---
 
