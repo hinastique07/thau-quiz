@@ -4,6 +4,8 @@
 
 *No more black boxes. A 3D revision game for computer science students: a part lights up, you type its name. Available in Vietnamese and English.*
 
+**[Chơi ngay / Play now](https://hinastique07.github.io/thau-quiz/)**
+
 ![Trang chủ Thấu](docs/trang-chu.jpg)
 
 ## Có gì trong này
@@ -24,7 +26,9 @@
 
 ## Chạy thử
 
-Tải kho này về rồi nhấp đúp vào `index.html`. Không cần cài gì, chỉ cần có mạng vì Three.js và phông chữ được tải từ Internet.
+Mở https://hinastique07.github.io/thau-quiz/ là chơi được ngay.
+
+Muốn chạy trên máy thì tải kho này về rồi nhấp đúp vào `index.html`. Không cần cài gì, chỉ cần có mạng vì Three.js và phông chữ được tải từ Internet.
 
 ## Cách làm
 
