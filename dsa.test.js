@@ -81,7 +81,9 @@ const check = {
   echo(t, [k], items) { const n = nums(t.ask[0])[0], first = items[0].s.indexOf("cout") < items[0].s.lastIndexOf("f("), out = [], f = n => { if (!n) return; if (first) out.push(n); f(n - 1); if (!first) out.push(n); }; f(n); assert.equal(k, out.join(" ")); },
 };
 
-const page = fs.readFileSync(__dirname + "/index.html", "utf8"); assert.deepEqual(Object.keys(check).sort(), Object.keys(Dsa.KINDS).sort());
+const page = fs.readFileSync(__dirname + "/index.html", "utf8");
+const stamp = require("crypto").createHash("md5").update(fs.readFileSync(__dirname + "/dsa.js", "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8);
+assert(page.includes(`src="dsa.js?v=${stamp}"`), `Đã sửa dsa.js thì đổi số trong index.html thành: <script src="dsa.js?v=${stamp}">`); // để trình duyệt không ghép trang mới với file cũ assert.deepEqual(Object.keys(check).sort(), Object.keys(Dsa.KINDS).sort());
 for (const kind in Dsa.KINDS) {
   for (let i = 0; i < 400; i++) {
     const t = Dsa.make(kind), items = t.draw([], 0), done = Dsa.solve(t); check[kind](t, done, items);
