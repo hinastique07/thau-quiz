@@ -27,7 +27,7 @@ Tự ôn không tính giờ, chơi cả môn hoặc chọn riêng một chương
 
 Câu làm đúng được lưu lại và không hỏi nữa. Câu sai hoặc chưa làm sẽ quay lại ở lượt sau, theo thứ tự ngẫu nhiên. Trang kết quả có lời giải cho từng câu sai và số câu đã đúng ở mỗi chương, để biết mình còn yếu chỗ nào.
 
-## Ba môn, 310 phần
+## Ba môn, 327 phần
 
 <table>
   <tr>
@@ -36,9 +36,9 @@ Câu làm đúng được lưu lại và không hỏi nữa. Câu sai hoặc ch�
     <td width="33%"><img src="docs/mon-mang.jpg" alt="Mô hình 3D mạng nội bộ nối ra Internet"></td>
   </tr>
   <tr>
-    <td valign="top"><b>Hệ thống máy tính</b><br>118 phần<br><br>Phần cứng, biểu diễn dữ liệu, mạch logic, tập lệnh LEGv8, bên trong CPU, cache, bus và vào ra.</td>
+    <td valign="top"><b>Hệ thống máy tính</b><br>133 phần<br><br>Phần cứng, biểu diễn dữ liệu, mạch logic, tập lệnh LEGv8, bên trong CPU, cache, bus và vào ra.</td>
     <td valign="top"><b>Cấu trúc dữ liệu và giải thuật</b><br>87 phần<br><br>Danh sách, cây, bảng băm, đồ thị, sắp xếp, tìm kiếm và độ phức tạp.</td>
-    <td valign="top"><b>Mạng máy tính</b><br>105 phần<br><br>Thiết bị, mô hình phân tầng, từ tầng ứng dụng xuống tầng liên kết dữ liệu, an toàn mạng.</td>
+    <td valign="top"><b>Mạng máy tính</b><br>107 phần<br><br>Thiết bị, mô hình phân tầng, từ tầng ứng dụng xuống tầng liên kết dữ liệu, an toàn mạng.</td>
   </tr>
 </table>
 

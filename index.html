@@ -337,7 +337,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   <div class="answer">
     <label><span class="slots" id="slots" aria-hidden="true"></span>
       <input id="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
-    <p class="tip"><span id="tip"></span> <button id="skip" data-t="skip"></button></p>
+    <p class="tip"><span id="tip" aria-live="polite"></span> <button id="skip" data-t="skip"></button></p>
   </div>
 </main>
 
@@ -787,7 +787,7 @@ function system() { // CPU, bộ nhớ, vào-ra cùng mắc vào ba bus
   };
   rail(addr, .85, -.75); rail(data, 0, 0, true); rail(ctrl, -.85, .75, false, true);
   const up = (u, z = 1.2) => some([u], [0, 0, z]);
-  return model(g, [cpu, mem, input, output, disk, addr, data, ctrl], [-.25, .22, 1], { mem: up(mem), input: up(input), output: up(output), disk: up(disk), addr: up(addr, .7), data: up(data, .7), ctrl: up(ctrl, .7) });
+  return model(g, [cpu, mem, input, output, disk, addr, data, ctrl], [-.25, .22, 1], { cpu: up(cpu), mem: up(mem), input: up(input), output: up(output), disk: up(disk), addr: up(addr, .7), data: up(data, .7), ctrl: up(ctrl, .7) });
 }
 
 /* ---------- Đồ nghề chung cho các sơ đồ ---------- */
@@ -902,7 +902,7 @@ function datapath() {
   go([2.3, -1.5], [2.3, -2.6], [6.5, -2.6]); go([11.9, -.4], [12.7, -.4], [12.7, -4.3], [-1.6, -4.3], [-1.6, -1.9], [-1, -1.9]);
   for (const [x, y] of [[-6.3, 0], [5.7, -.4], [2.3, -1.5]]) ball(w, "glow", .13, x, y, 0);
   const up = u => some([u], [0, 0, 1.4]);
-  return Object.assign(model(g, [pc, imem, regs, alu, dmem, mux, plus, w], [-.25, .2, 1], { pc: up(pc), imem: up(imem), dmem: up(dmem), mux: up(mux) }), { near: 1.7 });
+  return Object.assign(model(g, [pc, imem, regs, alu, dmem, mux, plus, w], [-.25, .2, 1], { pc: up(pc), imem: up(imem), dmem: up(dmem), mux: up(mux), regs: up(regs), alu: up(alu), plus: up(plus) }), { near: 1.7 });
 }
 
 /* ---------- Mạng máy tính ---------- */
@@ -998,7 +998,7 @@ function osi() { // bên trái là bảy tầng, số 1 dưới cùng; bên ph�
   // cả mô hình: một phong bì đi xuống bên này, qua tầng 1 rồi đi lên bên kia
   const trip = only(new Unit(g)); for (const k of [-1, 1]) dart(trip, k < 0 ? V(X - 3.2, 3.9, 0) : V(X + 3.2, -3.9, 0), k < 0 ? V(X - 3.2, -3.9, 0) : V(X + 3.2, 3.9, 0), .06, "body", .2);
   travel(trip, [[X - 3.2, 3.9, .3], [X - 3.2, -4.5, .3], [X + 3.2, -4.5, .3], [X + 3.2, 3.9, .3]], .2, p => mail(p, 1.1), 3);
-  return Object.assign(model(g, [...s, ...w, trip], [-.12, .16, 1], Object.fromEntries([["all", { ...some(s), show: [trip] }], ...s.map((u, i) => ["l" + (i + 1), { ...some([w[i]]), show: [u] }])])), { near: 1.6 });
+  return Object.assign(model(g, [...s, ...w, trip], [-.12, .16, 1], Object.fromEntries([["all", { ...some(s), show: [trip] }], ...s.map((u, i) => ["l" + (i + 1), { ...some([w[i]]), show: [u], tap: [u] }])])), { near: 1.6 });
 }
 function lan() {
   const g = new THREE.Group(), mk = () => new Unit(g), net = mk(), wall = mk(), router = mk(), sw = mk(), srv = mk(), pc = mk(), ap = mk(), w = mk(), phones = mk(), arcs = only(mk()), run = Object.fromEntries(["net", "wall", "router", "sw", "srv", "pc", "ap"].map(k => [k, only(mk())]));
@@ -1294,7 +1294,7 @@ function band(from, to) { // một dải của mặt đĩa, từ góc này tới
   return new THREE.ExtrudeGeometry(s, { depth: .2, bevelSize: .03, bevelThickness: .03, bevelSegments: 2, curveSegments: 90 });
 }
 function diskParts() {
-  return kit({ _disk: u => { u.cyl("alu", 3.8, .2, 0, 0, 0, "z", 3.8, 96); for (const r of [1.3, 1.9, 3.1]) u.ring("dark", r, .025, 0, 0, .12); range(8).forEach(i => { const a = i * Math.PI / 4; u.bar("dark", V(Math.cos(a) * .9, Math.sin(a) * .9, .12), V(Math.cos(a) * 3.7, Math.sin(a) * 3.7, .12), .02); }); u.cyl("dark", .7, .4, 0, 0, .1, "z", .7, 56).cyl("body", .4, .5, 0, 0, .15); },
+  return kit({ platter: u => { u.cyl("alu", 3.8, .2, 0, 0, 0, "z", 3.8, 96); for (const r of [1.3, 1.9, 3.1]) u.ring("dark", r, .025, 0, 0, .12); range(8).forEach(i => { const a = i * Math.PI / 4; u.bar("dark", V(Math.cos(a) * .9, Math.sin(a) * .9, .12), V(Math.cos(a) * 3.7, Math.sin(a) * 3.7, .12), .02); }); u.cyl("dark", .7, .4, 0, 0, .1, "z", .7, 56).cyl("body", .4, .5, 0, 0, .15); },
     track: u => u.put("body", band(0, Math.PI * 2), 0, 0, .12), sector: u => { u.put("body", band(Math.PI * .5, Math.PI * .75), 0, 0, .12); txt(u, "512 B", -1.5, 4.7, .2, .8); go(u, [[-1.4, 4.1, .3], [-1, 3.2, .3]], "body", .07); }, head: u => { u.cyl("body", .6, .8, 5, -3, .3).bar("body", V(5, -3, .6), V(2.4, -.5, .5), .17).box("body", .8, .5, .24, 2.2, -.3, .45, .06, -.76).cyl("glow", .14, .3, 2.2, -.3, .4); } }, { dir: [-.3, .5, 1], out: [0, 0, .5] });
 }
 const isa = risc => solo(u => (risc ? [["LDUR X1,[X5]", 4], ["LDUR X2,[X6]", 4], ["ADD X3,X1,X2", 4], ["STUR X3,[X7]", 4]] : [["RET", 1], ["JMP L1", 2], ["MOV EAX,5", 5], ["ADD X,EAX", 6]]).forEach(([s, n], r) => { // mỗi dòng một lệnh, dài đúng theo số byte
@@ -1541,6 +1541,18 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "graphics card", "Thousands of small cores that do many similar calculations at once, such as coloring pixels."],
       ["pc", "rom", "ROM", "Bộ nhớ chỉ đọc, mất điện vẫn còn. Giữ chương trình chạy đầu tiên khi bật máy.",
         "ROM", "Read-only memory that survives power loss. It holds the first program that runs at power-on."],
+      ["pc", "fan", "quạt tản nhiệt", "Thổi hơi nóng của CPU ra ngoài. CPU nóng quá sẽ tự chạy chậm lại để khỏi hỏng.",
+        "cooling fan", "Blows heat away from the CPU. A CPU that gets too hot slows itself down to avoid damage."],
+      ["pc", "psu", "bộ nguồn", "Đổi điện xoay chiều từ ổ cắm thành điện một chiều cho các linh kiện, như 12 V và 5 V.",
+        "power supply", "Turns AC power from the wall into the DC power that components use, such as 12 V and 5 V."],
+      ["pc", "pcie", "khe PCIe", "Khe để cắm card mở rộng vào bo mạch, như card đồ họa hay card mạng.",
+        "PCIe slot", "The slot where expansion cards plug into the board, such as a graphics or network card."],
+      ["pc", "usb", "cổng kết nối", "Dãy cổng ở mặt sau máy để cắm thiết bị bên ngoài, như chuột, bàn phím, dây mạng.",
+        "I/O ports", "The ports at the back of the machine for outside devices, such as a mouse, keyboard or network cable."],
+      ["pc", "chip", "chipset", "Điều phối dữ liệu giữa CPU và các thiết bị khác, như ổ lưu trữ, cổng USB và mạng.",
+        "chipset", "Directs data between the CPU and other devices, such as storage, USB ports and the network."],
+      ["pc", "cmos", "pin CMOS", "Viên pin tròn nuôi đồng hồ của máy, và giữ cài đặt BIOS trên nhiều máy khi rút điện. Hết pin thì máy hay bị sai giờ.",
+        "CMOS battery", "A coin cell that keeps the clock running and, on many machines, the BIOS settings when unplugged. A dead one often means a wrong clock."],
       ["transistor", "all", "transistor", "Công tắc điện tí hon, dòng nhỏ ở chân B đóng mở dòng lớn giữa C và E. Một con chip chứa hàng tỉ cái.",
         "transistor", "A tiny electric switch: a small current at B controls a large one between C and E. One chip holds billions."],
       ["moore", "all", "định luật Moore", "Gordon Moore nhận xét số transistor trên một con chip tăng gấp đôi sau khoảng 2 năm. Hàng số dưới là số năm.",
@@ -1551,6 +1563,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "sector", "A short stretch of a track, the smallest unit a disk reads or writes, often 512 bytes or 4 KB."],
       ["disk", "head", "đầu đọc", "Bay sát mặt đĩa để đọc và ghi. Phải chờ nó dời tới đúng rãnh nên ổ đĩa quay chậm.",
         "read head", "Floats just above the platter to read and write. Waiting for it to move is why spinning drives are slow."],
+      ["disk", "platter", "đĩa từ", "Đĩa tròn phủ lớp từ tính, quay hàng nghìn vòng mỗi phút. Dữ liệu nằm trên mặt đĩa này.",
+        "platter", "A round disk with a magnetic coating, spinning thousands of times a minute. The data sits on its surface."],
       ["system", "input", "thiết bị vào", "Đưa dữ liệu vào máy, như bàn phím và chuột.",
         "input device", "Brings data in, such as a keyboard and mouse."],
       ["system", "output", "thiết bị ra", "Đưa kết quả ra ngoài, như màn hình và máy in.",
@@ -1561,6 +1575,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
     ["Biểu diễn dữ liệu", "Data representation", [
       ["byte", "bit", "bit", "Đơn vị nhỏ nhất, chỉ là 0 hoặc 1. Giống công tắc đèn. Tám bit ghép thành một byte.",
         "bit", "The smallest unit: 0 or 1, like a light switch. Eight bits make a byte."],
+      ["byte", "all", "byte", "Nhóm 8 bit, ghi được 256 giá trị khác nhau. Trên hầu hết máy, mỗi địa chỉ bộ nhớ chỉ tới một nhóm như vậy.",
+        "byte", "A group of 8 bits that can hold 256 different values. On most machines each memory address points to one of these."],
       ["binary", "all", "nhị phân", "Hệ đếm chỉ có 0 và 1, mỗi vị trí gấp đôi vị trí bên phải. 1101 là 8 + 4 + 1 = 13.",
         "binary", "A number system with only 0 and 1. Each place is worth twice the one to its right: 1101 is 8 + 4 + 1 = 13."],
       ["hexa", "all", "thập lục phân", "Hệ 16, dùng 0 đến 9 rồi A đến F. Cứ 4 bit gọn lại thành một chữ số.",
@@ -1655,6 +1671,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "immediate", "A number stored inside the instruction, so there is no trip to memory. Here it is 5."],
       ["dtype", "all", "lệnh kiểu D", "Khuôn lệnh LEGv8 để đọc ghi bộ nhớ, như LDUR và STUR. Hình là LDUR X9, [X22, #8].",
         "D-type instruction", "The LEGv8 format for reading and writing memory, such as LDUR and STUR. Shown: LDUR X9, [X22, #8]."],
+      ["dtype", "addr", "độ dời", "9 bit cộng thêm vào thanh ghi nền để ra địa chỉ cần đọc hoặc ghi. Ở đây là 8 byte.",
+        "address offset", "9 bits added to the base register to get the address to read or write. Here it is 8 bytes."],
       ["btype", "all", "lệnh kiểu B", "Khuôn lệnh LEGv8 để nhảy đi xa, như B và BL. 26 bit ghi số lệnh cần nhảy qua, tính từ lệnh hiện tại.",
         "B-type instruction", "The LEGv8 format for long jumps, such as B and BL. 26 bits hold how many instructions to jump from here."],
       ["cbtype", "all", "lệnh kiểu CB", "Khuôn lệnh LEGv8 để nhảy khi thỏa điều kiện, như CBZ và CBNZ. Hình là CBZ X0 nhảy tới 4 lệnh.",
@@ -1677,6 +1695,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "AX", "The low 16 bits of EAX, split again into AH and AL."],
       ["x86", "al", "AL", "8 bit thấp nhất của AX, vừa đúng một byte.",
         "AL", "The lowest 8 bits of AX, exactly one byte."],
+      ["x86", "ah", "AH", "8 bit cao của AX, nằm ngay bên trái AL.",
+        "AH", "The high 8 bits of AX, just to the left of AL."],
       ["segregs", "all", "thanh ghi đoạn", "Trên x86, CS chỉ tới đoạn mã lệnh, DS tới đoạn dữ liệu, SS tới đoạn ngăn xếp.",
         "segment register", "On x86, CS points to the code segment, DS to the data segment and SS to the stack segment."],
     ]],
@@ -1693,6 +1713,12 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "linker", "Joins your machine code with libraries into one runnable file. Like binding chapters into a book."],
       ["chain", "load", "trình nạp", "Chép chương trình từ ổ đĩa vào bộ nhớ rồi cho nó bắt đầu chạy.",
         "loader", "Copies the program from disk into memory and starts it."],
+      ["chain", "src", "mã nguồn", "Chương trình viết bằng ngôn ngữ như C++. Người đọc được, còn CPU thì chưa chạy được.",
+        "source code", "A program written in a language such as C++. People can read it, but the CPU cannot run it yet."],
+      ["chain", "lib", "thư viện", "Mã viết sẵn để dùng lại, như hàm printf. Trình liên kết ghép nó với mã của bạn.",
+        "library", "Ready-made code to reuse, such as printf. The linker joins it with your code."],
+      ["chain", "exe", "file thực thi", "Kết quả sau khi liên kết, nạp vào bộ nhớ là chạy được. Trên Windows thường có đuôi .exe.",
+        "executable file", "What the linker produces. Load it into memory and it runs. On Windows it usually ends in .exe."],
       ["segments", "stack", "vùng stack", "Chứa biến cục bộ và thông tin gọi hàm. Tự thêm khi gọi hàm, tự bỏ khi hàm kết thúc.",
         "stack segment", "Holds local variables and call information. It grows on a call and shrinks on return."],
       ["segments", "heap", "vùng heap", "Chứa dữ liệu xin thêm lúc đang chạy bằng new hoặc malloc. Xin xong phải nhớ trả.",
@@ -1717,12 +1743,16 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "clock", "A steady up-and-down signal that keeps every unit in step, like a conductor. 3 GHz means 3 billion beats a second."],
       ["inside", "ir", "thanh ghi lệnh", "Giữ lệnh vừa lấy về trong lúc nó được giải mã và thực thi.",
         "instruction register", "Holds the instruction just fetched while it is decoded and run."],
+      ["inside", "bus", "bus nội bộ", "Nhóm dây nối các khối bên trong CPU, để dữ liệu đi lại giữa thanh ghi, ALU và khối điều khiển.",
+        "internal bus", "Wires that join the units inside the CPU, so data can move between the registers, ALU and control unit."],
       ["datapath", "pc", "bộ đếm chương trình", "Thanh ghi PC, giữ địa chỉ của lệnh. Mỗi lệnh LEGv8 dài 4 byte nên chạy xong một lệnh thường cộng thêm 4.",
         "program counter", "The PC register holds the instruction address. LEGv8 instructions are 4 bytes, so it usually adds 4."],
       ["datapath", "imem", "bộ nhớ lệnh", "Nhận địa chỉ từ PC và đưa ra lệnh 32 bit.",
         "instruction memory", "Takes the address from the PC and returns a 32-bit instruction."],
       ["datapath", "dmem", "bộ nhớ dữ liệu", "Nơi lệnh LDUR đọc ra và lệnh STUR ghi vào.",
         "data memory", "Where LDUR reads from and STUR writes to."],
+      ["datapath", "plus", "bộ cộng", "Cộng 4 vào PC để ra địa chỉ của lệnh kế tiếp. Nằm riêng nên không phải chờ ALU.",
+        "adder", "Adds 4 to the PC to get the next instruction's address. It is separate, so it never waits for the ALU."],
       ["steps", "fetch", "nạp lệnh", "Bước 1 (IF): lấy lệnh ở địa chỉ mà PC đang chỉ. Giống mở sách nấu ăn đọc bước kế tiếp.",
         "instruction fetch", "Step 1 (IF): read the instruction the PC points to. Like reading the next line of a recipe."],
       ["steps", "decode", "giải mã lệnh", "Bước 2 (ID): hiểu xem lệnh muốn gì và đọc các thanh ghi cần dùng.",
@@ -2035,6 +2065,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "TCP/IP model", "The model the Internet really uses. It folds the seven OSI layers into four: application, transport, Internet and network access."],
       ["wrap", "all", "đóng gói", "Đi xuống mỗi tầng, dữ liệu được gắn thêm phần đầu của tầng đó. Giống bỏ thư vào phong bì, rồi vào túi, rồi vào thùng.",
         "encapsulation", "Each layer on the way down adds its own header. Like a letter in an envelope, in a bag, in a crate."],
+      ["wrap", "message", "thông điệp", "Dữ liệu ở tầng ứng dụng, như một trang web hay một bức thư, chưa gắn thêm phần đầu nào.",
+        "message", "Data at the application layer, such as a web page or an email, before any header is added."],
       ["wrap", "segment", "đoạn", "Dữ liệu ở tầng vận chuyển, phần đầu H4 chứa số cổng.",
         "segment", "Data at the transport layer. Its header H4 carries the port numbers."],
       ["wrap", "packet", "gói tin", "Dữ liệu ở tầng mạng, phần đầu H3 chứa địa chỉ IP nguồn và đích.",
@@ -2049,6 +2081,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "protocol", "The rules that let two sides understand each other. Here it is HTTPS."],
       ["url", "domain", "tên miền", "Tên dễ nhớ thay cho địa chỉ IP của máy chủ.",
         "domain name", "An easy name that stands in for a server's IP address."],
+      ["url", "path", "đường dẫn", "Cho máy chủ biết cần lấy trang hay tài liệu nào. Ở đây là /BAI1.",
+        "path", "Tells the server which page or file you want. Here it is /BAI1."],
       ["http", "all", "HTTP", "Giao thức của web: trình duyệt xin trang bằng GET, máy chủ trả lời kèm mã như 200 OK. Dùng cổng 80.",
         "HTTP", "The web's protocol: the browser asks with GET and the server answers with a code such as 200 OK. Port 80."],
       ["https", "all", "HTTPS", "HTTP được mã hóa bằng TLS nên người ngồi giữa không đọc được. Dùng cổng 443.",
@@ -2198,7 +2232,7 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
     ]],
   ],
 };
-const TOPICS = Object.fromEntries(Object.entries(BANK).map(([k, v]) => [k, v.flatMap(c => c[2])]));
+const TOPICS = Object.fromEntries(Object.entries(BANK).map(([k, v]) => [k, v.flatMap(c => c[2])])), ALL = Object.values(TOPICS).flat();
 const M = {}, FLAT = new Set(TOPICS.dsa.map(q => q[0]));
 function modelOf(k) { // dựng mô hình khi cần tới lần đầu, để trang mở nhanh dù có nhiều câu hỏi
   if (k.svg) return k; if (M[k]) return M[k]; // k.svg: hình có sẵn, như lời giải ở trang kết quả
@@ -2249,7 +2283,10 @@ function reach(m, box, dir) { // khoảng cách gần nhất mà cả khối v�
 function tone(c, light = c) { fx.accent.value.set(light); MAT.glow.emissive.set(light); MAT.body.color.set(c === GOLD ? "#ffcf73" : c); }
 const GOLD = "#ffc258", RED = "#ff5a45", MINT = "#4fe3a0", STEEL = "#cdd8e6";
 function wear(on) { for (const m of lit) { m.material = on ? m.userData.real : m.userData.xray; m.castShadow = on; } }
-const single = q => { const m = modelOf(q[0]), p = !m.svg && m.p[q[1]]; return p && p.u.length < m.units.length; }; // câu hỏi về một bộ phận riêng, không phải về cả mô hình
+// Bộ phận xuất hiện ở nhiều mô hình thì dùng chung một câu hỏi, như thanh RAM trong sơ đồ hệ thống
+const SAME = { "system:cpu": "pc:cpu", "system:mem": "pc:ram", "system:disk": "pc:hdd", "chain:mem": "pc:ram", "datapath:regs": "inside:regs", "datapath:alu": "inside:alu" }; for (const k of ["denorm", "inf", "nan"]) for (const p of ["sign", "exp", "frac"]) SAME[k + ":" + p] = "float:" + p;
+const BY_ID = Object.fromEntries(ALL.map(q => [q[0] + ":" + q[1], q])), askOf = (k, p) => BY_ID[k + ":" + p] ?? BY_ID[SAME[k + ":" + p]];
+const around = q => { const m = modelOf(q[0]); return m.svg ? [] : Object.keys(m.p).map(p => askOf(q[0], p)).filter(x => x && x !== q); }; // những câu hỏi khác bấm tới được từ mô hình này
 const poseOf = (q, whole) => q[0] + ":" + (whole ? "" : q[1]);
 function focus(q, whole) { // whole: cho cả mô hình hiện thật. Thứ cũ mờ đi trước, thứ mới mới hiện lên
   seen = [q, whole]; clearTimeout(swapping); paint(q); const same = cur === modelOf(q[0]);
@@ -2342,7 +2379,7 @@ const TEXT = {
     quit: "Kết thúc", change: "Đổi môn", ask: "Bạn chơi môn nào?", askText: "Bấm vào một môn là bắt đầu luôn. Câu đúng được lưu lại, câu sai hoặc chưa làm sẽ gặp lại ở lượt sau.",
     byName: n => `Gõ tên bộ phận đang sáng, ${n} câu`, byHand: n => `Bấm, gạt, bắt lỗi, nối dây, ${n} câu`, some: (n, of) => `Đã đúng ${n}/${of}, còn ${of - n} câu`, full: n => `Đã đúng hết ${n} câu`, chapters: "Chọn chương", wipe: "Làm lại từ đầu", sure: n => `Xóa ${n} câu đã đúng? Bấm lần nữa để xóa`,
     no3d: "Trình duyệt này chưa bật được 3D nên hiện chỉ chơi được môn Cấu trúc dữ liệu và giải thuật. Bạn thử bật tăng tốc phần cứng trong cài đặt, hoặc dùng trình duyệt khác.", need3d: "Môn này cần 3D", sound: "Âm thanh",
-    flick: TOUCH ? "Vuốt hoặc bấm." : "Vuốt, bấm hoặc dùng phím mũi tên.", watch: TOUCH ? "" : "Bấm nút hoặc phím cách.", wire: "Kéo, hoặc bấm chỗ bắt đầu rồi bấm chỗ tới.", soon1: "Chưa sai, máy sẽ sai ở bước này.", late1: "Trễ mất rồi, máy đã sai ở bước này.", pass: "Bỏ qua", nextTask: "Câu tiếp", toResult: "Xem kết quả", got: (n, of) => `Đã đúng ${n}/${of}`, more: n => `Làm tiếp ${n} câu`, whole: "Làm tiếp cả môn", review: n => `Cần xem lại (${n})`, byChapter: "Theo chương", missedP: "Mấy câu chưa đúng sẽ được hỏi lại ở lượt sau.", cleanP: "Câu nào đã làm bạn cũng đúng.", all: (n, part) => `Bạn đã làm đúng hết ${n} câu của ${part ? "chương" : "môn"} này.`, input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", swap: "Bấm vào bộ phận khác để đổi câu.", touch: "Bấm vào bộ phận khác trên mô hình để xem nó.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
+    flick: TOUCH ? "Vuốt hoặc bấm." : "Vuốt, bấm hoặc dùng phím mũi tên.", watch: TOUCH ? "" : "Bấm nút hoặc phím cách.", wire: "Kéo, hoặc bấm chỗ bắt đầu rồi bấm chỗ tới.", soon1: "Chưa sai, máy sẽ sai ở bước này.", late1: "Trễ mất rồi, máy đã sai ở bước này.", pass: "Bỏ qua", nextTask: "Câu tiếp", toResult: "Xem kết quả", got: (n, of) => `Đã đúng ${n}/${of}`, more: n => `Làm tiếp ${n} câu`, whole: "Làm tiếp cả môn", review: n => `Cần xem lại (${n})`, byChapter: "Theo chương", missedP: "Mấy câu chưa đúng sẽ được hỏi lại ở lượt sau.", cleanP: "Câu nào đã làm bạn cũng đúng.", all: (n, part) => `Bạn đã làm đúng hết ${n} câu của ${part ? "chương" : "môn"} này.`, input: "Tên bộ phận đang sáng", tip: "Gõ không dấu cũng được. Kéo để xoay.", swap: "Bấm vào bộ phận khác để đổi câu.", tapDone: "Bộ phận này bạn đã làm đúng rồi.", tapLater: "Bộ phận này sẽ được hỏi lại ở lượt sau.", tapOther: "Bộ phận này thuộc chương khác.", tapNone: "Chỗ này không có câu hỏi riêng.", touch: "Bấm vào bộ phận khác trên mô hình để xem nó.", skip: () => TOUCH ? "Bỏ qua" : "Bỏ qua (Tab)",
     verdict: (n, of) => `${n} trên ${of}` },
   en: { page: "Thấu: no more black boxes", title: "No more black\u00a0boxes.", lead: "Name the 3D parts of computers and networks, then run algorithms by hand, one step at a time. Go at your own pace, there is no clock.",
     how: "Rules", topics: "Subjects", library: "Library", sys: "Computer systems", dsa: "Data structures and algorithms", net: "Computer networking", play: "Start playing",
@@ -2355,13 +2392,13 @@ const TEXT = {
     quit: "Finish", change: "Change subject", ask: "Which subject?", askText: "Select one to begin. Correct answers are saved. Wrong or unanswered ones come back next round.",
     byName: n => `Type the glowing part's name, ${n} questions`, byHand: n => `Tap, flick, spot, connect, ${n} questions`, some: (n, of) => `${n}/${of} correct, ${of - n} to go`, full: n => `All ${n} correct`, chapters: "Chapters", wipe: "Start over", sure: n => `Erase ${n} correct ${n === 1 ? "answer" : "answers"}? Select again to erase`,
     no3d: "This browser could not turn on 3D, so only Data structures and algorithms can be played for now. Try enabling hardware acceleration in its settings, or use another browser.", need3d: "This subject needs 3D", sound: "Sound",
-    flick: TOUCH ? "Swipe or tap." : "Swipe, click or use the arrow keys.", watch: TOUCH ? "" : "Press the button or the space bar.", wire: "Drag, or select the start and then the end.", soon1: "Too early. The mistake comes at this step.", late1: "Too late. The mistake was at this step.", pass: "Skip", nextTask: "Next question", toResult: "See results", got: (n, of) => `${n}/${of} correct`, more: n => `Continue, ${n} to go`, whole: "Continue the subject", review: n => `To review (${n})`, byChapter: "By chapter", missedP: "The ones you missed come back next round.", cleanP: "Everything you answered was right.", all: (n, part) => `You have got all ${n} questions in this ${part ? "chapter" : "subject"} right.`, input: "Name of the glowing part", tip: "Drag to rotate.", swap: "Select another part to switch to it.", touch: "Select another part of the model to see it.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
+    flick: TOUCH ? "Swipe or tap." : "Swipe, click or use the arrow keys.", watch: TOUCH ? "" : "Press the button or the space bar.", wire: "Drag, or select the start and then the end.", soon1: "Too early. The mistake comes at this step.", late1: "Too late. The mistake was at this step.", pass: "Skip", nextTask: "Next question", toResult: "See results", got: (n, of) => `${n}/${of} correct`, more: n => `Continue, ${n} to go`, whole: "Continue the subject", review: n => `To review (${n})`, byChapter: "By chapter", missedP: "The ones you missed come back next round.", cleanP: "Everything you answered was right.", all: (n, part) => `You have got all ${n} questions in this ${part ? "chapter" : "subject"} right.`, input: "Name of the glowing part", tip: "Drag to rotate.", swap: "Select another part to switch to it.", tapDone: "You already got this part right.", tapLater: "This part comes back next round.", tapOther: "This part belongs to another chapter.", tapNone: "This spot has no question of its own.", touch: "Select another part of the model to see it.", skip: () => TOUCH ? "Skip" : "Skip (Tab)",
     verdict: (n, of) => `${n} out of ${of}` },
 };
 let lang = "vi";
 const saved = k => { try { return localStorage.getItem(k); } catch { return null; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch {} }; // trình duyệt chặn lưu trữ thì vẫn chơi được
 if (saved("lang") === "en") lang = "en";
-const T = k => TEXT[lang][k], nameOf = q => q[lang === "en" ? 4 : 2], otherOf = q => q[lang === "en" ? 2 : 4], noteOf = q => q[lang === "en" ? 5 : 3], ALL = Object.values(TOPICS).flat();
+const T = k => TEXT[lang][k], nameOf = q => q[lang === "en" ? 4 : 2], otherOf = q => q[lang === "en" ? 2 : 4], noteOf = q => q[lang === "en" ? 5 : 3];
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 function speak(l) {
   lang = l; save("lang", l); document.documentElement.lang = l; document.title = T("page");
@@ -2515,7 +2552,7 @@ function drawList() {
   }));
   if (!shown.length) { const p = el("p", T("none")); p.id = "none"; $("list").append(p); }
 }
-function describe(q) { $("name").textContent = nameOf(q); $("other").textContent = plain(q[2]) === plain(q[4]) ? "" : otherOf(q); $("note").textContent = noteOf(q); $("touch").textContent = ALL.some(x => x !== q && x[0] === q[0] && single(x)) ? T("touch") : ""; }
+function describe(q) { $("name").textContent = nameOf(q); $("other").textContent = plain(q[2]) === plain(q[4]) ? "" : otherOf(q); $("note").textContent = noteOf(q); $("touch").textContent = around(q).length ? T("touch") : ""; }
 function pick(q, open) {
   if (!calm && q !== picked) $("name").parentElement.animate({ opacity: [0, 1] }, { duration: 350, easing: "ease-out" });
   picked = q; describe(q); focus(q); if (open) $("library").classList.add("open");
@@ -2527,7 +2564,7 @@ $("search").oninput = drawList; $("prev").onclick = () => turnTo(-1); $("nextPar
 /* ---------- Luật chơi ---------- */
 // Tự ôn: không tính giờ, chỉ hỏi những câu chưa làm đúng, lúc nào cũng kết thúc sớm được. Đồng hồ để dành cho đấu 1v1.
 function next() { if (!deck.length) return finish(); q = deck.pop(); ask(); }
-function ask() { locked = false; $("nth").textContent = total - deck.length; if (q.about) return pose(); $("input").value = ""; focus(q); slots($("slots"), nameOf(q), ""); $("tip").textContent = T("tip") + (deck.some(x => x[0] === q[0] && single(x)) ? " " + T("swap") : ""); }
+function ask() { locked = false; $("nth").textContent = total - deck.length; if (q.about) return pose(); $("input").value = ""; focus(q); slots($("slots"), nameOf(q), ""); $("tip").textContent = T("tip") + (around(q).some(x => deck.includes(x)) ? " " + T("swap") : ""); }
 // Câu tự tay làm (dsa.js): làm đúng thì đi tiếp từng bước, làm sai thì dừng lại để đọc vì sao
 let moves = [], board, beat; // beat: nhịp máy tự chạy ở câu bắt lỗi
 const L = () => lang === "en" ? 1 : 0, sheet = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "board"); return s; };
@@ -2603,25 +2640,29 @@ $("input").onkeydown = e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDef
 /* ---------- Bấm thẳng vào mô hình ---------- */
 // Trong thư viện thì mở bộ phận vừa bấm. Khi đang chơi thì đổi sang hỏi bộ phận đó, câu đang dở quay lại bộ câu hỏi.
 const ray = new THREE.Raycaster(), hot = xray(2.6), hover = new Set(), cv = renderer.domElement; let press0, looked = 0;
-function partAt(e) { // câu hỏi của bộ phận nằm dưới con trỏ, không có hay không đổi sang được thì trả về undefined
+function partAt(e) { // bộ phận nằm dưới con trỏ: to là câu hỏi đổi sang được, còn không đổi được thì why nói lý do
   if (view !== "library" && (view !== "play" || locked || q.about) || leaving || !cur || cur.svg) return;
-  const now = view === "play" ? q : picked, asks = ALL.filter(x => x[0] === now[0] && single(x)); if (!asks.length) return;
+  const now = view === "play" ? q : picked, k = now[0], names = Object.keys(cur.p).filter(p => cur.p[p].u.length < cur.units.length && askOf(k, p)).sort((a, b) => cur.p[a].u.length - cur.p[b].u.length);
+  const own = p => [...cur.p[p].u, ...cur.p[p].tap ?? []]; // tap: khối đứng thay cho một bộ phận đang ẩn
   ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
-  for (const { object } of ray.intersectObjects(cur.units.filter(u => u.g.visible).flatMap(u => u.meshes), false)) { // thứ không có câu hỏi thì nhìn xuyên qua, như quạt nằm trên CPU
-    const own = asks.filter(x => cur.p[x[1]].u.some(u => u.meshes.includes(object))).sort((a, b) => cur.p[a[1]].u.length - cur.p[b[1]].u.length)[0];
-    if (own) return own !== now && (view === "library" || deck.includes(own)) ? own : undefined;
-  }
+  const hits = ray.intersectObjects(cur.units.filter(u => u.g.visible).flatMap(u => u.meshes), false); if (!hits.length) return;
+  let p; for (const { object } of hits) if (p = names.find(n => own(n).some(u => u.meshes.includes(object)))) break; // dây nối, tấm nền không có câu hỏi thì nhìn xuyên qua
+  const fan = p === "fan" && askOf(k, p); if (fan && (fan === now || view === "play" && !deck.includes(fan))) p = "cpu"; // quạt che gần kín CPU, nên hết việc với quạt thì bấm vào nó là tới CPU
+  const to = p ? askOf(k, p) : askOf(k, "all"); if (!to) return { why: "tapNone" }; if (to === now) return;
+  if (view === "library" || deck.includes(to)) return { to, units: p ? own(p) : cur.units };
+  return { why: known.has(keyOf(to)) ? "tapDone" : passed.includes(to) ? "tapLater" : "tapOther" };
 }
-function warmTo(to) { // bộ phận bấm được thì sáng lên khi rê chuột tới
-  for (const m of hover) if (!lit.includes(m)) m.material = m.userData.xray; hover.clear(); cv.style.cursor = to ? "pointer" : "";
-  if (to) for (const m of cur.p[to[1]].u.flatMap(u => u.meshes)) if (!lit.includes(m)) { m.material = hot; hover.add(m); }
+function warmTo(at) { // bộ phận bấm được thì sáng lên khi rê chuột tới
+  for (const m of hover) if (!lit.includes(m)) m.material = m.userData.xray; hover.clear(); cv.style.cursor = at?.to ? "pointer" : "";
+  if (at?.to) for (const m of at.units.flatMap(u => u.meshes)) if (!lit.includes(m)) { m.material = hot; hover.add(m); }
 }
 cv.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || e.buttons || e.timeStamp - looked < 40) return; looked = e.timeStamp; warmTo(partAt(e)); });
 cv.addEventListener("pointerleave", () => warmTo());
 cv.addEventListener("pointerdown", e => { press0 = e.isPrimary && !e.button ? [e.clientX, e.clientY] : undefined; });
 cv.addEventListener("pointerup", e => {
-  const to = press0 && Math.hypot(e.clientX - press0[0], e.clientY - press0[1]) < 7 && partAt(e); press0 = undefined; // kéo để xoay thì không tính là bấm
+  const at = press0 && Math.hypot(e.clientX - press0[0], e.clientY - press0[1]) < 7 && partAt(e) || {}, { to, why } = at; press0 = undefined; // kéo để xoay thì không tính là bấm
   if (to) { warmTo(); if (view === "library") pick(to, true); else { deck[deck.indexOf(to)] = q; q = to; ask(); } }
+  if (why) { const t = $(view === "library" ? "touch" : "tip"); t.textContent = T(why); if (!calm) t.animate({ color: ["#ffcb47", getComputedStyle(t).color] }, 1600); } // bấm mà không đổi được thì nói lý do, không im lặng
   if (view === "play" && !q.about) $("input").focus();
 });
 if (["#play", "#result"].includes(location.hash)) history.replaceState(null, "", "#top"); // tải lại trang thì không tự vào trận
