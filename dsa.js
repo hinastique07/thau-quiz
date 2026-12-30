@@ -242,10 +242,10 @@ const Dsa = (() => {
   const sides = (names, y) => names.map((n, i) => card("LR"[i], i ? 150 : -150, y, 270, 62, i ? n + "  →" : "←  " + n, "side", "LR"[i], 22));
   // list: [chữ, bên đúng]; wide: thẻ chữ thay cho ô số
   const flick = (list, names, wide) => {
-    const pace = i => wide ? 5000 - i * 260 : 3300 - i * 210, wait = i => i ? 0 : 1800, turns = list.map(x => x[1]);
-    return { mode: "flick", need: list.length, want: (k, done) => k === turns[done.length], limit: i => wait(i) + pace(i),
+    const turns = list.map(x => x[1]);
+    return { mode: "flick", need: list.length, want: (k, done) => k === turns[done.length],
       draw: (done, lang) => [...sides(names[lang], 130), ...list.slice(0, done.length + 1).map(([t, side], i) => {
-        const s = side === "L" ? -1 : 1, text = wide ? t[lang] : t; if (i === done.length) return { ...(wide ? card("f" + i, 0, -170, 440, 62, text, "key", undefined, 23) : card("f" + i, 0, -170, 58, 58, text, "key")), fall: { dy: 210, ms: pace(i), wait: wait(i) } };
+        const s = side === "L" ? -1 : 1, text = wide ? t[lang] : t; if (i === done.length) return { ...(wide ? card("f" + i, 0, -170, 440, 62, text, "key", undefined, 23) : card("f" + i, 0, -170, 58, 58, text, "key")), fall: { dy: 210, ms: 2600, wait: i ? 0 : 1200 } };
         const j = list.slice(0, i).filter(x => x[1] === side).length; return wide && done.length === list.length ? label("f" + i, s * 150, 72 - j * 34, text, "", 16) : wide ? card("f" + i, s * 150, 130, 440, 62, text, "gone", undefined, 23) : card("f" + i, s * (92 + j % 4 * 52), 62 - Math.floor(j / 4) * 52, 46, 46, text, "set", undefined, 20);
       })] };
   };
@@ -374,8 +374,10 @@ const Dsa = (() => {
 
   const GROUPS = { tap: Object.keys(KINDS), flick: Object.keys(FLICK), watch: Object.keys(WATCH), wire: Object.keys(WIRE) }; Object.assign(KINDS, FLICK, WATCH, WIRE);
   const make = kind => ({ kind, ...KINDS[kind]() });
-  const bags = {}, draws = name => { if (!bags[name]?.length) bags[name] = shuffle(GROUPS[name]); return bags[name].pop(); }; // hết dạng mới xáo lại từ đầu
-  const deal = () => { const beat = ["tap", "flick", "tap", "watch", "wire"], from = int(0, 4); return range(10).map(i => make(draws(beat[(i + from) % 5]))); }; // mười câu, không có hai câu liền nhau cùng thao tác
+  const deal = () => { // cả môn, mỗi kiểu một câu: cứ một hai câu bấm lại tới một câu gạt, bắt lỗi hoặc nối dây
+    const [taps, ...rest] = ["tap", ...shuffle(["flick", "watch", "wire"])].map(g => shuffle(GROUPS[g])), others = range(Math.max(...rest.map(g => g.length))).flatMap(i => rest.flatMap(g => g[i] ?? [])), twice = shuffle(range(others.length)).slice(0, taps.length - others.length);
+    return others.flatMap((k, i) => [...taps.splice(0, twice.includes(i) ? 2 : 1), k]).map(make);
+  };
   const keysOf = (task, done) => task.keys ?? task.draw(done, 0).map(s => s.k).filter(k => k !== undefined);
   function solve(task) { // tự giải bằng chính luật của câu, dùng để hiện lời giải và để kiểm tra
     if (task.mode === "watch") { task.step = task.bug; task.still = true; }

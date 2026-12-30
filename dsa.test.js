@@ -97,5 +97,5 @@ for (const kind in Dsa.KINDS) {
     assert(Dsa.keysOf(t, []).filter(k => t.want(k, [])).length < Dsa.keysOf(t, []).length || t.mode === "watch", kind + ": bấm đâu cũng đúng"); assert(page.includes(`["${t.about[0]}", "${t.about[1]}", `), kind + ": không có trong thư viện");
   }
 }
-for (let i = 0; i < 200; i++) { const m = Dsa.deal().map(t => t.mode ?? "tap"); assert.equal(m.length, 10); assert.equal(new Set(m).size, 4); assert(m.every((x, j) => !j || x !== m[j - 1]), "hai câu liền nhau cùng thao tác"); }
+for (let i = 0; i < 200; i++) { const d = Dsa.deal(), m = d.map(t => t.mode ?? "tap"); assert.deepEqual(d.map(t => t.kind).sort(), Object.keys(Dsa.KINDS).sort()); assert(m.every((x, j) => x === "tap" ? j < 2 || m[j - 1] !== "tap" || m[j - 2] !== "tap" : m[j - 1] === "tap"), "một thao tác lặp quá nhiều câu liền: " + m); }
 console.log(`Đúng hết: ${Object.keys(Dsa.KINDS).length} kiểu, mỗi kiểu 400 câu.`);

@@ -14,25 +14,25 @@
   <img src="docs/choi-thu.webp" alt="Đang chơi: RAM, card đồ họa, ALU và cache lần lượt sáng lên rồi được gõ đúng tên" width="880">
 </p>
 
-Mỗi lượt 60 đến 90 giây, và mỗi môn chơi theo cách hợp với nó:
+Tự ôn không tính giờ: làm hết cả môn, hoặc bấm Kết thúc lúc nào cũng được để xem kết quả. Mỗi môn chơi theo cách hợp với nó:
 
 - **Hệ thống máy tính, mạng máy tính:** một bộ phận 3D sáng lên, bạn gõ tên nó. Có dấu hay không dấu đều được.
-- **Cấu trúc dữ liệu và giải thuật:** bốn cách chơi xen kẽ trong một lượt. Làm sai thì đồng hồ dừng để bạn đọc vì sao.
+- **Cấu trúc dữ liệu và giải thuật:** bốn cách chơi xen kẽ nhau. Làm sai thì có ngay lời giải để bạn đọc vì sao.
   - *Bấm:* chạy thay cho máy từng bước, như chèn nút vào cây hay đi BFS.
-  - *Gạt:* từng số rơi xuống, gạt sang trái hoặc phải chốt trước khi lỡ.
+  - *Gạt:* từng số rơi xuống, gạt sang trái hoặc phải chốt.
   - *Bắt lỗi:* máy tự chạy thuật toán và sai đúng một bước, bấm Dừng khi thấy.
   - *Nối dây:* kéo con trỏ để chèn, xóa, đảo danh sách hoặc xoay cây AVL.
 
   Có 41 kiểu thử thách, số liệu sinh ngẫu nhiên nên lượt nào cũng khác.
 
-Cuối lượt, bạn xem lại đúng những câu chưa làm được kèm lời giải.
+Cuối cùng, bạn xem lại đúng những câu chưa làm được kèm lời giải. Ở môn hệ thống và môn mạng, lần sau vào lại thì phần chưa từng đúng được hỏi trước.
 
 ## Ba môn, 310 phần
 
 <table>
   <tr>
     <td width="33%"><img src="docs/mon-he-thong.jpg" alt="Mô hình 3D dàn máy tính"></td>
-    <td width="33%"><img src="docs/mon-dsa.jpg" alt="Đang chơi môn cấu trúc dữ liệu: bấm các nút theo thứ tự duyệt cây"></td>
+    <td width="33%"><img src="docs/mon-dsa.jpg" alt="Đang chơi môn cấu trúc dữ liệu: máy chạy BFS, thấy bước sai thì bấm Dừng"></td>
     <td width="33%"><img src="docs/mon-mang.jpg" alt="Mô hình 3D mạng nội bộ nối ra Internet"></td>
   </tr>
   <tr>
@@ -77,7 +77,7 @@ Muốn thêm một kiểu thử thách thuật toán, mở `dsa.js` và viết t
 
 ## Sắp tới
 
-- [ ] Đấu 1v1: hai người cùng thấy một bộ phận, ai gọi tên trước thì được điểm.
+- [ ] Đấu 1v1 có tính giờ: hai người cùng thấy một bộ phận, ai gọi tên trước thì được điểm.
 
 ## In English
 
