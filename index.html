@@ -18,7 +18,7 @@
 <style>
 :root {
   --night: #050c16; --deep: #071321; --film: #a9d8ff; --text: #eaf5ff; --soft: #a5bfd5; --gold: #ffcb47; --mint: #6df2b8; --coral: #ff8474; --line: color-mix(in srgb, var(--film) 20%, transparent);
-  --display: "Mona Sans", "Be Vietnam Pro", sans-serif; --edge: clamp(20px, 4.4vw, 76px); --bar: 76px;
+  --display: "Mona Sans", "Be Vietnam Pro", sans-serif; --edge: clamp(20px, 4.4vw, 76px); --bar: 76px; --r: 8px; --out: cubic-bezier(.16, 1, .3, 1);
 }
 /* mỗi môn một màu nền, riêng màu vàng luôn dành cho phần đang sáng */
 [data-world=dsa] { --night: #03100f; --deep: #061b1a; --film: #93ead3; --soft: #a3cbc2; }
@@ -34,11 +34,13 @@ button, input { font: inherit; color: inherit; } button { background: none; bord
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; padding: 0; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.026em; word-spacing: .07em; text-wrap: balance; }
+::selection { background: #ffcb4759; }
 h1 { font-size: clamp(46px, 7.4vw, 138px); line-height: 1.06; }
 p { text-wrap: pretty; }
 h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
-.play { display: inline-block; background: var(--gold); color: #2a1c00; font-weight: 600; font-size: 18px; padding: 15px 32px; border-radius: 4px; transition: background .2s; }
+.play { display: inline-block; text-align: center; background: var(--gold); color: #2a1c00; font-weight: 600; font-size: 18px; padding: 15px 32px; border-radius: var(--r); transition: background .16s, transform .16s var(--out); }
+.play:active, .sheet .acts button:active { transform: scale(.97); } .dock .play:active { transform: none; background: #f2b92c; }
 .play:hover { background: #ffdc85; }
 .link { color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--film) 47%, transparent); text-underline-offset: 6px; padding: 10px 0; transition: text-decoration-color .2s; }
 .link:hover { text-decoration-color: var(--gold); }
@@ -48,15 +50,17 @@ h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
 #leader { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; fill: none; stroke: var(--gold); stroke-width: 1.5; transition: opacity .25s; }
 
 /* Thanh trên cùng */
-.top { position: fixed; z-index: 5; inset: 0 0 auto; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; gap: 34px; transition: background .3s; background: linear-gradient(color-mix(in srgb, var(--night) 78%, transparent), transparent); }
+.top { position: fixed; z-index: 5; inset: 0 0 auto; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; gap: 34px; transition: background .3s, transform .45s var(--out), opacity .3s, visibility .3s; background: linear-gradient(color-mix(in srgb, var(--night) 78%, transparent), transparent); }
 .top.solid { background: color-mix(in srgb, var(--night) 82%, transparent); backdrop-filter: blur(14px); }
+body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translateY(-100%); }
 .brand { display: flex; align-items: center; gap: 12px; font: 600 21px/1 var(--display); letter-spacing: -.02em; margin-right: auto; }
 .mark { width: 25px; height: 25px; }
 .top nav { display: flex; gap: 30px; }
-.top nav a { color: var(--soft); padding: 10px 0; border-bottom: 2px solid transparent; transition: color .2s; }
-.top nav a:hover { color: var(--text); } .top nav a[aria-current] { color: var(--text); border-color: var(--gold); }
+.top nav a { position: relative; color: var(--soft); padding: 10px 0; transition: color .16s; }
+.top nav a::after { content: ""; position: absolute; inset: auto 0 2px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--out); } .top nav a[aria-current]::after { transform: none; }
+.top nav a:hover { color: var(--text); } .top nav a[aria-current] { color: var(--text); }
 .langs { display: flex; }
-.langs button { color: var(--soft); font-size: 14px; font-weight: 500; line-height: 1; padding: 9px 11px; border-radius: 4px; }
+.langs button { color: var(--soft); font-size: 14px; font-weight: 500; line-height: 1; padding: 9px 11px; border-radius: var(--r); transition: background .16s, color .16s; }
 .langs button[aria-pressed=true] { background: color-mix(in srgb, var(--film) 15%, transparent); color: var(--text); }
 
 /* Trang chủ: ô .stage là chỗ dành cho mô hình 3D, phần JS tự canh mô hình vừa khít ô đó */
@@ -88,14 +92,16 @@ h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
 .steps li.on::before { color: var(--gold); } .steps li.on::after { transform: none; }
 .steps b { font-weight: 600; font-size: 20px; } .steps p { font-size: 16px; margin-top: 4px; }
 
-.subject header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 40px; align-items: end; }
-.subject h2 { font-size: clamp(34px, 5.6vw, 96px); line-height: 1.1; } .subject header p { max-width: 34ch; padding-bottom: 1.2vh; }
-.subject .stage { margin: -4vh 0 -1vh; }
-#sys header { grid-template-columns: 1fr; } #sys .stage { margin: -20vh 0 -3vh 36%; } /* dàn máy cao nên lấn lên cạnh tiêu đề */
-.subject footer { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
-.chapters { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 0 28px; } #dsa { --cols: 3; } #net { --cols: 5; }
-.chapters button { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 11px 0; font-size: 16px; line-height: 1.4; border-top: 1px solid var(--line); transition: border-color .2s; }
-.chapters button:hover { border-color: var(--gold); } .chapters span { color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; margin-left: auto; }
+.subject { grid-template: 1fr auto auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 0 4vw; }
+.subject header { grid-area: 2 / 1; } .subject footer { grid-area: 3 / 1; } .subject .stage { grid-area: 1 / 2 / -1; }
+#dsa { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } #dsa header { grid-area: 2 / 2; } #dsa footer { grid-area: 3 / 2; } #dsa .stage { grid-area: 1 / 1 / -1; }
+.subject h2 { font-size: clamp(34px, 4.3vw, 72px); line-height: 1.12; } .subject header p { margin-top: 16px; }
+.subject .play { margin-top: 30px; }
+.chapters { margin-top: 26px; border-bottom: 1px solid var(--line); }
+.chapters button { position: relative; display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 10px 0; line-height: 1.4; border-top: 1px solid var(--line); transition: color .16s; }
+.chapters button::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--out); }
+.chapters button:is(:hover, :focus-visible) { color: var(--gold); } .chapters button:is(:hover, :focus-visible)::before { transform: none; }
+.chapters span { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; margin-left: auto; }
 
 .wall { grid-template: auto auto 1fr / minmax(0, 1.55fr) minmax(0, 1fr); gap: 0 3vw; align-content: center; }
 .wall .stage { grid-area: 1 / 2 / -1; } .wall p { margin-top: 18px; } .wall .acts { margin-top: 34px; }
@@ -108,17 +114,21 @@ h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
 .duel .side { align-self: center; } .duel .side > span:first-child { display: block; font: 600 24px/1.3 var(--display); margin-bottom: 22px; }
 .duel .foot p { margin: 0 auto; } .soon { display: inline-block; color: var(--gold); font-weight: 600; margin-top: 12px; }
 
-.end { position: relative; background: var(--night); border-top: 1px solid var(--line); padding: 64px var(--edge) 48px; display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 40px 6vw; align-items: start; pointer-events: auto; transition: background .6s; }
-.end .brand { font-size: 44px; gap: 18px; } .end .mark { width: 48px; height: 48px; }
-.end p { color: var(--soft); max-width: 46ch; font-size: 16px; } .end p + p { margin-top: 14px; }
-.end nav { display: grid; align-content: start; gap: 4px; } .end nav a { padding: 4px 0; color: var(--soft); } .end nav a:hover { color: var(--text); }
+.end { position: relative; background: var(--night); border-top: 1px solid var(--line); padding: 72px var(--edge) 0; overflow: hidden; pointer-events: auto; transition: background .6s; }
+.end .cols { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 40px 7vw; align-items: start; }
+.end p { color: var(--soft); max-width: 52ch; font-size: 16px; } .end p + p { margin-top: 14px; }
+.end nav { display: grid; align-content: start; gap: 4px; } .end nav a { padding: 4px 0; color: var(--soft); transition: color .16s; } .end nav a:hover { color: var(--text); }
+/* Tên trang cỡ lớn: nửa đặc nửa X-quang như logo, đường soi chạy theo con trỏ */
+.word-mark { --x: 50%; position: relative; margin: 3vh 0 -.17em; font: 600 clamp(110px, 31vw, 620px)/1.12 var(--display); letter-spacing: -.045em; text-align: center; white-space: nowrap; user-select: none; }
+.word-mark span { display: block; color: var(--night); -webkit-text-stroke: 3px color-mix(in srgb, var(--film) 50%, var(--night)); paint-order: stroke fill; transition: color .6s; }
+.word-mark span + span { position: absolute; inset: 0; color: var(--gold); -webkit-text-stroke: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); transition: clip-path .5s var(--out); }
 
 /* Đang chơi */
-.hud { position: fixed; z-index: 3; inset: 22px var(--edge) auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; pointer-events: none; }
+.hud { position: fixed; z-index: 3; inset: 0 0 auto; padding: 22px var(--edge) 56px; background: linear-gradient(color-mix(in srgb, var(--night) 80%, transparent) 30%, transparent); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; pointer-events: none; }
 .hud b { font-weight: 600; display: block; } .hud span { color: var(--soft); font-size: 16px; }
 .hud button { pointer-events: auto; justify-self: end; color: var(--soft); padding: 8px 0; } .hud button:hover { color: var(--text); }
 .clock { text-align: center; } #time { font: 600 46px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--text); }
-#track { display: flex; gap: 5px; margin-top: 14px; } #track i { width: 18px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--film) 20%, transparent); }
+#track { display: flex; gap: 5px; margin-top: 14px; } #track i { transition: background .25s; width: 18px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--film) 20%, transparent); }
 #track .ok { background: var(--mint); } #track .no { background: var(--coral); } #track .now { background: var(--gold); }
 .late #time { color: var(--coral); }
 #fuse { position: fixed; z-index: 4; inset: 0 0 auto; height: 4px; background: var(--gold); transform-origin: left; transition: transform 1s linear; } .late #fuse { background: var(--coral); }
@@ -133,6 +143,7 @@ h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
 .slot.hint { color: color-mix(in srgb, var(--film) 53%, transparent); } .slot.now { border-color: var(--gold); }
 .slot.bad { color: var(--coral); border-color: var(--coral); }
 .slot.right { color: var(--mint); border-color: var(--mint); } .slot.skip { color: var(--coral); border-color: var(--coral); }
+.slot.new { animation: key .18s var(--out); } .slot.right { animation: lock .34s var(--out) calc(var(--i) * 20ms) backwards; }
 .callout .slot, .duel .slot { width: 24px; height: 40px; font-size: 25px; line-height: 36px; }
 .tip { color: var(--soft); font-size: 15px; margin-top: 8px; }
 .tip button { color: var(--text); text-decoration: underline; text-underline-offset: 4px; padding: 6px; }
@@ -150,13 +161,13 @@ h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
 .shelf { position: absolute; inset: 0 auto 0 0; width: 420px; padding: calc(var(--bar) + 14px) 0 0 var(--edge); background: color-mix(in srgb, var(--deep) 85%, transparent); border-right: 1px solid var(--line); display: flex; flex-direction: column; pointer-events: auto; }
 .shelf > :not(#list) { margin-right: 24px; }
 .shelf h1 { font-size: 30px; }
-#search { width: calc(100% - 24px); margin: 16px 24px 12px 0; background: color-mix(in srgb, var(--film) 8%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; font-size: 16px; } #search::placeholder { color: var(--soft); }
+#search { width: calc(100% - 24px); margin: 16px 24px 12px 0; background: color-mix(in srgb, var(--film) 8%, transparent); border: 1px solid var(--line); border-radius: var(--r); padding: 11px 16px; font-size: 16px; } #search::placeholder { color: var(--soft); }
 .tabs { display: grid; gap: 0; }
 .tabs button { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; color: var(--soft); font-size: 16px; }
 .tabs button[aria-pressed=true] { color: var(--gold); font-weight: 600; } .tabs button:hover { color: var(--text); } .tabs span { font-weight: 400; font-variant-numeric: tabular-nums; }
 #list { flex: 1; overflow-y: auto; margin: 12px 0 0 -12px; padding: 0 16px 40px 12px; border-top: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--film) 34%, var(--night)) transparent; }
 #list h2 { font: 600 15px/1.4 "Be Vietnam Pro", sans-serif; letter-spacing: 0; color: var(--soft); padding: 22px 0 6px; }
-#list button { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 8px 28px 8px 12px; margin-left: -12px; border-radius: 10px; font-size: 17px; width: calc(100% + 12px); }
+#list button { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 8px 28px 8px 12px; margin-left: -12px; border-radius: var(--r); transition: background .16s, color .16s; font-size: 17px; width: calc(100% + 12px); }
 #list button span { color: var(--soft); font-size: 14px; } #list button:hover { background: color-mix(in srgb, var(--film) 8%, transparent); }
 #list button[aria-current] { background: #ffcb4726; color: var(--gold); }
 #list button.known::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); position: absolute; right: 12px; top: calc(50% - 4px); }
@@ -164,34 +175,46 @@ h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
 #none { color: var(--soft); padding-top: 24px; }
 .sheet { position: absolute; left: 420px; right: 0; bottom: 0; padding: 90px var(--edge) 36px 48px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 90%, transparent) 45%); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 40px; }
 .sheet h2 { font-size: clamp(26px, 2.7vw, 42px); } .sheet h2 + p { color: var(--film); font-size: 18px; } #note { max-width: 62ch; margin-top: 10px; }
-.sheet .acts { pointer-events: auto; gap: 10px; } .sheet .acts button { border: 1px solid var(--line); background: color-mix(in srgb, var(--deep) 55%, transparent); border-radius: 12px; padding: 11px 18px; } .sheet .acts button:hover { border-color: var(--gold); }
+.sheet .acts { pointer-events: auto; gap: 10px; } .sheet .acts button { border: 1px solid var(--line); background: color-mix(in srgb, var(--deep) 55%, transparent); border-radius: var(--r); padding: 11px 18px; transition: border-color .16s, transform .16s var(--out); } .sheet .acts button:hover { border-color: var(--gold); }
 #back { display: none; }
+
+/* Vào trang: mỗi mảng giao diện đi vào từ đúng cạnh của nó, còn mô hình 3D thì liền mạch */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } } @keyframes drop { from { opacity: 0; transform: translateY(-20px); } } @keyframes slide { from { opacity: 0; transform: translateX(-36px); } }
+@keyframes fade { from { opacity: 0; } } @keyframes key { from { opacity: .3; transform: translateY(7px); } } @keyframes lock { from { color: var(--text); border-color: var(--gold); transform: translateY(-7px); } }
+#home { animation: fade .45s; } .hero .text > * { animation: rise .9s var(--out) backwards; } .hero .lead { animation-delay: .09s; } .dock { animation: rise .9s var(--out) .18s backwards; }
+.shelf { animation: slide .6s var(--out) backwards; } .sheet { animation: rise .6s var(--out) .08s backwards; }
+.hud { animation: drop .55s var(--out) backwards; } .answer { animation: rise .55s var(--out) .05s backwards; }
+#result > * { animation: slide .6s var(--out) backwards; } #result > :nth-child(2) { animation-delay: .05s; } #result > :nth-child(3) { animation-delay: .1s; } #result > :nth-child(4) { animation-delay: .15s; }
+
+/* Màn chờ trong lúc dựng mô hình */
+#boot { position: fixed; z-index: 8; inset: 0; display: grid; place-items: center; background: #050c16; transition: opacity .7s, visibility .7s; } #boot.gone { opacity: 0; visibility: hidden; }
+#boot svg { width: 64px; height: 64px; animation: breathe 1.5s ease-in-out infinite alternate; } @keyframes breathe { from { opacity: .35; } to { opacity: 1; } }
 
 #noGl { position: fixed; z-index: 9; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; background: var(--night); }
 @media (max-width: 1100px) { .top nav { gap: 20px; } .top { gap: 22px; } .topics label { padding: 20px 16px; } .topics b { font-size: 16px; } }
-@media (max-width: 1100px) and (orientation: portrait) { #sys .stage { margin: 0; } .subject footer { grid-template-columns: 1fr; } .subject .play { justify-self: start; } }
+@media (max-width: 1100px) and (orientation: portrait) { #home .subject { grid-template: auto minmax(38svh, 1fr) auto / minmax(0, 1fr); } #home .subject > * { grid-area: auto; } .chapters { column-count: 2; column-gap: 32px; border: 0; } .chapters li { break-inside: avoid; } .sheet { grid-template-columns: 1fr; padding-left: 32px; } }
 @media (max-width: 760px) {
   :root { --bar: 60px; } body { font-size: 16px; }
   .top { gap: 16px; } .top nav { gap: 0; } .top nav a:not([href="#library"]) { display: none; } .brand { font-size: 19px; gap: 9px; } .mark { width: 22px; height: 22px; }
   .langs button { padding: 7px 9px; font-size: 13px; }
-  .scene { padding: calc(var(--bar) + 16px) var(--edge) 48px; grid-template: none / minmax(0, 1fr); align-content: start; } .scene .stage { flex: none; height: 40svh; min-height: 0; } #sys .stage, .subject .stage { margin: 0; }
+  .scene { padding: calc(var(--bar) + 16px) var(--edge) 48px; grid-template: none / minmax(0, 1fr); align-content: start; } .scene .stage { flex: none; height: 40svh; min-height: 0; } #home .subject { grid-template: none / minmax(0, 1fr); }
   .hero { padding-bottom: 0; grid-template-rows: auto 1fr auto; } .hero .lead { font-size: 17px; margin-top: 14px; } .hero .stage { flex: 1; height: auto; min-height: 26svh; }
   .hero .slots { justify-content: center; padding: 0; } .callout { min-height: 62px; padding: 10px 0; } .callout .slot, .duel .slot { width: 19px; height: 31px; font-size: 20px; line-height: 28px; }
   .dock { grid-template-columns: 1fr; } .topics { grid-template-columns: 1fr; } .topics label, .topics label:first-child { padding: 12px var(--edge); border: 0; border-bottom: 1px solid var(--line); flex-direction: row; justify-content: space-between; align-items: baseline; gap: 14px; }
   .topics label::before { inset: 0 auto 0 0; width: 4px; height: auto; transform: scaleY(0); } .dock .play { padding: 18px; text-align: center; }
   .steps { grid-template-columns: 1fr; gap: 22px; } .how .callout { padding: 0 0 28px; }
-  .subject header, .subject footer { grid-template-columns: 1fr; } .chapters { grid-template-columns: 1fr 1fr; gap: 0 18px; } .chapters button { font-size: 15px; } .subject .play, .wall .play { width: 100%; text-align: center; }
+  .chapters { column-count: 1; } .subject .play, .wall .play { width: 100%; text-align: center; }
   .wall .stage { grid-area: auto; order: 1; } .wall .names { order: 2; } .wall .acts { order: 3; } .names { gap: 0 .7em; }
   .duel { grid-template-columns: 1fr 1fr; } .duel .stage { grid-column: 1 / -1; order: 1; } .duel .side { order: 2; } .duel .foot { order: 3; margin-top: 28px; } .duel h2 { order: 0; }
-  .end { grid-template-columns: 1fr; padding-top: 44px; }
-  .hud { inset: 14px 18px auto; } #time { font-size: 34px; } #track { gap: 3px; } #track i { width: 9px; } .hud span, .hud b { font-size: 14px; } #subject { display: none; }
+  .end { padding-top: 44px; } .end .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hud { padding: 14px 18px 44px; } #time { font-size: 34px; } #track { gap: 3px; } #track i { width: 9px; } .hud span, .hud b { font-size: 14px; } #subject { display: none; }
   .answer { padding-bottom: 16px; } .answer .slot { width: 21px; height: 38px; font-size: 23px; line-height: 34px; } .answer .slot.fixed { width: auto; } .word { gap: 4px; } .slots { gap: 8px 18px; }
   #result { inset: auto 0 0; width: auto; max-height: 68%; padding: 70px var(--edge) 22px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 95%, transparent) 60px); } #result .play { flex: 1; text-align: center; }
   .shelf { width: 100%; border: 0; padding-left: var(--edge); background: var(--deep); } .sheet { left: 0; padding: 70px var(--edge) 22px; grid-template-columns: 1fr; } .sheet .acts button { flex: 1; text-align: center; }
   #library.open .shelf { display: none; } #library:not(.open) .sheet { display: none; } #back { display: block; }
 }
-@media (max-height: 760px) and (min-width: 761px) { h1 { font-size: clamp(44px, 6.4vw, 96px); } .subject h2 { font-size: clamp(34px, 4.6vw, 68px); } .names { font-size: clamp(20px, 2.3vw, 32px); } .chapters button { padding: 7px 0; } .topics label { padding-block: 16px; } .callout { min-height: 72px; padding-top: 12px; } }
-@media (prefers-reduced-motion: reduce) { *, ::before { transition: none !important; } }
+@media (max-height: 800px) and (min-width: 761px) { .wall .acts { margin-top: 22px; } .wall p { margin-top: 12px; } h1 { font-size: clamp(44px, 6.4vw, 96px); } .subject h2 { font-size: clamp(30px, 3.7vw, 56px); } .subject .play { margin-top: 20px; } .chapters { margin-top: 16px; } .names { font-size: clamp(20px, 2.3vw, 32px); } .chapters button { padding: 6px 0; font-size: 16px; } .topics label { padding-block: 16px; } .callout { min-height: 72px; padding-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
 </style>
 <script type="importmap">{"imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -200,6 +223,7 @@ h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
 </head>
 <body data-view="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 32 32"><path d="M2 4h14v24h-6V12H2z" fill="var(--gold)"/><path d="M16 4h14v8h-8v16h-6z" fill="var(--film)" opacity=".22"/><path d="M16 5h13v6h-8v16h-5" fill="none" stroke="var(--film)" stroke-width="2"/></symbol></svg>
+<div id="boot" aria-hidden="true"><svg><use href="#logo"/></svg></div>
 <svg id="leader" aria-hidden="true"><path/><circle r="5"/></svg>
 
 <header class="top" id="top">
@@ -264,9 +288,12 @@ h2 { font-size: clamp(30px, 4vw, 68px); line-height: 1.14; }
   </section>
 
   <footer class="end">
-    <span class="brand"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>Thấu</span>
-    <div><p data-t="about"></p><p data-t="differ"></p></div>
-    <nav><a href="#top" data-t="toTop"></a><a href="#how" data-t="how"></a><a href="#library" data-t="library"></a><a href="#duel" data-t="duel"></a><a href="https://github.com/hinastique07/thau-quiz" data-t="code"></a></nav>
+    <div class="cols">
+      <div><p data-t="about"></p><p data-t="differ"></p></div>
+      <nav><a href="#top" data-t="toTop"></a><a href="#how" data-t="how"></a><a href="#library" data-t="library"></a><a href="#duel" data-t="duel"></a><a href="https://github.com/hinastique07/thau-quiz" data-t="code"></a></nav>
+      <button class="play" data-play data-t="play"></button>
+    </div>
+    <div class="word-mark" id="word" aria-hidden="true"><span>Thấu</span><span>Thấu</span></div>
   </footer>
 </main>
 
@@ -369,11 +396,11 @@ const ghost = xray(1), faint = xray(.3);
 function real(o) {
   const m = new THREE.MeshPhysicalMaterial(o);
   m.onBeforeCompile = s => {
-    s.uniforms.scan = fx.scan; s.uniforms.accent = fx.accent;
+    s.uniforms.scan = fx.scan; s.uniforms.accent = fx.accent; s.uniforms.fade = fx.fade;
     s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 vAt;\nvoid main() {")
       .replace("#include <project_vertex>", "#include <project_vertex>\nvAt = (modelMatrix * vec4(transformed, 1.)).xyz;");
-    s.fragmentShader = s.fragmentShader.replace("void main() {", "uniform float scan; uniform vec3 accent; varying vec3 vAt;\nvoid main() {\nif (vAt.y > scan) discard;")
-      .replace("#include <opaque_fragment>", "float edge = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.);\noutgoingLight += accent * (edge * .35 + 5. * smoothstep(.3, 0., scan - vAt.y));\n#include <opaque_fragment>");
+    s.fragmentShader = s.fragmentShader.replace("void main() {", "uniform float scan, fade; uniform vec3 accent; varying vec3 vAt;\nvoid main() {\nfloat bit = fract(sin(dot(floor(vAt * 6.), vec3(12.99, 78.23, 37.72))) * 43758.5); if (vAt.y > scan || bit >= fade) discard;")
+      .replace("#include <opaque_fragment>", "float edge = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.);\noutgoingLight += accent * (edge * .35 + 5. * smoothstep(.3, 0., scan - vAt.y) + .7 * step(fade - .1, bit) * step(fade, .999));\n#include <opaque_fragment>");
   };
   return m;
 }
@@ -2153,20 +2180,26 @@ function modelOf(k) { // dựng mô hình khi cần tới lần đầu, để tr
   m.ball = new THREE.Box3().setFromObject(m.g).getBoundingSphere(new THREE.Sphere());
   const size = new THREE.Box3().setFromObject(m.g).getSize(V(0, 0, 0)); m.size = size; m.mid = new THREE.Box3().setFromObject(m.g).getCenter(V(0, 0, 0)); if (!m.near && size.z < Math.max(size.x, size.y) * .4) m.flat = size; // hình dẹt thì canh vừa màn hình theo rộng và cao
   if (k === "pc") { m.flat = null; m.near = 1.3; m.ball.center.y = -.9; m.p.rom.near = .8; m.p.ssd.near = 1; } // ngắm vào bo mạch thay vì tâm cả khối, vì bộ nguồn kéo tâm xuống thấp
-  return m;
+  m.g.visible = false; return m;
+}
+const tiny = new THREE.WebGLRenderTarget(4, 4), eye = new THREE.PerspectiveCamera(70, 1, .1, 200); eye.position.z = 45;
+function warm(k) { // dựng sẵn và vẽ thử vào một khung 4x4 không ai thấy, để lúc cần thì hiện ngay chứ không khựng
+  if (M[k]) return; const m = modelOf(k), all = m.units.flatMap(u => u.meshes), wearing = on => all.forEach(x => { x.material = on ? x.userData.real : x.userData.xray; });
+  m.g.visible = true; renderer.setRenderTarget(tiny); renderer.render(scene, eye); wearing(true); renderer.render(scene, eye); renderer.setRenderTarget(null); wearing(false); m.g.visible = false;
 }
 
 /* ---------- Chiếu sáng một bộ phận ---------- */
 let view = "home", spot = "top"; // đang ở trang nào, và đang cuộn tới phần nào của trang chủ
 let cur, lit = [], part, fly, seen, // seen: thứ đang được soi, để canh lại khi khung hình đổi bề ngang
-    shift = { x: 0, y: 0 };
+    shift = { x: 0, y: 0 }, at = { view, spot }, // at: khung mà mô hình đang nằm, đổi sau view/spot một nhịp để mô hình cũ kịp tan tại chỗ
+    reveal = 0, leaving = false, swapping, snap = true, glide = 0;
 const aim = V(0, 0, 0), SIDE = 420, isPhone = () => innerWidth <= 760; // aim: điểm mà đường chỉ dẫn trỏ vào; SIDE: bề ngang cột danh sách trong thư viện
 const ZERO = V(0, 0, 0), area = (left, top, width, height) => ({ left, top, width, height });
 function stage() { // khung chữ nhật trên màn hình dành cho mô hình
   const w = innerWidth, h = innerHeight, phone = isPhone();
-  if (view === "home") return document.querySelector(`[data-scene=${spot}] .stage`).getBoundingClientRect();
-  if (view === "library") return phone ? area(0, 60, w, h * .44) : area(SIDE, h * .1, w - SIDE, h * .62);
-  if (view === "result") return phone ? area(0, 56, w, h * .28) : area(w * .5, 80, w * .46, h - 140);
+  if (at.view === "home") return document.querySelector(`[data-scene=${at.spot}] .stage`).getBoundingClientRect();
+  if (at.view === "library") return phone ? area(0, 60, w, h * .44) : area(SIDE, h * .1, w - SIDE, h * .62);
+  if (at.view === "result") return phone ? area(0, 56, w, h * .28) : area(w * .5, 80, w * .46, h - 140);
   return area(0, h * .1, w, h * .64);
 }
 let world = "sys", sway = 0;
@@ -2180,15 +2213,21 @@ function reach(m, box, dir) { // khoảng cách gần nhất mà cả khối v�
     const d = dir.clone().applyAxisAngle(V(0, 1, 0), yaw), x = V(0, 1, 0).cross(d).normalize(), y = d.clone().cross(x);
     for (let i = 0; i < 8; i++) { c.set(i & 1 ? all.max.x : all.min.x, i & 2 ? all.max.y : all.min.y, i & 4 ? all.max.z : all.min.z).sub(m.mid); far = Math.max(far, c.dot(d) + Math.max(Math.abs(c.dot(x)) * kx, Math.abs(c.dot(y)) * ky)); }
   }
-  return far * 1.04;
+  return far * (at.view === "home" && at.spot === "top" ? .9 : 1.04); // đầu trang để mô hình lớn hơn một chút
 }
-function tone(c) { fx.accent.value.set(c); MAT.glow.emissive.set(c); MAT.body.color.set(c === GOLD ? "#ffcf73" : c); }
-const GOLD = "#ffc258", RED = "#ff5a45";
+function tone(c, light = c) { fx.accent.value.set(light); MAT.glow.emissive.set(light); MAT.body.color.set(c === GOLD ? "#ffcf73" : c); }
+const GOLD = "#ffc258", RED = "#ff5a45", STEEL = "#cdd8e6";
 function wear(on) { for (const m of lit) { m.material = on ? m.userData.real : m.userData.xray; m.castShadow = on; } }
-function focus(q, whole) { // whole: cho cả mô hình hiện thật
-  seen = [q, whole]; sway = 0; paint(q); wear(false); tone(GOLD);
+function focus(q, whole) { // whole: cho cả mô hình hiện thật. Đổi mô hình thì cái cũ tan đi trước, cái mới mới ráp vào
+  seen = [q, whole]; clearTimeout(swapping); paint(q);
+  if (calm || !cur || cur === modelOf(q[0]) || fx.fade.value < .06) return put(q, whole);
+  part = null; leaving = true; swapping = setTimeout(put, 150, q, whole);
+}
+function put(q, whole) {
+  sway = 0; leaving = false; wear(false); tone(whole ? STEEL : GOLD, whole ? WORLD[world][2] : GOLD); // cả khối hiện thật thì mang màu thép, màu vàng chỉ dành cho phần cần gọi tên
+  if (at.view !== view) { glide = .9; dust.material.opacity = 0; } at = { view, spot };
   const m = modelOf(q[0]), swap = cur !== m, phone = isPhone(), far = view === "home" || view === "result" || view === "library" && phone, aspect = camera.aspect * (view === "library" && !phone ? 1 - SIDE / innerWidth : 1);
-  if (swap) { if (cur) cur.g.visible = false; cur = m; m.g.visible = true; fx.fade.value = calm ? 1 : 0; }
+  if (swap) { if (cur) cur.g.visible = false; cur = m; m.g.visible = true; reveal = calm ? 1 : 0; snap = true; }
   part = whole ? { u: m.units.filter(u => !u.only), out: ZERO } : m.p[q[1]]; const on = [...part.u, ...(part.show ?? [])]; for (const u of m.units) if (u.only) u.g.visible = on.includes(u);
   lit = on.flatMap(u => u.meshes); wear(true);
   if (swap && !calm) for (const u of m.units) u.g.position.copy(u.box.getCenter(V(0, 0, 0)).sub(m.ball.center).multiplyScalar(.7)); // các mảnh bay từ ngoài vào ráp lại
@@ -2247,13 +2286,17 @@ renderer.setAnimationLoop(() => {
     fly.t = Math.min(1, fly.t + dt / (calm ? .001 : .9)); const e = 1 - (1 - fly.t) ** 4;
     camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.a0, fly.a1, e); if (fly.t === 1) fly = null;
   }
-  const r = stage(), sx = .5 - (r.left + r.width / 2) / w, sy = .5 - (r.top + r.height / 2) / h, k = calm || view === "home" ? 1 : 1 - Math.exp(-dt * 6); // ở trang chủ mô hình cuộn theo trang
-  shift.x += (sx - shift.x) * k; shift.y += (sy - shift.y) * k;
-  const hue = 1 - Math.exp(-dt * 3.5); blend(sky.base.value, WORLD[world][0], hue); blend(sky.halo.value, WORLD[world][1], hue); blend(fx.tint.value, WORLD[world][2], hue); motes.material.color.copy(fx.tint.value); sky.at.value.set(.5 - shift.x, .5 + shift.y); sky.aspect.value = w / h;
+  const r = stage(); glide -= dt; let away = 0; // away: khung của mô hình cách giữa màn hình bao xa
+  if (r.width) { // khung có thể đang ẩn trong lúc chuyển trang, khi đó giữ nguyên chỗ cũ
+    const k = calm || snap ? 1 : 1 - Math.exp(-dt * (glide > 0 ? 6 : 18)); snap = false; // bám theo trang cuộn nhưng trễ một chút, cho cảm giác có sức nặng
+    shift.x += (.5 - (r.left + r.width / 2) / w - shift.x) * k; shift.y += (.5 - (r.top + r.height / 2) / h - shift.y) * k;
+    if (at.view === "home") away = Math.abs(r.top + r.height / 2 - h / 2) / h;
+  }
+  const hue = 1 - Math.exp(-dt * 3.5); blend(sky.base.value, WORLD[world][0], hue); blend(sky.halo.value, WORLD[world][1], hue); blend(fx.tint.value, WORLD[world][2], hue); motes.material.color.copy(fx.tint.value); sky.at.value.x += (.5 - shift.x - sky.at.value.x) * hue; sky.at.value.y += (.5 + shift.y - sky.at.value.y) * hue; sky.aspect.value = w / h;
   controls.autoRotateSpeed = 1.5 * Math.cos((sway += dt) * .36); // đung đưa qua lại chứ không quay tròn, để hình dẹt không bao giờ quay ngang mất hút
   camera.setViewOffset(w, h, shift.x * w, shift.y * h, w, h);
   if (!calm) { spinners.forEach(s => s.rotation.z -= dt * 1.6); for (const m of movers) { m.phase = (m.phase + dt * m.speed) % 1; m.g.position.copy(m.path.getPoint(m.phase)); m.g.scale.setScalar(Math.max(.001, Math.min(1, m.phase * 12, (1 - m.phase) * 12))); } }
-  fx.fade.value = Math.min(1, fx.fade.value + dt * 1.8);
+  reveal = THREE.MathUtils.clamp(reveal + dt * (leaving ? -7 : 3), 0, 1); fx.fade.value = reveal * (1 - THREE.MathUtils.smoothstep(away, .36, .5)); // cuộn tới đâu mô hình tan tới đó
   if (fx.scan.value < 1e3) { fx.scan.value += (fx.to - fx.from) * dt / .55; if (fx.scan.value > fx.to) fx.scan.value = 1e3; }
   for (const u of cur.units) u.g.position.lerp(part?.u.includes(u) ? part.out : part?.clear?.get(u) ?? ZERO, calm ? 1 : 1 - Math.exp(-dt * 5.5));
   motes.rotation.y += calm ? 0 : dt * .012;
@@ -2305,12 +2348,15 @@ function speak(l) {
   $("topics").setAttribute("aria-label", T("topics")); $("input").setAttribute("aria-label", T("input")); $("search").placeholder = T("search"); $("search").setAttribute("aria-label", T("search"));
   $("langs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   for (const t in BANK) $(t).querySelector(".chapters").replaceChildren(...BANK[t].map(c => { // mỗi chương dẫn tới đúng chỗ trong thư viện
-    const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", c[2].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", c[2][0]); }; li.append(b); return li;
+    const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", c[2].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", c[2][0]); };
+    b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(focus, 110, c[2][0], true); }; li.append(b); return li; // rê tới chương nào, mô hình của chương đó hiện ra
   }));
   $("names").replaceChildren(...SHELF.map(q => { const b = el("button", nameOf(q)); b.onclick = () => { setTopic(topicOf(q)); $("search").value = ""; visit("#library", q, true); }; b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(() => peek(q), 90); }; return b; }));
   const same = ALL.find(q => q[0] === "collide"), n = nameOf(same).replace(SKIP, ""); slots($("mine"), nameOf(same), n.slice(0, -2)); slots($("theirs"), nameOf(same), n.slice(0, -4));
   if (view === "library") { drawList(); if (picked) describe(picked); } else if (view === "home") enter(spot); else if (view === "result") result();
 }
+for (const t in BANK) $(t).querySelector(".chapters").onpointerleave = () => { if (view === "home" && spot === t) { clearTimeout(demo); demo = setTimeout(enter, 260, t); } };
+$("word").onpointermove = e => { const r = $("word").getBoundingClientRect(); $("word").style.setProperty("--x", (e.clientX - r.left) / r.width * 100 + "%"); };
 $("langs").onclick = e => { if (e.target.dataset.lang) speak(e.target.dataset.lang); };
 
 /* ---------- Chữ và ô chữ ---------- */
@@ -2325,8 +2371,8 @@ function slots(box, name, text, state) {
     [...w].forEach((ch, k) => {
       const s = el("span", undefined, "slot"); word.append(s);
       if (!plain(ch)) { s.textContent = ch; s.classList.add("fixed"); return; }
-      if (state) { s.textContent = ch; s.classList.add(state); }
-      else if (typed[i]) { s.textContent = typed[i]; if (plain(typed[i]) !== want[i]) s.classList.add("bad"); }
+      if (state) { s.textContent = ch; s.classList.add(state); s.style.setProperty("--i", i); }
+      else if (typed[i]) { s.textContent = typed[i]; if (plain(typed[i]) !== want[i]) s.classList.add("bad"); if (i === typed.length - 1) s.classList.add("new"); }
       else { if (k === 0) { s.textContent = ch; s.classList.add("hint"); } if (i === typed.length) s.classList.add("now"); }
       i++;
     });
@@ -2335,12 +2381,12 @@ function slots(box, name, text, state) {
 }
 
 /* ---------- Đi lại giữa các trang ---------- */
-let topic = "sys", deck = [], passed = [], q, score, left, total, locked = true, timer, wait, demo, settling;
+let topic = "sys", deck = [], passed = [], q, score, left, total, locked = true, timer, wait, demo;
 const known = new Set(JSON.parse(saved("known") ?? "[]")), keyOf = q => q[0] + ":" + q[1], topicOf = q => Object.keys(TOPICS).find(t => TOPICS[t].includes(q)); // known: những phần đã gọi đúng tên
 function setTopic(t) { topic = t; document.querySelector(`[name=topic][value=${t}]`).checked = true; }
 function show(id) {
   view = id; document.body.dataset.view = id; for (const v of ["home", "library", "play", "result"]) $(v).hidden = v !== id;
-  $("top").hidden = id === "play"; controls.enableZoom = id !== "home"; renderer.domElement.style.touchAction = id === "home" ? "pan-y" : "none"; mark(); // trang chủ phải cuộn được
+  controls.enableZoom = id !== "home"; renderer.domElement.style.touchAction = id === "home" ? "pan-y" : "none"; mark(); // trang chủ phải cuộn được
 }
 function mark() { // thanh trên cùng: đang ở mục nào
   const at = view === "library" ? "#library" : view !== "home" ? "" : ["dsa", "net"].includes(spot) ? "#sys" : "#" + spot;
@@ -2348,10 +2394,17 @@ function mark() { // thanh trên cùng: đang ở mục nào
   $("top").classList.toggle("solid", view === "home" && scrollY > 40);
 }
 function visit(hash, ...args) { if (location.hash !== hash) history.pushState(null, "", hash); route(true, ...args); }
+let exit;
 function route(smooth, ...args) {
-  const id = location.hash.slice(1); if (id === "library") return library(...args); if (id === "play") return start(); if (id === "result" && last) return result();
-  stop(); const fresh = view !== "home"; if (fresh) show("home");
-  const y = $(id)?.classList.contains("scene") ? $(id).offsetTop : 0; scrollTo({ top: y, behavior: smooth && !fresh && !calm ? "smooth" : "instant" }); if (fresh) sense(true);
+  const id = location.hash.slice(1), to = id === "library" || id === "play" || id === "result" && last ? id : "home"; clearTimeout(exit);
+  const arrive = () => {
+    if (to === "library") return library(...args); if (to === "play") return start(); if (to === "result") return result();
+    stop(); const fresh = view !== "home"; if (fresh) show("home");
+    const y = $(id)?.classList.contains("scene") ? $(id).offsetTop : 0; scrollTo({ top: y, behavior: smooth && !fresh && !calm ? "smooth" : "instant" }); if (fresh) sense(true);
+  };
+  if (calm || !view || to === view || TOUCH && to === "play") return arrive(); // điện thoại chỉ bật bàn phím khi ô nhập được chọn ngay trong cú chạm
+  stop(); if (to === "play" || view === "play") { leaving = true; part = null; }
+  $(view).animate({ opacity: 0 }, { duration: 180, easing: "ease-out" }); exit = setTimeout(arrive, 140);
 }
 addEventListener("popstate", () => route(false));
 document.addEventListener("click", e => { const a = e.target.closest?.('a[href^="#"]'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); visit(a.getAttribute("href")); } });
@@ -2360,7 +2413,7 @@ document.addEventListener("click", e => { const a = e.target.closest?.('a[href^=
 const scenes = [...document.querySelectorAll("[data-scene]")], SHELF = ["CPU", "cache hit", "flip-flop", "Karnaugh map", "stack pointer", "interrupt", "pipeline", "red-black tree", "binary search", "hash table", "quick sort", "shortest path", "recursion", "router", "DNS", "three-way handshake", "VPN", "subnet mask"].map(n => ALL.find(q => q[4] === n));
 function sense(now) { // phần nào đang nằm giữa màn hình
   if (view !== "home") return; mark(); const off = s => { const r = s.querySelector(".stage").getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); }, s = scenes.reduce((a, b) => off(b) < off(a) ? b : a);
-  clearTimeout(settling); if (now) enter(s.dataset.scene); else if (s.dataset.scene !== spot) settling = setTimeout(() => enter(s.dataset.scene), 120);
+  if (now || s.dataset.scene !== spot) enter(s.dataset.scene); // lúc này mô hình cũ đã tan hết theo tay cuộn
 }
 addEventListener("scroll", () => sense(), { passive: true });
 function enter(id) {
@@ -2399,6 +2452,7 @@ function drawList() {
 }
 function describe(q) { $("name").textContent = nameOf(q); $("other").textContent = plain(q[2]) === plain(q[4]) ? "" : otherOf(q); $("note").textContent = noteOf(q); }
 function pick(q, open) {
+  if (!calm && q !== picked) $("name").parentElement.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" });
   picked = q; describe(q); focus(q); if (open) $("library").classList.add("open");
   $("list").querySelectorAll("button").forEach(b => { if (b.q === q) { b.setAttribute("aria-current", "true"); b.scrollIntoView({ block: "nearest" }); } else b.removeAttribute("aria-current"); });
 }
@@ -2411,6 +2465,7 @@ const dot = cls => { $("track").children[total - deck.length - 1].className = cl
 function next() { if (!deck.length) return finish(); q = deck.pop(); locked = false; $("input").value = ""; dot("now"); focus(q); slots($("slots"), nameOf(q), ""); }
 function settle(ok) {
   if (locked) return;
+  if (leaving) { clearTimeout(swapping); put(...seen); } // trả lời nhanh hơn cả lúc đổi mô hình: đổi luôn, không thì chẳng có gì để vỡ
   locked = true; dot(ok ? "ok" : "no");
   if (ok) { score++; $("points").textContent = T("points")(score); known.add(keyOf(q)); save("known", JSON.stringify([...known])); shatter(); }
   else { passed.push(q); tone(RED); } // phần bỏ qua không hỏi lại, chỉ hiện ở kết quả
@@ -2425,11 +2480,11 @@ function start() {
   show("play"); next(); $("input").focus();
   timer = setInterval(() => { $("time").textContent = --left; $("fuse").style.transform = `scaleX(${left / 60})`; $("play").classList.toggle("late", left <= 10); if (left <= 0) finish(); }, 1000);
 }
-function stop() { clearInterval(timer); clearTimeout(demo); clearTimeout(wait); clearTimeout(settling); locked = true; }
+function stop() { clearInterval(timer); clearTimeout(demo); clearTimeout(wait); locked = true; }
 let last; // kết quả lượt gần nhất, để đổi ngôn ngữ hay bấm quay lại vẫn xem được
 function finish() {
-  stop(); last = { missed: [...new Set([...passed, ...(lit.length ? [q] : []), ...deck])], score, left, total, q }; // missed: những phần chưa gọi đúng tên
-  last.missed.length = Math.min(last.missed.length, Math.max(5, passed.length)); history.replaceState(null, "", "#result"); result();
+  const open = !locked; stop(); last = { missed: [...new Set([...passed, ...(open ? [q] : []), ...deck])], score, left, total, q }; // missed: những phần chưa gọi đúng tên
+  last.missed.length = Math.min(last.missed.length, Math.max(5, passed.length)); history.replaceState(null, "", "#result"); route(false);
 }
 function result() {
   stop(); const { missed, score, left, total, q } = last;
@@ -2451,7 +2506,10 @@ $("input").onkeydown = e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDef
 renderer.domElement.addEventListener("pointerup", () => { if (view === "play") $("input").focus(); });
 topic = document.querySelector("[name=topic]:checked").value;
 if (["#play", "#result"].includes(location.hash)) history.replaceState(null, "", "#top"); // tải lại trang thì không tự vào trận
-history.scrollRestoration = "manual"; view = ""; speak(lang); route(false); window.ready = true;
+history.scrollRestoration = "manual"; ["pc", "redBlack", "lan", "collide", "osi"].forEach(warm); view = ""; speak(lang); route(false); window.ready = true;
+setTimeout(() => requestAnimationFrame(() => $("boot").classList.add("gone")), 120); // vài khung hình đầu luôn nặng, để màn chờ che đi
+const later = [...new Set([...Object.values(BANK).flat().map(c => c[2][0][0]), ...SHELF.map(q => q[0]), ...BEST])]; // các mô hình khác của trang chủ thì dựng dần lúc máy rảnh
+setTimeout(function more() { if (!later.length) return; if (view === "home") warm(later.pop()); setTimeout(more, 250); }, 1500);
 </script>
 </body>
 </html>
