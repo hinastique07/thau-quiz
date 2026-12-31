@@ -22,6 +22,13 @@ Lab.add("dsa", ({ int, one, range, shuffle, some, up, until, inOrder, within, li
   };
 
   const TAP = {
+    kin() { // cây tổng quát đổi sang nhị phân: trái là con đầu, phải là em kế
+      const n = until(() => { const m = [int(0, 3), int(0, 3), int(0, 3)], s = m[0] + m[1] + m[2]; return s > 2 && s < 7 && m; }), names = shuffle([..."ABCDEFGHIJ"].slice(0, 4 + n[0] + n[1] + n[2]));
+      const at = [[0, -100], [-190, 0], [0, 0], [190, 0]], up1 = [-1, 0, 0, 0]; n.forEach((c, i) => range(c).forEach(j => { at.push([(i - 1) * 190 + (j - (c - 1) / 2) * 60, 100]); up1.push(i + 1); }));
+      const first = i => up1.indexOf(i), next = i => i && up1[i + 1] === up1[i] ? i + 1 : -1, left = one([true, false]), of = left ? first : next, x = one(range(at.length).filter(i => of(i) > 0)), y = of(x);
+      return { about: ["gtree", "all"], ask: [`Đổi cây này sang cây nhị phân theo kiểu con đầu, em kế. Con ${left ? "trái" : "phải"} của ${names[x]} sẽ là nút nào?`, `Turn this tree into a binary tree by first child, next sibling. Which node becomes the ${left ? "left" : "right"} child of ${names[x]}?`], why: left ? [`Con trái là con đầu tiên. Con đầu của ${names[x]} là ${names[y]}.`, `The left child is the first child. The first child of ${names[x]} is ${names[y]}.`] : [`Con phải là em kế, tức nút cùng cha nằm ngay bên phải. Em kế của ${names[x]} là ${names[y]}.`, `The right child is the next sibling, the node with the same parent just to the right. For ${names[x]} that is ${names[y]}.`],
+        need: 1, want: k => k === "v" + y, draw: () => [...at.slice(1).map(([a, b], i) => line("e" + (i + 1), ...at[up1[i + 1]], a, b)), ...at.map(([a, b], i) => disc("v" + i, a, b, names[i], i === x ? "key" : "", i === x ? undefined : "v" + i))] };
+    },
     /* Cây */
     insert() {
       const t = randomTree(6, 3), v = until(() => { const x = int(1, 99); return !find(t, x) && x; }), path = route(t, v), whole = add(t, v), goal = spots(whole).find(s => s.v === v).i;

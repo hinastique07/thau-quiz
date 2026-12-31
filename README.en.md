@@ -21,7 +21,7 @@ Things you can see in real life, such as RAM or a router, appear as 3D models: a
   <img src="docs/en/bat-loi.webp" alt="Catch the mistake: the switch sends a frame to everyone" width="49%">
 </p>
 
-There are **152 kinds of challenge**, most with random data, so a replay still feels new. Get one wrong and the explanation appears at once.
+There are **156 kinds of challenge**, most with random data, so a replay still feels new. Get one wrong and the explanation appears at once.
 
 ## Three subjects so far
 
@@ -37,13 +37,15 @@ From a single bit to a CPU running LEGv8 instructions, and its cache. From linke
 
 There is no clock. Play a whole subject or a single chapter, and stop whenever you like. Correct answers are saved, missed ones can be retried at once or come back next round, and the results page shows which chapters need work.
 
-To study first, open the [library](https://hinastique07.github.io/thau-quiz/#library): 372 parts in 23 chapters. Every chapter opens with an overview and a quick-reference table. Every part has a picture, how it works step by step, a worked example, key points and a common mix-up. Then press Practice this part to try it. Search by name or by content. Switch to EN in the top corner.
+To study first, open the [library](https://hinastique07.github.io/thau-quiz/#library): 376 parts in 23 chapters. Every chapter opens with an overview and a quick-reference table. Every part has a picture, how it works step by step, a worked example, key points and a common mix-up. Then press Practice this part to try it. Search by name or by content. Switch to EN in the top corner.
+
+The content was checked against public material: [EECS 370](https://eecs370.github.io/) (Michigan), [CS 61C](https://notes.cs61c.org/) (Berkeley), [Algorithms](https://algs4.cs.princeton.edu/home/) (Princeton), [6.006](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/) (MIT), the [NIST algorithm dictionary](https://xlinux.nist.gov/dads/), [Computer Networks: A Systems Approach](https://book.systemsapproach.org/) and the [RFC standards](https://www.rfc-editor.org/).
 
 ## Under the hood
 
 **Every picture is drawn in code.** The 3D models are built with [Three.js](https://threejs.org) and use no model files. The X-ray look is a custom shader. Abstract ideas are drawn in SVG.
 
-**Every answer is worked out a second way.** `node --test` generates 50,000 questions and solves each one again with a different algorithm to compare.
+**Every answer is worked out a second way.** `node --test` generates over 60,000 questions and solves each one again with a different algorithm to compare.
 
 **Everyone can play.** The whole game works from the keyboard, respects reduced motion, and stays playable in all three subjects without 3D. Progress never leaves your browser.
 
@@ -52,10 +54,10 @@ Plain HTML, CSS and JavaScript, with no framework and no build step:
 ```text
 index.html      interface, 3D models, question library
 js/lab.js       shared engine for the hands-on questions
-js/sys.js       49 kinds for computer systems
-js/dsa.js       50 kinds for data structures and algorithms
-js/net.js       53 kinds for computer networking
-js/notes.js     key points and mix-ups for the library's 372 parts
+js/sys.js       50 kinds for computer systems
+js/dsa.js       51 kinds for data structures and algorithms
+js/net.js       55 kinds for computer networking
+js/notes.js     key points and mix-ups for the library's 376 parts
 js/lessons.js   lessons: how it works, examples, overviews of the 23 chapters
 test/           recomputes the answers for all three
 ```

@@ -14,6 +14,10 @@ const passes = { // ba cách sắp xếp viết theo kiểu khác với dsa.js: 
 };
 
 const check = {
+  kin(t, [k], items) { // đọc lại cây từ tọa độ của nút và cạnh
+    const v = items.filter(s => s.id[0] === "v"), name = t.ask[0].match(/của ([A-J]) sẽ/)[1], x = v.find(s => s.t === name), dad = s => v.filter(p => p.y < s.y && items.some(e => e.id[0] === "e" && Math.abs(e.x * 2 - p.x - s.x) < 1e-6 && Math.abs(e.y * 2 - p.y - s.y) < 1e-6 && Math.abs(e.w - Math.abs(p.x - s.x)) < 1e-6))[0], byX = (a, b) => a.x - b.x;
+    const good = t.ask[0].includes("Con trái") ? v.filter(s => dad(s) === x).sort(byX)[0] : v.filter(s => s.x > x.x && dad(s) === dad(x) && s.y === x.y).sort(byX)[0]; assert.equal(k, good.k);
+  },
   sweep(t) { const p = nums(t.ask[0])[0]; for (const [x, side] of turnsOf(t)) assert.equal(side, x < p ? "L" : "R"); },
   line(t) { for (const [x, side] of turnsOf(t)) assert.equal(side, /Quay lại|hoàn tác|đệ quy|DFS|hậu tố|ngoặc|Đảo ngược/.test(x) ? "L" : "R", x); },
   cost(t) { for (const [x, side] of turnsOf(t)) assert.equal(side, /a\[i\]|đỉnh|AVL|nhị phân|đầu danh sách liên kết|max-heap/.test(x) ? "L" : "R", x); },

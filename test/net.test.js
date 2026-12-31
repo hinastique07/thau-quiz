@@ -6,6 +6,8 @@ const ip = s => s.match(/\d+\.\d+\.\d+\.\d+/)[0].split(".").reduce((n, x) => n +
 const allPlaced = rule => (t, ks) => { const p = Object.entries(placed(t, ks)); assert(p.length > 2); for (const [z, v] of p) assert(rule(z, v), z + ": " + v); };
 
 const check = {
+  chips(t, [k], items) { const row = c => [0, 1, 2, 3].map(j => +by(items, c + j).t.replace("−", "-")), a = row("a"), s = row("s"), near = [-1, 0, 1].map(b => s.reduce((sum, v, j) => sum + (v - b * a[j]) * a[j], 0)); assert.equal(pick(items, k), ["Bit 0", "Không gửi gì", "Bit 1"][near.indexOf(0)]); },
+  goodbye: story(["A gửi FIN", "B báo nhận", "B gửi nốt", "ACK cuối", "đóng hẳn"]),
   climb: story(["Vật lý", "Liên kết", "Mạng", "Vận chuyển", "Phiên", "Trình diễn", "Ứng dụng"]),
   pack: story(["tin nhắn", "số cổng", "IP", "MAC", "tín hiệu"]),
   lookup: story(["phân giải", "gốc", ".com", "example.com", "về tới"].map(x => x === ".com" ? "của .com" : x)),

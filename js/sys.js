@@ -28,6 +28,10 @@ Lab.add("sys", ({ int, one, range, shuffle, some, until, inOrder, within, list, 
   }
 
   const TAP = {
+    beqGo() {
+      const pc = 4 * int(100, 900), n = int(2, 9);
+      return { about: ["mips", "all"], ask: [`Lệnh MIPS beq nằm ở địa chỉ ${pc}, số ghi trong lệnh là ${n}. Điều kiện đúng thì chạy tiếp ở địa chỉ nào?`, `A MIPS beq sits at address ${pc} and holds the number ${n}. If the condition is true, which address runs next?`], why: [`MIPS đếm từ lệnh kế tiếp, mỗi lệnh 4 byte: ${pc} + 4 + 4 × ${n} = ${pc + 4 + 4 * n}. LEGv8 thì đếm từ chính lệnh nhảy.`, `MIPS counts from the next instruction, 4 bytes each: ${pc} + 4 + 4 × ${n} = ${pc + 4 + 4 * n}. LEGv8 counts from the branch itself.`], ...choice(pc + 4 + 4 * n, [pc + 4 * n, pc + 4 + n, pc + n]) };
+    },
     bits() {
       const n = until(() => { const n = int(20, 250), c = ones(bin(n)).length; return c > 2 && c < 6 && n; }), on = ones(bin(n)), parts = on.map(i => 128 >> i);
       return { about: ["binary", "all"], need: on.length, ask: [`Bật những bit cần thiết để được số ${n}`, `Turn on the bits you need to make ${n}`], why: [`${n} = ${parts.join(" + ")}. Mỗi lần lấy số lớn nhất còn vừa, trừ đi rồi làm tiếp với phần còn lại.`, `${n} = ${parts.join(" + ")}. Each time, take the largest value that fits, subtract it and carry on with the rest.`],

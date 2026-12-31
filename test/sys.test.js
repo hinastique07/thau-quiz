@@ -8,6 +8,7 @@ const logic = { AND: (a, b) => a + b === 2, OR: (a, b) => a + b > 0, XOR: (a, b)
 const story = list => (t, ks, items) => assert.deepEqual(ks.map(k => list.findIndex(x => pick(items, k).includes(x))), list.map((_, i) => i)), told = rule => t => { for (const [x, side] of turnsOf(t)) assert.equal(side, rule.test(x) ? "L" : "R", x); };
 
 const check = {
+  beqGo(t, [k], items) { const [pc, n] = nums(t.ask[0]); let at = pc + 4; for (let i = 0; i < n; i++) at += 4; assert.equal(+pick(items, k), at); },
   bits(t, ks) { assert.equal(ks.reduce((s, k) => s + 2 ** (7 - k[1]), 0), nums(t.ask[0])[0]); },
   negate(t, ks, items) { const n = nums(t.ask[0])[0], s = [...bits(items)]; assert.equal(signed(s.join("")), n); for (const i of spots(ks)) s[i] = 1 - s[i]; assert.equal(signed(s.join("")), -n); },
   stretch(t, [k], items) { const s = t.ask[0].match(/^[01]{4}/)[0]; assert.equal(signed(pick(items, k)), signed(s)); assert.equal(items.filter(x => signed(x.t) === signed(s)).length, 1); },
