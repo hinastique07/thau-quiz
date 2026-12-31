@@ -62,5 +62,14 @@ const check = {
   disguise(t, ks) { const [a, s, r] = t.ask[0].match(/\d+\.\d+\.\d+\.\d+/g), p = Object.entries(placed(t, ks)); for (const [z, v] of p) assert.equal(v, z === "Đích" ? s : z.includes("trong nhà") ? a : r); assert.equal(p.length, 3); },
   relabel: allPlaced((z, v) => v === { "MAC nguồn": "MAC router", "MAC đích": "MAC của B", "IP nguồn": "IP của A", "IP đích": "IP của B" }[z]),
   keys2: allPlaced((z, v) => v === { "An khóa thư bằng": "Khóa công khai của Bình", "Bình mở thư bằng": "Khóa bí mật của Bình", "An ký tên bằng": "Khóa bí mật của An", "Bình kiểm chữ ký bằng": "Khóa công khai của An" }[z]),
+  ramp(t, [k], items) { const [, top, rounds] = nums(t.ask[0]); let w = 1; for (let i = 0; i < rounds; i++) { for (let ack = w; ack && w < top; ack--) w++; if (i >= Math.log2(top)) w++; } assert.equal(pick(items, k), w); },
+  again(t, ks) { const lost = +t.ask[0].match(/gói (\d) bị mất/)[1], got = []; let want = 0; for (let i = 0; i < 7; i++) if (i !== lost && (!t.ask[0].includes("Go-Back-N") || i === want)) { got.push(i); want++; } assert.deepEqual(spots(ks), [0, 1, 2, 3, 4, 5, 6].filter(i => !got.includes(i))); },
+  cheapest(t, [k], items) { const size = s => t.ask[0].includes("RIP") ? s.split("+").length : nums(s).reduce((a, b) => a + b); for (const s of items) if (s.k !== k) assert(size(s.t) > size(pick(items, k))); assert.equal(items.length, 3); },
+  remainder(t, [k], items) { const [d, g] = t.ask[0].match(/[01]{3,}/g); let v = parseInt(d + pick(items, k), 2); const p = parseInt(g, 2); while (v >= 1 && v.toString(2).length >= g.length) v ^= p << v.toString(2).length - g.length; assert.equal(v, 0); assert.equal(pick(items, k).length, g.length - 1); assert.equal(by(items, "dd").t, d + "0".repeat(g.length - 1)); },
+  heal(t, [k], items) { const b = [0, 1, 2, 3, 4, 5, 6].map(i => by(items, "b" + i).t); b[k[1]] ^= 1; assert.equal(b.reduce((s, x, i) => x ? s ^ i + 1 : s, 0), 0); },
+  trip(t, [k], items) { const [bytes, mbps, km] = nums(t.ask[0]); assert(Math.abs(pick(items, k) / 1000 - (bytes * 8 / (mbps * 1e6) + km / 2e5)) < 1e-9); },
+  sameLan(t, ks, items) { const v = i => plainText(by(items, "v" + i)), x = "ABCDEFGH".indexOf(t.ask[0].match(/([A-H]) gửi/)[1]); assert.deepEqual(spots(ks), [0, 1, 2, 3, 4, 5, 6, 7].filter(i => i !== x && v(i) === v(x))); },
+  secure: story(["chào", "gửi chứng chỉ", "kiểm", "khóa chung", "Dữ liệu"]),
+  carve(t, ks) { for (const [z, v] of Object.entries(placed(t, ks))) { const n = nums(z)[0], room = p => 2 ** (32 - p) - 2, p = pre(v); assert(room(p) >= n && room(p + 1) < n, z + v); } },
 };
 run("net", check);

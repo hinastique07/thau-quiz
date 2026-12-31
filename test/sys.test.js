@@ -55,6 +55,15 @@ const check = {
   shapes(t, ks) { for (const [z, v] of Object.entries(placed(t, ks))) assert.equal(z, "Dạng " + (v.includes("[") ? "D" : v.includes("#") ? "I" : v.startsWith("CB") ? "CB" : v.startsWith("B") ? "B" : "R")); },
   rooms(t, ks) { for (const [z, v] of Object.entries(placed(t, ks))) assert.equal(v, /cục bộ|gọi hàm/.test(z) ? "stack" : /malloc|new/.test(z) ? "heap" : /toàn cục|static/.test(z) ? "dữ liệu" : "mã lệnh"); },
   chores(t, ks) { for (const [z, v] of Object.entries(placed(t, ks))) assert.equal(v, /hỏi đi|đứng chờ/.test(z) ? "Thăm dò" : /RAM|giao việc/.test(z) ? "DMA" : "Ngắt"); },
+  cycles(t, [k], items) { const [a, one, b, c] = nums(t.ask[0]), run = [...Array(a).fill(one), ...Array(b).fill(c)]; assert.equal(pick(items, k), run.reduce((x, y) => x + y) / run.length); },
+  faster(t, [k], items) { const [all, p, n] = nums(t.ask[0]); assert(Math.abs(all / (1 / (1 - p / all + p / all / n)) - pick(items, k)) < 1e-9); },
+  average(t, [k], items) { const [h, m, p] = nums(t.ask[0]); assert.equal(pick(items, k) * 100, (100 - m) * h + m * (h + p)); },
+  physical(t, [k], items) { const va = parseInt(t.ask[0].match(/0x\w+/)[0]), f = [0, 1, 2, 3].map(i => by(items, "f" + i).t); assert.equal(parseInt(pick(items, k)), f[Math.floor(va / 4096)] * 4096 + va % 4096); assert.equal(items.filter(s => s.k).length, 4); },
+  lamps(t, ks, items) { const [, a, , b] = nums(t.ask[0]), sum = a + (2 ** 32 - b), r = sum % 2 ** 32; assert.deepEqual(ks.map(k => pick(items, k)).sort(), [r >= 2 ** 31 && "N", r === 0 && "Z", sum >= 2 ** 32 && "C"].filter(Boolean).sort()); },
+  translate: story(["địa chỉ ảo", "không thấy", "bảng trang", "vào TLB", "địa chỉ vật lý"]),
+  guess2(t) { const next = { 11: ["11", "10"], 10: ["11", "01"], "01": ["10", "00"], "00": ["01", "00"] }; let s = "11"; for (const [x, side] of turnsOf(t)) { const jump = x === "Nhảy"; assert.equal(side, (s[0] === "1") === jump ? "L" : "R"); s = next[s][jump ? 0 : 1]; } },
+  writes: told(/^(RAM lúc nào|Lần ghi nào|Bỏ khối|Không cần)/),
+  whereFrom(t, ks) { const p = Object.entries(placed(t, ks)); assert.equal(p.length, 4); for (const [z, v] of p) assert.equal(v, z.startsWith("CBZ") ? "Theo PC" : z.includes("[") ? "Gốc + độ lệch" : z.includes("#") ? "Hằng số" : "Thanh ghi"); },
 };
 const bits8 = items => [0, 1, 2, 3, 4, 5, 6, 7].map(i => by(items, "b" + i).t);
 run("sys", check);

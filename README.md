@@ -21,7 +21,7 @@ Thứ nhìn thấy ngoài đời, như RAM hay router, hiện thành mô hình 3
   <img src="docs/vi/bat-loi.webp" alt="Bắt bước sai: switch gửi nhầm cho mọi máy" width="49%">
 </p>
 
-Có **125 kiểu thử thách**, phần lớn dùng số liệu sinh ngẫu nhiên nên chơi lại vẫn mới. Làm sai thì có ngay lời giải.
+Có **152 kiểu thử thách**, phần lớn dùng số liệu sinh ngẫu nhiên nên chơi lại vẫn mới. Làm sai thì có ngay lời giải.
 
 ## Ba môn đầu tiên
 
@@ -37,7 +37,7 @@ Từ một bit tới CPU chạy lệnh LEGv8 và cache. Từ danh sách liên k�
 
 Không tính giờ. Chơi cả môn hoặc chọn một chương, dừng lúc nào cũng được. Câu đúng được lưu lại, câu sai thì làm lại ngay hoặc gặp lại ở lượt sau, và trang kết quả cho biết bạn còn yếu chương nào.
 
-Muốn đọc trước thì mở [thư viện](https://hinastique07.github.io/thau-quiz/#library): 327 phần, phần nào cũng có hình, ý chính cần nhớ, công thức và chỗ dễ nhầm, bằng tiếng Việt lẫn tiếng Anh. Tìm được theo tên hoặc theo nội dung.
+Muốn học trước thì mở [thư viện](https://hinastique07.github.io/thau-quiz/#library): 372 phần chia thành 23 chương. Chương nào cũng có trang tổng quan kèm bảng tra nhanh. Mỗi phần có hình, cách hoạt động từng bước, một ví dụ tính sẵn, ý cần nhớ và chỗ dễ nhầm, bằng tiếng Việt lẫn tiếng Anh. Đọc xong bấm Luyện phần này để làm thử ngay.
 
 ## Bên trong dự án
 
@@ -52,10 +52,11 @@ HTML, CSS và JavaScript thuần, không framework, không bước build:
 ```text
 index.html      giao diện, mô hình 3D, thư viện câu hỏi
 js/lab.js       bộ máy chung của các câu tự tay làm
-js/sys.js       40 kiểu bài môn Hệ thống máy tính
-js/dsa.js       41 kiểu bài môn Cấu trúc dữ liệu và giải thuật
-js/net.js       44 kiểu bài môn Mạng máy tính
-js/notes.js     ý cần nhớ của 327 phần trong thư viện
+js/sys.js       49 kiểu bài môn Hệ thống máy tính
+js/dsa.js       50 kiểu bài môn Cấu trúc dữ liệu và giải thuật
+js/net.js       53 kiểu bài môn Mạng máy tính
+js/notes.js     ý cần nhớ và chỗ dễ nhầm của 372 phần trong thư viện
+js/lessons.js   bài học: cách hoạt động, ví dụ, trang tổng quan của 23 chương
 test/           tính lại đáp án của cả ba môn
 ```
 
@@ -76,7 +77,7 @@ Sửa tên gọi hay lời giải thích: tìm `const BANK` trong `index.html`. 
 // mô hình, bộ phận, tên và giải thích tiếng Việt, tên và giải thích tiếng Anh
 ```
 
-Ý cần nhớ và chỗ dễ nhầm của phần đó nằm trong `js/notes.js`, dòng `"pc:ram"`. Sửa xong thì chạy `node --test`, nó sẽ báo nếu thiếu gì.
+Ý cần nhớ và chỗ dễ nhầm của phần đó nằm trong `js/notes.js`, dòng `"pc:ram"`. Cách hoạt động và ví dụ nằm trong `js/lessons.js`, cũng dòng đó. Sửa xong thì chạy `node --test`, nó sẽ báo nếu thiếu gì.
 
 </details>
 

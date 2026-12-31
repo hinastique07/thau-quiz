@@ -77,5 +77,16 @@ const check = {
   },
   race(t, ks) { const f = { "O(1)": 1, "O(log n)": 6, "O(n)": 64, "O(n log n)": 384, "O(n²)": 4096, "O(2ⁿ)": 2 ** 64 }; assert(ks.every((k, i) => !i || f[ks[i - 1]] < f[k])); },
   echo(t, [k], items) { const n = nums(t.ask[0])[0], first = items[0].s.indexOf("cout") < items[0].s.lastIndexOf("f("), out = [], f = n => { if (!n) return; if (first) out.push(n); f(n - 1); if (!first) out.push(n); }; f(n); assert.equal(k, out.join(" ")); },
+  grow(t, ks, items) { // dò mọi cạnh nối trong với ngoài, lấy cạnh nhẹ nhất
+    const { name, e } = graphOf(items), s = +Object.keys(name).find(i => name[i] === t.ask[0].match(/từ (\w)/)[1]), inside = new Set([s]); for (const k of ks) { const out = e.filter(([a, b]) => inside.has(a) !== inside.has(b)), best = out.reduce((x, y) => y[2] < x[2] ? y : x); assert.equal(k, `r${best[0]}${best[1]}`); inside.add(best[0]).add(best[1]); } assert.equal(ks.length, 4); assert(e.some(x => x[2] === e[0][2]) && new Set(e.map(x => x[2])).size === e.length);
+  },
+  oneRound(t, [k], items) { const d = { A: 0 }; for (const [, a, b, w] of items.find(s => s.id === "code").s.matchAll(/(\w) → (\w): (−?\d+)/g)) if (a in d) { const v = d[a] + +w.replace("−", "-"); if (!(b in d) || v < d[b]) d[b] = v; } assert.equal(items.find(s => s.k === k).t, d.D); },
+  sameSet(t, ks, items) { const dad = [0, 1, 2, 3, 4, 5, 6].map(i => +items.find(s => s.id === "d" + i).s.replace(/<[^>]*>/g, "") - 1), x = nums(t.ask[0])[0] - 1; let set = new Set([x]); for (let r = 0; r < 7; r++) dad.forEach((p, i) => { if (set.has(i) || set.has(p)) set.add(i).add(p); }); set.delete(x); assert.deepEqual(ks.map(k => +k[1]).sort(up), [...set].sort(up)); },
+  letters(t, [k], items) { const root = {}; let n = 0; for (const w of t.ask[0].match(/Thêm (.*) vào/)[1].split(", ")) { let at = root; for (const c of w) at = at[c] ??= (n++, {}); } assert.equal(items.find(s => s.k === k).t, n); },
+  ways(t, [k], items) { const [n, ...steps] = nums(t.ask[0]), go = left => left ? steps.reduce((s, x) => s + (x <= left ? go(left - x) : 0), 0) : 1; assert.equal(items.find(s => s.k === k).t, go(n)); },
+  fewest(t, [k], items) { const [a, b, c, n] = nums(t.ask[0]); let best = 99; for (let x = 0; x * c <= n; x++) for (let y = 0; x * c + y * b <= n; y++) best = Math.min(best, x + y + (n - x * c - y * b) / a); assert.equal(items.find(s => s.k === k).t, best); },
+  aim(t, [k], items) { const a = cells(items), x = nums(t.ask[0])[0]; let i = 0; while (i < 7 && a[0] + (a[7] - a[0]) * (i + 1) / 7 <= x + 1e-9) i++; assert.equal(+k.slice(1), a[i]); assert(a.includes(x)); },
+  biggest(t, [k], items) { const f = { "1": () => 1, "log n": Math.log2, n: n => n, "n log n": n => n * Math.log2(n), "n²": n => n * n, "n³": n => n ** 3 }, s = t.ask[0].match(/chạy (.*) bước/)[1].split(" + ").map(x => { const [, c, r] = x.match(/^(\d+) ?(.*)$/); return n => c * f[r || "1"](n); }), q = (g, n) => s.reduce((a, h) => a + h(n), 0) / g(n), off = x => { const g = f[x.t.slice(2, -1)]; return Math.abs(Math.log(q(g, 1e30) / q(g, 1e15))); }; assert.equal(items.filter(x => x.k).sort((x, y) => off(x) - off(y))[0].k, k); },
+  steady(t) { for (const [x, side] of turnsOf(t)) assert.equal(side, /chèn|nổi bọt|trộn|đếm|cơ số/.test(x) ? "L" : "R", x); },
 };
 run("dsa", check);

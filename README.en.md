@@ -21,7 +21,7 @@ Things you can see in real life, such as RAM or a router, appear as 3D models: a
   <img src="docs/en/bat-loi.webp" alt="Catch the mistake: the switch sends a frame to everyone" width="49%">
 </p>
 
-There are **125 kinds of challenge**, most with random data, so a replay still feels new. Get one wrong and the explanation appears at once.
+There are **152 kinds of challenge**, most with random data, so a replay still feels new. Get one wrong and the explanation appears at once.
 
 ## Three subjects so far
 
@@ -37,7 +37,7 @@ From a single bit to a CPU running LEGv8 instructions, and its cache. From linke
 
 There is no clock. Play a whole subject or a single chapter, and stop whenever you like. Correct answers are saved, missed ones can be retried at once or come back next round, and the results page shows which chapters need work.
 
-To read first, open the [library](https://hinastique07.github.io/thau-quiz/#library): 327 parts, each with a picture, key points, formulas and common mix-ups. Search by name or by content. Switch to EN in the top corner.
+To study first, open the [library](https://hinastique07.github.io/thau-quiz/#library): 372 parts in 23 chapters. Every chapter opens with an overview and a quick-reference table. Every part has a picture, how it works step by step, a worked example, key points and a common mix-up. Then press Practice this part to try it. Search by name or by content. Switch to EN in the top corner.
 
 ## Under the hood
 
@@ -52,10 +52,11 @@ Plain HTML, CSS and JavaScript, with no framework and no build step:
 ```text
 index.html      interface, 3D models, question library
 js/lab.js       shared engine for the hands-on questions
-js/sys.js       40 kinds for computer systems
-js/dsa.js       41 kinds for data structures and algorithms
-js/net.js       44 kinds for computer networking
-js/notes.js     study notes for the library's 327 parts
+js/sys.js       49 kinds for computer systems
+js/dsa.js       50 kinds for data structures and algorithms
+js/net.js       53 kinds for computer networking
+js/notes.js     key points and mix-ups for the library's 372 parts
+js/lessons.js   lessons: how it works, examples, overviews of the 23 chapters
 test/           recomputes the answers for all three
 ```
 
@@ -76,7 +77,7 @@ To edit a name or an explanation, find `const BANK` in `index.html`. Each part i
 // model, part, Vietnamese name and note, English name and note
 ```
 
-Its key points and common mix-up are in `js/notes.js`, on the `"pc:ram"` line. Then run `node --test`, which reports anything missing.
+Its key points and common mix-up are in `js/notes.js`, on the `"pc:ram"` line. How it works and the example are in `js/lessons.js`, on the same line. Then run `node --test`, which reports anything missing.
 
 </details>
 

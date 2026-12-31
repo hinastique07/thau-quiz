@@ -148,8 +148,8 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 /* Hình phẳng của môn DSA, đứng ở chỗ của mô hình 3D */
 #flat { position: fixed; z-index: 1; left: 0; top: 0; display: grid; place-items: center; pointer-events: none; will-change: transform, opacity; }
 #flat svg, #board svg { width: 100%; height: 100%; min-height: 0; margin: auto; overflow: visible; }
-.fig, .board { --c-body: color-mix(in srgb, var(--film) 62%, var(--night)); --c-chip: color-mix(in srgb, var(--film) 7%, var(--night)); --c-glow: var(--text); --c-milk: var(--text); --c-alu: var(--soft); --c-dark: color-mix(in srgb, var(--film) 26%, var(--night)); --c-black: color-mix(in srgb, var(--film) 30%, var(--night)); --c-edge: color-mix(in srgb, var(--film) 46%, var(--night)); --c-red: #f0604f; --c-green: #3ecf8e; --c-blue: #5a97ff; --c-orange: #f2994a; --c-gold: var(--gold); }
-.fig text, .board text { font-weight: 600; text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; } .fig .u { transition: opacity .35s; } .fig.part .u { opacity: .26; } .fig.part :is(.on, .side) { opacity: 1; } .fig .on { --c-body: var(--gold); --c-glow: var(--gold); --c-edge: var(--gold); }
+.fig, .board { --c-body: color-mix(in srgb, var(--film) 62%, var(--night)); --c-chip: color-mix(in srgb, var(--film) 7%, var(--night)); --c-glow: var(--text); --c-milk: var(--text); --c-alu: var(--soft); --c-dark: color-mix(in srgb, var(--film) 26%, var(--night)); --c-black: color-mix(in srgb, var(--film) 30%, var(--night)); --c-edge: color-mix(in srgb, var(--film) 46%, var(--night)); --c-red: #f0604f; --c-green: #3ecf8e; --c-blue: #5a97ff; --c-orange: #f2994a; --c-gold: var(--gold); --c-pcb: #1d5c4a; --c-copper: #d98a4e; --c-brown: #a9744f; --c-smd: var(--c-alu); --c-clear: color-mix(in srgb, var(--film) 18%, transparent); --c-fin: var(--c-alu); --c-white: var(--text); --c-trace: var(--gold); --c-blade: var(--c-alu); }
+.fig text, .board text { font-weight: 600; text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; } .fig .u { transition: opacity .35s; } .fig.part .u { opacity: .26; } .fig.part :is(.on, .side) { opacity: 1; } .fig .on { --c-body: var(--gold); --c-glow: var(--gold); --c-edge: var(--gold); } .fig [data-only]:not(.on, .side) { display: none; } .fig .tap { pointer-events: auto; cursor: pointer; } .fig .tap:not(.on):hover { opacity: .8; }
 
 /* Câu tự tay làm */
 .bench { display: none; } .hands .bench { position: fixed; z-index: 2; inset: 0; padding: 116px var(--edge) 22px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 14px; text-align: center; animation: fade .4s ease-out; } .hands .answer { display: none; } .hands .hud { background: none; }
@@ -182,7 +182,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 .review button[aria-pressed=true] b { color: var(--gold); }
 
 /* Thư viện */
-#library { position: fixed; z-index: 2; inset: 0; pointer-events: none; display: grid; grid-template: minmax(0, 1fr) / clamp(310px, 27vw, 420px) minmax(0, 1fr) clamp(390px, 33vw, 540px); }
+#library { position: fixed; z-index: 2; inset: 0; pointer-events: none; display: grid; grid-template: minmax(0, 1fr) / clamp(270px, 21vw, 350px) minmax(0, 1fr) clamp(430px, 39vw, 680px); }
 #library .stage { margin: var(--bar) 0 0; display: flex; align-items: end; justify-content: center; text-align: center; padding: 0 20px 12px; }
 .shelf { min-height: 0; padding: calc(var(--bar) + 14px) 0 0 var(--edge); background: color-mix(in srgb, var(--deep) 85%, transparent); border-right: 1px solid var(--line); display: flex; flex-direction: column; pointer-events: auto; }
 .shelf > :not(#list) { margin-right: 24px; }
@@ -194,7 +194,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 #list { flex: 1; overflow-y: auto; margin: 12px 0 0 -12px; padding: 0 16px 40px 12px; border-top: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--film) 34%, var(--night)) transparent; }
 #list h2 { font: 600 15px/1.4 "Be Vietnam Pro", sans-serif; letter-spacing: 0; color: var(--soft); padding: 22px 0 6px; }
 #list button { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 8px 28px 8px 12px; margin-left: -12px; border-radius: var(--r); transition: background .16s, color .16s; font-size: 17px; width: calc(100% + 12px); }
-#list button span { color: var(--soft); font-size: 14px; } #list button:hover { background: color-mix(in srgb, var(--film) 8%, transparent); }
+#list h2 { padding: 20px 0 4px; } #list h2 button { flex-wrap: nowrap; justify-content: space-between; color: var(--film); font-weight: 600; font-size: 16px; padding-right: 12px; } #list h2 span { font-weight: 400; margin-left: auto; } #list button span { color: var(--soft); font-size: 14px; } #list button:hover { background: color-mix(in srgb, var(--film) 8%, transparent); }
 #list button[aria-current] { background: #ffcb4726; color: var(--gold); }
 #list button.known::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); position: absolute; right: 12px; top: calc(50% - 4px); }
 .legend { color: var(--soft); font-size: 14px; margin-top: 6px; }
@@ -204,6 +204,12 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 .sheet h2 { font-size: clamp(26px, 2.3vw, 38px); line-height: 1.2; } #other { color: var(--film); font-size: 18px; margin-top: 4px; } #other:empty { display: none; } #note { margin-top: 16px; font-size: 18px; line-height: 1.6; }
 #read h3 { font: 600 15px/1.4 "Be Vietnam Pro", sans-serif; letter-spacing: 0; margin-top: 30px; color: var(--mint); } #points { margin-top: 4px; } #points li { padding: 13px 0; line-height: 1.6; font-size: 16px; } #points li + li { border-top: 1px solid var(--line); }
 #read h3.trap { color: var(--gold); margin-top: 18px; } #trap { margin-top: 8px; font-size: 16px; line-height: 1.6; } #read b { font-weight: 600; color: #fff; } #read sup { font-size: .72em; line-height: 0; }
+#works { margin-top: 4px; counter-reset: n; } #works li { position: relative; padding: 9px 0 9px 34px; line-height: 1.6; font-size: 16px; counter-increment: n; } #works li::before { content: counter(n); position: absolute; left: 0; color: var(--film); font-weight: 600; font-size: 18px; line-height: 1.42; }
+#sample { margin-top: 8px; font-size: 16px; line-height: 1.7; } #code { margin-top: 10px; overflow-x: auto; font: 14px/1.65 ui-monospace, "Cascadia Mono", Consolas, monospace; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--deep); scrollbar-width: thin; tab-size: 2; }
+#near { display: flex; flex-wrap: wrap; gap: 0 20px; } #near button { padding: 8px 0; } .drill { margin-top: 30px; font-size: 16px; padding: 13px 26px; }
+#library.over .shelf { grid-area: 1 / 1; } #library.over .stage { visibility: hidden; grid-area: 1 / 2; } #library.over .sheet { grid-column: 2 / -1; grid-row: 1; background: none; } #library.over #read { padding-left: clamp(24px, 4vw, 72px); } #library.over .acts { padding-left: clamp(24px, 4vw, 72px); } #library.over .acts button { flex: 0 1 200px; }
+#intro { max-width: 900px; } #intro > p { margin-top: 16px; font-size: 18px; line-height: 1.65; max-width: 44em; } #intro > p + p { color: var(--soft); } #intro .wide { overflow-x: auto; margin-top: 10px; scrollbar-width: thin; } #intro table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; } #intro :is(th, td) { text-align: left; padding: 11px 22px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; } #intro thead th { color: var(--soft); font-size: 15px; } #intro tbody th { font-weight: 600; }
+#intro .index { column-count: 2; column-gap: 44px; margin-top: 4px; } #intro .index button { display: block; width: 100%; text-align: left; padding: 11px 0; break-inside: avoid; font-size: 16px; font-weight: 600; transition: color .16s; } #intro .index button:hover { color: var(--gold); } #intro .index span { display: block; font-weight: 400; font-size: 15px; line-height: 1.5; color: var(--soft); margin-top: 2px; }
 #touch { color: var(--soft); font-size: 15px; }
 .sheet .acts { pointer-events: auto; gap: 10px; margin: 0; padding: 14px var(--edge) 30px 44px; } .sheet .acts button { flex: 1; text-align: center; white-space: nowrap; border: 1px solid var(--line); background: color-mix(in srgb, var(--deep) 55%, transparent); border-radius: var(--r); padding: 11px 14px; transition: border-color .16s, transform .16s var(--out); } .sheet .acts button:hover { border-color: var(--gold); }
 #back { display: none; }
@@ -222,7 +228,7 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 #boot svg { width: 64px; height: 64px; animation: breathe 1.5s ease-in-out infinite alternate; } @keyframes breathe { from { opacity: .35; } to { opacity: 1; } }
 
 #noGl { position: fixed; z-index: 9; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; background: var(--night); }
-@media (max-width: 1100px) { #library { grid-template: 42% minmax(0, 1fr) / 310px minmax(0, 1fr); } .shelf { grid-row: 1 / -1; } .sheet { padding-top: 0; background: none; } #library .stage { padding-bottom: 4px; justify-content: end; } #touch { font-size: 14px; } #read { padding: 12px var(--edge) 34px 32px; } .sheet .acts { padding: 10px var(--edge) 22px 32px; } .base { flex-direction: column; align-items: center; text-align: center; } .top nav { gap: 20px; } .top { --gap: 22px; } h1 { font-size: clamp(46px, 6.7vw, 138px); } }
+@media (max-width: 1100px) { #library { grid-template: 38% minmax(0, 1fr) / 290px minmax(0, 1fr); } .shelf { grid-row: 1 / -1; } #library.over :is(.shelf, .sheet) { grid-row: 1 / -1; } #library.over .sheet { padding-top: var(--bar); } #library.over #read { padding-top: 24px; } #intro .index { column-count: 1; } .sheet { padding-top: 0; background: none; } #library .stage { padding-bottom: 4px; justify-content: end; } #touch { font-size: 14px; } #read { padding: 12px var(--edge) 34px 32px; } .sheet .acts { padding: 10px var(--edge) 22px 32px; } .base { flex-direction: column; align-items: center; text-align: center; } .top nav { gap: 20px; } .top { --gap: 22px; } h1 { font-size: clamp(46px, 6.7vw, 138px); } }
 @media (max-width: 1100px) and (orientation: portrait) { .hero .slots { padding-left: 0; } .hero .slot { width: 17px; font-size: 21px; } .hero .word { gap: 4px; } .top nav { gap: 15px; } .top { --gap: 16px; } #home .subject { grid-template: auto minmax(38svh, 1fr) auto / minmax(0, 1fr); } #home .subject > * { grid-area: auto; } #choose { grid-template: auto auto minmax(200px, 1fr) auto / minmax(0, 1fr); } #choose > * { grid-area: auto !important; } #choose .topics { margin-top: 0; } .chapters { column-count: 2; column-gap: 32px; border: 0; } .chapters li { break-inside: avoid; }}
 @media (max-width: 760px) {
   :root { --bar: 60px; } body { font-size: 16px; }
@@ -240,13 +246,13 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
   .hands .bench { padding: 84px 14px 14px; gap: 8px; } #ask { font-size: 18px; } .tell { min-height: 112px; gap: 8px; width: 100%; } #why { font-size: 15px; line-height: 1.5; } #after { align-self: stretch; gap: 0; } #after > * { flex: 1; }
   .tip button { display: block; margin: 0 auto; padding: 8px 16px; } .answer { padding-bottom: 10px; } .answer .slot { width: 21px; height: 38px; font-size: 23px; line-height: 34px; } .answer .slot.fixed { width: auto; } .word { gap: 4px; } .slots { gap: 8px 18px; }
   #verdict { font-size: 34px; } #summary { margin: 8px 0 10px; } #review { margin-bottom: 16px; } #result .acts { gap: 6px 30px; } #result { inset: auto 0 0; width: auto; max-height: 72%; padding: 64px var(--edge) 22px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 95%, transparent) 60px); } #result .play { flex: 1 0 100%; }
-  #library { grid-template: 38% minmax(0, 1fr) / minmax(0, 1fr); } #library > * { grid-column: 1; } #library .stage { grid-row: 1; } .sheet { grid-row: 2; } .shelf { grid-row: 1 / -1; z-index: 1; } #library.open .shelf, #library:not(.open) .sheet { display: none; } #back { display: block; }
-  .shelf { border: 0; padding-left: var(--edge); background: var(--deep); } #read { padding: 8px var(--edge) 30px; } #note { font-size: 17px; margin-top: 12px; } .sheet .acts { padding: 10px var(--edge) 18px; } .sheet .acts button { padding-inline: 8px; }
+  #library { grid-template: 32% minmax(0, 1fr) / minmax(0, 1fr); } #library > *, #library.over :is(.sheet, .stage) { grid-column: 1; } #library .stage { grid-row: 1; } .sheet { grid-row: 2; } .shelf { grid-row: 1 / -1; z-index: 1; } #library.open .shelf, #library:not(.open) .sheet { display: none; } #back { display: block; }
+  .shelf { border: 0; padding-left: var(--edge); background: var(--deep); } #read { padding: 8px var(--edge) 30px; } #note { font-size: 17px; margin-top: 12px; } .sheet .acts { padding: 10px var(--edge) 18px; } .sheet .acts button { padding-inline: 8px; } #library.over .acts button { flex: 1; } .drill { width: 100%; } #intro > p { font-size: 17px; } #intro table { font-size: 15px; } #intro :is(th, td) { padding-right: 16px; } #intro .many { min-width: 520px; }
 }
 @media (max-height: 800px) and (min-width: 761px) { .wall .stage { margin-block: 0; } .wall .acts { margin-top: 22px; } .wall p { margin-top: 12px; } h1 { font-size: clamp(44px, 6.4vw, 96px); } .subject h2 { font-size: clamp(30px, 3.7vw, 56px); } .chapters { margin-top: 16px; } .names { font-size: clamp(20px, 2.3vw, 32px); } .chapters button { padding: 6px 0; font-size: 16px; } .hero .lead { margin-top: 18px; } .dock { margin-top: 28px; } .topics { margin-top: 24px; } .topics [value] { padding: 18px 0; } .callout { min-height: 72px; padding-top: 12px; } }
 @media (max-width: 360px) { h1 { font-size: 40px; } .top { --gap: 8px; } .go .play { padding: 8px 10px; font-size: 13px; } .top:not(.ask) .go { display: none; } }
 @media (max-width: 760px) and (max-height: 720px) { .hero .lead { display: none; } }
-@media (max-height: 520px) and (min-width: 761px) { #library { grid-template: minmax(0, 1fr) / 250px minmax(0, 1fr) 330px; } #touch { display: none; } .sheet { padding-top: var(--bar); } #read { padding: 6px 20px 24px 12px; } .sheet .acts { padding: 6px 20px 12px 12px; } #result { inset: var(--bar) auto 0 0; padding-block: 12px; overflow-y: auto; justify-content: flex-start; } #review { flex: none; max-height: none; } }
+@media (max-height: 520px) and (min-width: 761px) { #library { grid-template: minmax(0, 1fr) / 230px minmax(0, 1fr) 360px; } #touch { display: none; } .sheet { padding-top: var(--bar); } #read { padding: 6px 20px 24px 12px; } .sheet .acts { padding: 6px 20px 12px 12px; } #result { inset: var(--bar) auto 0 0; padding-block: 12px; overflow-y: auto; justify-content: flex-start; } #review { flex: none; max-height: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
 </style>
 <script type="importmap">{"imports": {
@@ -332,13 +338,13 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
     <div id="list"></div>
   </div>
   <div class="stage"><p id="touch"></p></div>
-  <div class="sheet"><div id="read" tabindex="0"><div aria-live="polite"><h2 id="name"></h2><p id="other"></p><p id="note"></p></div><h3 data-t="points"></h3><ul id="points"></ul><div id="trapBox"><h3 class="trap" data-t="trap"></h3><p id="trap"></p></div></div>
+  <div class="sheet"><div id="read" tabindex="0"><div id="intro" hidden></div><div id="lesson"><div aria-live="polite"><h2 id="name"></h2><p id="other"></p><p id="note"></p></div><h3 data-t="works"></h3><ol id="works"></ol><h3 data-t="sample"></h3><p id="sample"></p><div id="codeBox"><h3 data-t="code_"></h3><pre id="code"></pre></div><h3 data-t="points"></h3><ul id="points"></ul><div id="trapBox"><h3 class="trap" data-t="trap"></h3><p id="trap"></p></div><div id="nearBox"><h3 data-t="near"></h3><p id="near"></p></div><button class="play drill" id="drill"></button></div></div>
     <div class="acts"><button id="back" data-t="back"></button><button id="prev" data-t="prev"></button><button id="nextPart" data-t="next"></button></div></div>
 </main>
 
 <main id="play" hidden>
   <div id="fill" aria-hidden="true"></div>
-  <div class="hud"><div><b id="subject"></b><span id="points"></span></div><div class="clock"><span id="nth"></span> <span id="of"></span></div><div class="tools"><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="wave" d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="off" d="M16 9.700l4.600 4.600M20.600 9.700L16 14.300"/></svg></button><button id="quit" data-t="quit"></button></div></div>
+  <div class="hud"><div><b id="subject"></b><span id="right"></span></div><div class="clock"><span id="nth"></span> <span id="of"></span></div><div class="tools"><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="wave" d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="off" d="M16 9.700l4.600 4.600M20.600 9.700L16 14.300"/></svg></button><button id="quit" data-t="quit"></button></div></div>
   <div class="bench"><h1 id="ask" aria-live="polite"></h1><div id="board" tabindex="-1"></div><div class="tell"><p id="why" aria-live="polite"></p><div id="after" hidden><button class="link" id="redo" data-t="redo"></button><button class="play" id="go"></button></div><button class="link" id="pass" data-t="pass"></button></div></div>
   <div class="answer">
     <label><span class="slots" id="slots" aria-hidden="true"></span>
@@ -358,10 +364,11 @@ body[data-view=play] .top { opacity: 0; visibility: hidden; transform: translate
 <script>window.addEventListener("error", () => { if (!window.ready) document.getElementById("noGl").hidden = false; }, true);</script>
 
 <script src="js/lab.js?v=6db83973"></script>
-<script src="js/dsa.js?v=e837e732"></script>
-<script src="js/sys.js?v=447faac3"></script>
-<script src="js/net.js?v=fca9ffee"></script>
-<script src="js/notes.js?v=ccc32196"></script>
+<script src="js/dsa.js?v=5c9c8db4"></script>
+<script src="js/sys.js?v=3326aaaa"></script>
+<script src="js/net.js?v=8fc5c609"></script>
+<script src="js/notes.js?v=592f431a"></script>
+<script src="js/lessons.js?v=1f19bdbb"></script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -475,24 +482,33 @@ class Flat {
   add(z, x, y, w, h, s) { this.s.push({ z, x: x * PX, y: -y * PX, w: w * PX, h: h * PX, s: `<g transform="translate(${(x * PX).toFixed(1)} ${(-y * PX).toFixed(1)})">${s}</g>` }); return this; }
   box(mat, w, h, d, x, y, z, r = 0, rz = 0) { const k = mat === "chip" ? .07 : 0, a = (w + k) * PX, b = (h + k) * PX; return this.add(z + d / 2, x, y, w, h, `<rect x="${-a / 2}" y="${-b / 2}" width="${a}" height="${b}" rx="${r * PX}" fill="var(--c-${mat})" transform="rotate(${-rz * 57.296})"/>`); }
   cyl(mat, r, h, x, y, z) { return this.add(z + h / 2, x, y, r * 2, r * 2, `<circle r="${(r + (mat === "chip" ? .05 : 0)) * PX}" fill="var(--c-${mat})"/>`); }
-  ring(mat, r, t, x, y) { return mat === "dark" ? this.add(0, x, y, r * 2, r * 2, `<circle r="${r * PX}" fill="none" stroke="var(--c-alu)" stroke-width="2" stroke-dasharray="5 5"/>`) : this; } // vòng dạ quang của bản 3D thì bỏ
-  path(mat, p, r) { const x = p.map(a => a.x), y = p.map(a => a.y), x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; return this.add(.1, cx, cy, x1 - x0, y1 - y0, `<path d="M${p.map(a => `${((a.x - cx) * PX).toFixed(1)} ${((cy - a.y) * PX).toFixed(1)}`).join("L")}" fill="none" stroke="var(--c-${mat})" stroke-width="${Math.max(3, r * 2 * PX * .7)}" stroke-linejoin="round" stroke-linecap="round"/>`); }
+  ring(mat, r, t, x, y, z, rx = 0, ry = 0) { return !["dark", "glow", "milk"].includes(mat) && !rx && !ry ? this.add(.5, x, y, r * 2, r * 2, `<circle r="${r * PX}" fill="none" stroke="var(--c-${mat})" stroke-width="${t * 2 * PX}"/>`) : r < .25 ? this.add(.5, x, y, r * 2, r * 2, `<circle r="${r * PX}" fill="var(--c-chip)" stroke="var(--c-${mat})" stroke-width="3"/>`) : mat === "dark" ? this.add(0, x, y, r * 2, r * 2, `<circle r="${r * PX}" fill="none" stroke="var(--c-alu)" stroke-width="2" stroke-dasharray="5 5"/>`) : this; } // vòng dạ quang của bản 3D thì bỏ
+  path(mat, p, r) { const x = p.map(a => a.x), y = p.map(a => a.y), x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; return this.add(Math.max(.1, ...p.map(a => a.z ?? 0)), cx, cy, x1 - x0, y1 - y0, `<path d="M${p.map(a => `${((a.x - cx) * PX).toFixed(1)} ${((cy - a.y) * PX).toFixed(1)}`).join("L")}" fill="none" stroke="var(--c-${mat})" stroke-width="${Math.max(3, r * 2 * PX * .7)}" stroke-linejoin="round" stroke-linecap="round"/>`); }
   tube(mat, pts, r) { return this.path(mat, new THREE.CatmullRomCurve3(pts.map(p => V(...p))).getPoints(60), r); }
   bar(mat, a, b, r) { return this.path(mat, [a, b], r); }
   tip(mat, x, y, r, h, turn) { return this.add(.4, x, y, r * 2, h, `<path d="M0 ${-h / 2 * PX}L${r * PX} ${h / 2 * PX}H${-r * PX}z" fill="var(--c-${mat})" transform="rotate(${-turn * 57.296})"/>`); }
   put(mat, geo, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
-    const p = geo.parameters; if (geo.type === "ConeGeometry") return this.tip(mat, x, y, p.radius, p.height, rz);
+    const p = geo.parameters; if (geo.type === "CylinderGeometry") { const w = p.radiusTop * 2, lie = Math.abs(Math.sin(rz)) > .9; return this.box(mat, lie ? p.height : w, lie ? w : p.height, -2, x, y, 0, .2); } // ống nhìn từ bên hông
+    if (geo.type === "ConeGeometry") return this.tip(mat, x, y, p.radius, p.height, rz);
     if (geo.type === "TorusGeometry") return this.path(mat, range(41).map(i => rz + p.arc * i / 40).map(a => V(x + Math.cos(a) * p.radius, y + Math.sin(a) * p.radius, 0)), p.tube);
+    if (geo.type === "ExtrudeGeometry") { // khối dựng từ đường viền: lấy lại chính đường viền đó
+      const c = Math.cos(rz), d = Math.sin(rz), pts = p.shapes.getPoints(24).map(a => [a.x * c - a.y * d, -(a.x * d + a.y * c)]), xs = pts.map(a => a[0]), ys = pts.map(a => a[1]), k = mat === "chip" ? .07 * PX : 0;
+      return this.add(z + (geo.boundingBox ?? (geo.computeBoundingBox(), geo.boundingBox)).max.z, x, y, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), `<path d="M${pts.map(a => a.map(v => (v * PX).toFixed(1)).join(" ")).join("L")}z" fill="var(--c-${mat})" stroke="var(--c-${mat})" stroke-width="${k}" stroke-linejoin="round"/>`);
+    }
     return this.cyl(mat, p.radius, .1, x, y, z);
   }
   text(t, x, y, h, mat) { return this.add(5, x, y, String(t).length * h * .8, h, `<text font-size="${(h * PX * 1.3).toFixed(1)}" fill="var(--c-${mat})">${String(t).replace(/</g, "&lt;")}</text>`); }
   get svg() { return this.s.slice().sort((a, b) => a.z - b.z).map(a => a.s).join(""); }
 }
 function flatten(m) { // ghép các mảnh thành một hình; mỗi mảnh một nhóm để tô sáng riêng
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), all = m.units.flatMap(u => u.s), low = f => Math.min(...all.map(f)), top = f => Math.max(...all.map(f)), x = low(a => a.x - a.w / 2) - 20, y = low(a => a.y - a.h / 2) - 20, w = top(a => a.x + a.w / 2) + 20 - x, h = top(a => a.y + a.h / 2) + 20 - y;
-  const front = u => Math.max(...u.s.map(a => a.z)), order = [...m.units].sort((a, b) => front(a) - front(b)); svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`); svg.setAttribute("class", "fig"); svg.style.maxWidth = w * 1.5 + "px"; svg.style.maxHeight = h * 1.5 + "px";
-  svg.innerHTML = order.map(u => `<g class="u">${u.svg}</g>`).join(""); const g = new Map(order.map((u, i) => [u, svg.children[i]]));
-  return { svg, g: new THREE.Group(), units: [], p: Object.fromEntries(Object.entries(m.p).map(([k, p]) => [k, k === "all" ? null : { on: p.u.map(u => g.get(u)), side: (p.show ?? []).map(u => g.get(u)) }])) };
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), show = m.p.all?.show ?? []; svg.setAttribute("class", "fig");
+  const frame = units => { // khung vừa khít những mảnh đang hiện
+    const all = units.flatMap(u => u.s), low = f => Math.min(...all.map(f)), top = f => Math.max(...all.map(f)), x = low(a => a.x - a.w / 2) - 20, y = low(a => a.y - a.h / 2) - 20, w = top(a => a.x + a.w / 2) + 20 - x, h = top(a => a.y + a.h / 2) + 20 - y;
+    svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`); svg.style.maxWidth = w * 1.5 + "px"; svg.style.maxHeight = h * 1.5 + "px";
+  };
+  const front = u => Math.max(...u.s.map(a => a.z)), order = [...m.units].sort((a, b) => front(a) - front(b)), rest = m.units.filter(u => !u.only || show.includes(u));
+  svg.innerHTML = order.map(u => `<g class="u"${u.only ? " data-only" : ""}>${u.svg}</g>`).join(""); const g = new Map(order.map((u, i) => [u, svg.children[i]])), of = us => us.map(u => g.get(u)); frame(m.units);
+  return { svg, whole: of(show), fit: p => frame(p ? m.units : rest), g: new THREE.Group(), units: [], p: Object.fromEntries(Object.entries(m.p).map(([k, p]) => [k, k === "all" ? null : { on: of(p.u), side: of(p.show ?? []), tap: of([...p.u, ...p.tap ?? []]) }])) };
 }
 class Unit {
   constructor(parent, x = 0, y = 0, z = 0, rx = 0) { if (flatNow) return new Flat(); this.g = new THREE.Group(); this.g.position.set(x, y, z); this.g.rotation.x = rx; parent.add(this.g); this.lots = {}; this.kids = []; this.meshes = []; }
@@ -940,7 +956,7 @@ function mail(u, k = 1, mat = "body", x = 0, y = 0, z = 0) {
   return u;
 }
 function travel(u, pts, phase, make, speed = 2) {
-  if (flatNow) { const len = pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0); return calm ? u : u.add(9, 0, 0, 0, 0, `<g fill="var(--gold)" opacity=".5"><circle r="${.72 * PX}"/><animateMotion dur="${(len / speed).toFixed(1)}s" repeatCount="indefinite" path="M${pts.map(p => `${p[0] * PX} ${-p[1] * PX}`).join("L")}"/></g>`); }
+  if (flatNow) { const len = pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0); return calm ? u : u.add(9, pts[0][0], pts[0][1], 0, 0, `<g fill="var(--gold)" opacity=".9"><circle r="${.26 * PX}"/><animateMotion dur="${(len / speed).toFixed(1)}s" repeatCount="indefinite" path="M${pts.map(p => `${(p[0] - pts[0][0]) * PX} ${(pts[0][1] - p[1]) * PX}`).join("L")}"/></g>`); }
   const s = sub(u, 0, 0, 0), path = new THREE.CurvePath(), p = pts.map(([x, y, z = .35]) => V(x, y, z));
   p.slice(1).forEach((b, i) => path.add(new THREE.LineCurve3(p[i], b))); make(s);
   s.g.position.copy(path.getPoint(phase)); movers.push({ g: s.g, path, phase, speed: speed / path.getLength() }); return u;
@@ -1223,7 +1239,7 @@ const probing = () => solo(u => { range(7).forEach(i => { const y = 3.6 - i * 1.
 const cells = (u, s, x, y, mat = "body", w = 1.05, ink) => [...s].forEach((c, i) => tag(u, c, x + (i - (s.length - 1) / 2) * (w + .08), y, w, w * 1.15, typeof mat === "function" ? mat(i) : mat, w * .58, ink));
 const byte = () => kit({ _rest: u => [1, 0, 1, 1, 0, 1, 0].forEach((b, i) => { const k = i > 2 ? i + 1 : i; tag(u, b, (k - 3.5) * 1.35, 0, 1.25, 1.5); }), bit: u => tag(u, 1, -.5 * 1.35, 0, 1.25, 1.5) });
 function float(b = "11000001010110000000000000000000") { // số thực 32 bit: 1 bit dấu, 8 bit mũ, 23 bit trị
-  const W = .46, part = (a, n, mat) => u => { range(n).forEach(i => { const x = (a + i - 15.5) * W; u.box(mat, W - .05, 1.1, .5, x, 0, 0, .06).box("chip", W - .16, .92, .56, x, 0, 0, .03); txt(u, b[a + i], x, 0, .3, .36); }); const x = (a + (n - 1) / 2 - 15.5) * W, w = n * W - .1; u.box(mat, w, .08, .1, x, -1, 0).box(mat, .08, .4, .1, x - w / 2, -.82, 0).box(mat, .08, .4, .1, x + w / 2, -.82, 0); txt(u, n, x, -1.7, 0, .7, "milk"); };
+  const W = .64, part = (a, n, mat) => u => { const row = a < 9 ? 0 : 1, at = i => (a + i - (row ? 20 : 4)) * W, y = row ? -1.7 : 1.7; range(n).forEach(i => { u.box(mat, W - .06, 1.2, .5, at(i), y, 0, .08).box("chip", W - .2, 1, .56, at(i), y, 0, .05); txt(u, b[a + i], at(i), y, .3, .46); }); const x = at((n - 1) / 2), w = n * W - .1; u.box(mat, w, .08, .1, x, y - .95, 0); txt(u, n + " BIT", x + (n === 1 ? -.5 : 0), y - 1.45, 0, .5, "milk"); }; // hai hàng để chữ số đủ lớn: dấu và mũ ở trên, phần trị ở dưới
   return kit({ sign: part(0, 1, "red"), exp: part(1, 8, "blue"), frac: part(9, 23, "body") });
 }
 const twos = () => solo(u => { cells(u, "00000101", 0, 3); txt(u, "5", 6, 3, 0, .9, "milk"); go(u, [[0, 2.2], [0, 1]], "alu"); cells(u, "11111010", 0, .2, "blue"); go(u, [[0, -.6], [0, -1.8]], "alu"); txt(u, "+1", 1.2, -1.2, 0, .7, "green"); cells(u, "11111011", 0, -2.6, "green"); txt(u, "-5", 6, -2.6, 0, .9, "milk"); });
@@ -1238,16 +1254,15 @@ const ascii = () => solo(u => { tag(u, "A", -5, 0, 2.6, 2.6, "body", 1.6); go(u,
 
 // Mạch logic
 function gates() { // bảy cổng trên cùng một bảng. Mỗi hàng là một cặp: cổng gốc bên trái, bản đảo của nó bên phải
-  const g = new THREE.Group(), base = new Unit(g).put("pcb", plate(12.2, 12.6, .24, .3), 0, 0, -.9), z = -.05, p = {};
-  range(26).forEach(i => [-1, 1].forEach(s => base.box("gold", .4, .16, .1, s * 6, -5.5 + i * .44, -.74)));
+  const g = new THREE.Group(), z = -.05, p = {};
   for (const [name, x, y, bits, base] of [["and", -2.9, 4.5, "111"], ["nand", 2.9, 4.5, "110", "and"], ["or", -2.9, 1.5, "101"], ["nor", 2.9, 1.5, "100", "or"], ["xor", -2.9, -1.5, "110"], ["xnor", 2.9, -1.5, "111", "xor"], ["not", 0, -4.5, "10"]]) {
     const h = y + .34, two = bits.length > 2, u = name === "not" ? new Unit(g).put("body", slab([[-1, .95], [-1, -.95], [.95, 0]], .7), x, h, 0).put("chip", slab([[-.8, .62], [-.8, -.62], [.5, 0]], .8), x, h, 0) : gate(g, base ?? name, x, h);
     u.box("dark", 5.3, 2.7, .2, x, y, -.66, .1).box("chip", 5.1, 2.5, .2, x, y, -.62, .08); const end = base || !two ? 1.42 : 1; // tấm đế: bấm vào đâu trong ô cũng trúng cổng đó
     if (end > 1) u.ring("glow", .2, .07, x + 1.2, h, 0);
     [...bits].forEach((b, i) => { const out = i === bits.length - 1, dy = out || !two ? 0 : i ? -.42 : .42; wire(u, [[x + (out ? end : -1.75), h + dy, z], [x + (out ? 1.75 : -.8), h + dy, z]], .06); txt(u, b, x + (out ? 2.12 : -2.12), h + dy, -.45, .5, "milk"); });
-    txt(u, name, x, y - .96, -.45, .38, "milk"); p[name] = some([u], [0, 0, .5]);
+    txt(u, name.toUpperCase(), x, y - .96, -.45, .38, "milk"); p[name] = some([u], [0, 0, .5]);
   }
-  return model(g, [base, ...Object.values(p).map(a => a.u[0])], [-.2, .2, 1], p);
+  return model(g, Object.values(p).map(a => a.u[0]), [-.2, .2, 1], p);
 }
 const grid = (u, rows, w, h, mat) => rows.forEach((r, i) => r.forEach((s, j) => tag(u, s, (j - (r.length - 1) / 2) * (w + .06), ((rows.length - 1) / 2 - i) * (h + .06), w, h, mat(i, j), h * .5, i ? "glow" : "milk")));
 const truth = () => solo(u => grid(u, [["A", "B", "Q"], [0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]], 2, 1.2, (i, j) => i ? j === 2 ? "green" : "body" : "blue"));
@@ -1451,8 +1466,68 @@ const ladder = rows => solo(u => { // hai máy gửi qua lại, thời gian đi 
   rows.forEach(([s, right, mat, lost], i) => { const y = 2.1 - i * 1.45, d = right ? 1 : -1; go(u, [[-5.2 * d, y], [lost ? 2.4 * d : 5.2 * d, y - .25]], mat, .07); txt(u, s, -.6 * d, y + .5, 0, .62, mat === "body" ? "milk" : mat); if (lost) cross(u, 3 * d, y - .3, .4); });
 });
 const cookieDisc = (u, x, y, k = 1) => { u.cyl("orange", k, .4 * k, x, y, .2, "z", k, 48); [[.4, .4], [-.4, .2], [.1, -.45], [-.35, -.5], [.55, -.2]].forEach(([a, b]) => ball(u, "chip", .15 * k, x + a * k, y + b * k, .4 * k)); return u; };
+// Lịch chạy của pipeline: mỗi hàng [lệnh, nhịp bắt đầu, {chặng: màu}, số chặng hiện ra, màu tên lệnh]
+const STAGES = ["IF", "ID", "EX", "ME", "WB"], stepAt = (r, c, dy = 0, dx = 0, gap = 3) => [[-3.6 + (r + c) * 1.7 + dx, 2.4 - r * gap + dy]];
+const stagger = (rows, more, gap = rows.length < 3 ? 3 : 1.9) => solo(u => { rows.forEach(([s, at, hot, n = 5, m = "milk"], r) => { txt(u, s, -7, 2.4 - r * gap, 0, .6, m); STAGES.slice(0, n).forEach((t, c) => { const k = hot?.[c] ?? (hot === null ? "dark" : "body"); tag(u, t, -3.6 + (at + c) * 1.7, 2.4 - r * gap, 1.6, 1.45, k, .58, k === "dark" ? "alu" : "glow"); }); }); more?.(u); });
+const writing = through => solo(u => { // ghi thẳng thì RAM luôn đúng, ghi sau thì RAM còn giữ số cũ cho tới khi khối bị thay
+  tag(u, "CPU", -6.4, 0, 3, 2.2, "dark", 1, "milk"); tag(u, 42, 0, 0, 3, 2.2, "green", 1.1); tag(u, through ? 42 : 17, 6.4, 0, 3, 2.2, through ? "green" : "red", 1.1); txt(u, "CACHE", 0, 2, 0, .75, "alu"); txt(u, "RAM", 6.4, 2, 0, .75, "alu"); go(u, [[-4.7, 0], [-1.7, 0]], "green", .1);
+  if (through) go(u, [[1.7, 0], [4.7, 0]], "green", .1); else { range(4).forEach(i => u.box("dark", .45, .16, .1, 2.1 + i * .75, 0, 0, .04)); arrow(u, "dark", 2.6, 0, 0, true, .01); tag(u, "DIRTY = 1", 0, -2.2, 4.4, 1.2, "gold", .6); }
+});
+const pipelined = pick => solo(u => { // gửi 0 1 2 3, mất gói 1: Go-Back-N gửi lại từ 1, Selective Repeat chỉ gửi lại 1
+  const row = (a, y, f, x0 = 0) => a.forEach((k, i) => { const m = f(k); tag(u, k, x0 + (k - 1.5) * 2.2, y, 1.9, 1.5, m, .8, m === "dark" ? "alu" : "glow"); });
+  mon(u, -7, 3, 1); mon(u, -7, -3, 1); srv2(u, -7, 0, .75); row([0, 1, 2, 3], 3, k => k === 1 ? "red" : "body"); cross(u, -1.1, 1.65, .4); [0, 2, 3].forEach(k => go(u, [[(k - 1.5) * 2.2, 2.1], [(k - 1.5) * 2.2, .95]], "alu", .06));
+  row([0, 2, 3], 0, k => k === 0 ? "green" : pick ? "blue" : "dark"); if (!pick) [2, 3].forEach(k => cross(u, (k - 1.5) * 2.2 + .85, .7, .26)); u.ring("dark", .7, .05, -1.1, 0, 0); row(pick ? [1] : [1, 2, 3], -3, () => "orange"); (pick ? [1] : [1, 2, 3]).forEach(k => go(u, [[(k - 1.5) * 2.2, -2.1], [(k - 1.5) * 2.2, -.95]], "orange", .07));
+});
+const teeth = (u, x, y, m) => u.cyl(m, .55, .2, x - .9, y, 0, "z", .55, 40).cyl("chip", .25, .3, x - .9, y, .2, "z", .25, 32).box(m, 1.8, .24, .2, x + .4, y, 0, .05).box(m, .2, .5, .2, x + .7, y - .3, 0, .04).box(m, .2, .5, .2, x + 1.15, y - .3, 0, .04); // chìa khóa
+const page = (u, x, y) => { u.box("body", 2.8, 3.8, .3, x, y, 0, .12).box("chip", 2.55, 3.55, .34, x, y, 0, .08); range(4).forEach(i => u.box("alu", i === 3 ? 1.1 : 1.8, .16, .1, x - (i === 3 ? .35 : 0), y + 1.1 - i * .6, .2, .04)); };
 const MORE = {
   openBox,
+  // phần học thêm: Hệ thống máy tính
+  cpi: () => solo(u => { [["ADD", 1, "blue"], ["LDUR", 3, "orange"], ["CBZ", 2, "green"]].forEach(([s, n, m], i) => { const y = 3 - i * 1.7; tag(u, s, -3.2, y, 3, 1.4, "dark", .7, "milk"); range(n).forEach(j => tag(u, j + 1, -.6 + j * 1.55, y, 1.45, 1.4, m)); }); txt(u, "CPI = 6 / 3 = 2", 0, -2.6, 0, .9, "milk"); }),
+  amdahl: () => solo(u => { const bar = (w, y, m, s, x) => tag(u, s, x + w / 2, y, w, 1.5, m, .8); bar(2.2, 2, "red", "20", -5.5); bar(8.8, 2, "blue", "80", -3.2); bar(2.2, -.6, "red", "20", -5.5); bar(2.2, -.6, "blue", "20", -3.2); txt(u, "80 / 4", .9, -.6, 0, .75, "blue"); txt(u, "100 / 40 = 2.5×", 0, -3, 0, .9, "milk"); }),
+  flags: () => solo(u => { txt(u, "3 - 5 = -2", 0, 2.6, 0, 1.1, "milk"); go(u, [[0, 1.8], [0, 1]], "alu", .08); [["N", 1], ["Z", 0], ["C", 0], ["V", 0]].forEach(([s, b], i) => { const x = (i - 1.5) * 2.3; tag(u, b, x, -.2, 2, 1.8, b ? "gold" : "dark", 1.1, b ? "glow" : "alu"); txt(u, s, x, -1.8, 0, .8, b ? "gold" : "alu"); }); }),
+  modes: () => solo(u => [["ADDI X1, X2, #4", "#4", "orange"], ["ADD X1, X2, X3", "X3", "blue"], ["LDUR X1, [X2, #8]", "MEM[X2 + 8]", "green"], ["CBZ X1, #6", "PC + 6 × 4", "red"]].forEach(([a, b, m], i) => { const y = 3 - i * 2; tag(u, a, -4.1, y, 7, 1.6, "dark", .62, "milk"); go(u, [[-.4, y], [1.2, y]], m, .08); tag(u, b, 4, y, 5.2, 1.6, m, .7); })),
+  frame: () => solo(u => { [["MAIN", "dark"], ["F", "blue"], ["G", "green"]].forEach(([s, m], i) => { const y = 3 - i * 2.7; frame(u, m, 0, y, 5.2, 2.5); tag(u, "X30", 0, y + .56, 4.6, 1, m, .6); tag(u, "n", 0, y - .56, 4.6, 1, m, .6); txt(u, s, -4.2, y, 0, .75, m === "dark" ? "alu" : m); }); [["FP", -1.3], ["SP", -3.6]].forEach(([s, y]) => { go(u, [[4.8, y], [2.9, y]], "gold", .08); txt(u, s, 5.7, y, 0, .75, "gold"); }); }),
+  hzStruct: () => stagger([["LDUR", 0, { 3: "red" }], ["ADD", 1], ["SUB", 2], ["AND", 3, { 0: "red" }]], u => txt(u, "MEM", 1.5, -4.75, 0, .75, "red")),
+  hzData: () => stagger([["ADD X1", 0, { 4: "red" }], ["SUB X4, X1", 1, { 1: "red" }]], u => go(u, stepAt(0, 4, -.85).concat(stepAt(1, 1, .85)), "red", .08)),
+  forward: () => stagger([["ADD X1", 0, { 2: "green" }], ["SUB X4, X1", 1, { 2: "green" }]], u => go(u, stepAt(0, 2, -.85).concat(stepAt(1, 2, .85)), "green", .1)),
+  hzCtrl: () => stagger([["CBZ", 0, { 2: "gold" }], ["?", 1, null, 2], ["?", 2, null, 1], ["LOOP", 3, {}, 5, "green"]], u => [[1, 2], [2, 1]].forEach(([r, c]) => { const [[x, y]] = stepAt(r, c, 0, 0, 1.9); cross(u, x, y, .55); })),
+  predict: () => solo(u => { const at = [["11", -4, 2.2, "green"], ["10", 4, 2.2, "green"], ["01", -4, -2.2, "red"], ["00", 4, -2.2, "red"]]; dots(u, at, [], 1.15); const way = (a, b, dy, m, s, dx = 0) => { const v = at[a][1] === at[b][1]; go(u, v ? [[at[a][1] + dx, Math.sign(at[a][2]) * .95], [at[a][1] + dx, -Math.sign(at[a][2]) * .95]] : [[at[a][1] + Math.sign(at[b][1]) * 1.3, at[a][2] + dy], [at[b][1] - Math.sign(at[b][1]) * 1.3, at[a][2] + dy]], m, .07); txt(u, s, v ? at[a][1] + dx + .5 * Math.sign(dx) : 0, v ? 0 : at[a][2] + dy + .5 * Math.sign(dy), 0, .6, m); }; way(0, 1, .35, "red", "N"); way(1, 0, -.35, "green", "T"); way(2, 3, .35, "red", "N"); way(3, 2, -.35, "green", "T"); go(u, [[3.3, 1.1], [-3, -1.4]], "red", .07); txt(u, "N", 1.4, -.35, 0, .6, "red"); go(u, [[-4.4, -.95], [-4.4, .95]], "green", .07); txt(u, "T", -5, 0, 0, .6, "green"); }),
+  local: () => solo(u => { range(8).forEach(i => tag(u, "A" + i, (i - 3.5) * 1.65, .4, 1.5, 1.5, i < 4 ? "green" : "dark", .62, i < 4 ? "glow" : "alu")); frame(u, "green", -3.3, .4, 7, 2.1); range(3).forEach(i => hop(u, (i - 3.5) * 1.65, (i - 2.5) * 1.65 - .15, 1.35, 1, "green")); const x = -5.8; tag(u, "i", x + 5.8, -2.7, 1.7, 1.5, "gold", .9); u.put("gold", new THREE.TorusGeometry(1.5, .07, 12, 48, 5), .1, -2.7, 0, 0, 0, .7); u.put("gold", new THREE.ConeGeometry(.22, .44, 32), .1 + Math.cos(5.7) * 1.5, -2.7 + Math.sin(5.7) * 1.5, 0, 0, 0, 5.7); }),
+  wthrough: () => writing(true), wback: () => writing(false),
+  amat: () => solo(u => { [["CPU", "dark", ""], ["L1", "green", "1"], ["L2", "blue", "10"], ["RAM", "orange", "100"]].forEach(([s, m, t], i) => { const x = (i - 1.5) * 4; tag(u, s, x, .6, 2.5, 1.9, m, .8, i ? "glow" : "milk"); if (t) txt(u, t, x, -1.1, 0, .8, m); if (i) { go(u, [[x - 2.6, .6], [x - 1.4, .6]], "alu", .08); if (i > 1) txt(u, ["10%", "20%"][i - 2], x - 2, 2, 0, .62, "red"); } }); txt(u, "1 + 0.1 × (10 + 0.2 × 100) = 4", 0, -3, 0, .72, "milk"); }),
+  vmem: () => solo(u => { [0, 1, 2, 3].forEach(i => tag(u, i, -4.6, 2.7 - i * 1.8, 2.6, 1.6, ["blue", "green", "orange", "red"][i])); [0, 1, 2, 3, 4].forEach(i => { const m = { 1: "green", 2: "blue", 4: "orange" }[i]; tag(u, m ? { 1: 1, 2: 0, 4: 2 }[i] : "", 1.6, 3 - i * 1.5, 2.6, 1.35, m ?? "dark"); }); [[0, 2, "blue"], [1, 1, "green"], [2, 4, "orange"]].forEach(([a, b, m]) => go(u, [[-3.2, 2.7 - a * 1.8], [.2, 3 - b * 1.5]], m, .07)); u.cyl("red", 1.5, .4, 6, -2.7, 0, "z", 1.5, 56).cyl("chip", .4, .46, 6, -2.7, 0, "z", .4, 40); txt(u, 3, 6.9, -2.7, 0, .7); go(u, [[-3.2, -2.7], [-2.4, -4.6], [4, -4.6], [4.8, -3.7]], "red", .07); txt(u, "RAM", 1.6, 4.4, 0, .7, "alu"); txt(u, "DISK", 6, -.5, 0, .7, "alu"); }),
+  ptable: () => solo(u => { tag(u, "3", -5.6, 3.4, 2, 1.5, "blue", .9); tag(u, "ABC", -2.4, 3.4, 4, 1.5, "dark", .9, "milk"); [["0", "2"], ["1", "5"], ["2", ""], ["3", "7"]].forEach(([a, b], i) => { const y = 1 - i * 1.35, on = i === 3; txt(u, a, -1.8, y, 0, .6, on ? "blue" : "alu"); tag(u, b || "-", .6, y, 3.4, 1.25, on ? "green" : "dark", .7, on ? "glow" : "alu"); }); go(u, [[-5.6, 2.5], [-5.6, -3.05], [-2.4, -3.05]], "blue", .08); tag(u, "7", 3.6, 3.4, 2, 1.5, "green", .9); tag(u, "ABC", 6.8, 3.4, 4, 1.5, "dark", .9, "milk"); go(u, [[2.5, -3.05], [3.9, -3.05], [3.9, 2.5]], "green", .08); go(u, [[-.2, 3.4], [2.4, 3.4]], "alu", .05); }),
+  tlb: () => solo(u => { tag(u, 3, -6.6, 1, 1.7, 1.6, "blue", 1); go(u, [[-5.6, 1], [-4, 1]], "blue", .09); [[8, 1], [3, 7], [5, 4]].forEach(([a, b], i) => { const y = 2.3 - i * 1.3, on = i === 1; tag(u, a, -2.8, y, 1.9, 1.2, on ? "green" : "dark", .65, on ? "glow" : "alu"); tag(u, b, -.8, y, 1.9, 1.2, on ? "green" : "dark", .65, on ? "glow" : "alu"); }); txt(u, "TLB", -1.8, 3.9, 0, .8, "milk"); go(u, [[.4, 1], [6.3, 1]], "green", .1); tag(u, 7, 7.4, 1, 1.7, 1.6, "green", 1); range(6).forEach(i => tag(u, "", 3.4, -1.2 - i * .75, 3.6, .68, "dark")); u.path("dark", [V(-1.8, -1.1, 0), V(-1.8, -3, 0), V(1.4, -3, 0)], .07); txt(u, "RAM", 6.4, -3, 0, .7, "alu"); }),
+  // phần học thêm: Cấu trúc dữ liệu và giải thuật
+  dijkstra: () => solo(u => { dots(u, MAP.map(([s, x, y], i) => [s, x, y, i < 3 ? "green" : i < 5 ? "blue" : "dark"]), ROADS.map(([a, b, w], i) => [a, b, "", w, i === 1 || i === 2 ? "green" : i === 3 || i === 4 ? "blue" : "dark"]), .7); [0, 3, 2, 8, 10, "∞"].forEach((d, i) => txt(u, d, MAP[i][1], MAP[i][2] + (i === 2 || i === 4 ? -1.25 : 1.25), 0, .75, i < 3 ? "green" : i < 5 ? "blue" : "alu")); }),
+  bellman: () => solo(u => { dots(u, [["A", -6, 0, "green"], ["B", -2.4, 2.4], ["C", -2.4, -2.4]], [[0, 1, ">", 5], [0, 2, ">", 2], [1, 2, ">", -4, "red"]], .8); const t = [["", "A", "B", "C"], [0, 0, "∞", "∞"], [1, 0, 5, 1], [2, 0, 5, 1]]; t.forEach((r, i) => r.forEach((s, j) => { const y = 2.7 - i * 1.8, x = 1.4 + j * 1.9; if (i && j) tag(u, s, x, y, 1.75, 1.6, i === 2 && j > 1 ? "green" : "dark", .75, i === 2 && j > 1 ? "glow" : "milk"); else txt(u, s, x, y, 0, .7, "alu"); })); }),
+  prim: () => solo(u => dots(u, MAP.map(([s, x, y], i) => [s, x, y, i < 4 ? "green" : "dark"]), ROADS.map(([a, b, w], i) => [a, b, "", w, [1, 2, 3].includes(i) ? "green" : i === 5 ? "gold" : [4, 6].includes(i) ? "blue" : "dark"]), .7)),
+  kruskal: () => solo(u => { dots(u, MAP.map(([s, x, y]) => [s, x, y + 1.2, "dark"]), ROADS.map(([a, b, w], i) => [a, b, "", w, [1, 2, 5, 7].includes(i) ? "green" : i ? "dark" : "red"]), .7); [1, 2, 2, 3, 4, 4, 5, 8].forEach((w, i) => tag(u, w, (i - 3.5) * 1.55, -3.8, 1.4, 1.3, i < 4 ? "green" : i < 5 ? "red" : "dark", .7, i < 5 ? "glow" : "alu")); }),
+  dsu: () => solo(u => { dots(u, [[1, -3.2, 3, "green"], [2, -5.2, .4, "green"], [3, -1.2, .4, "green"], [4, -1.2, -2.2, "green"], [5, 4, 3, "orange"], [6, 4, .4, "orange"]], [[1, 0, ">", undefined, "green"], [2, 0, ">", undefined, "green"], [3, 2, ">", undefined, "green"], [5, 4, ">", undefined, "orange"]], .8); [1, 1, 1, 3, 5, 5].forEach((p, i) => { const x = (i - 2.5) * 1.8; txt(u, i + 1, x, -3.7, 0, .55, "alu"); tag(u, p, x, -4.9, 1.6, 1.4, i < 4 ? "green" : "orange", .7); }); }),
+  trie: () => solo(u => dots(u, [["", 0, 4, "dark"], ["C", 0, 1.7], ["A", 0, -.6, "gold"], ["N", -2.4, -3], ["T", 2.4, -3]].map((n, i) => i > 2 ? [...n, "gold"] : n), [[0, 1], [1, 2], [2, 3], [2, 4]], .85)),
+  stable: () => solo(u => { const c = ["blue", "dark", "green", "dark"], a = ["5 a", "3", "5 b", "1"], b = [3, 1, 0, 2]; a.forEach((s, i) => tag(u, s, (i - 1.5) * 3, 2, 2.5, 1.6, c[i], .85, c[i] === "dark" ? "alu" : "glow")); b.forEach((k, i) => { tag(u, a[k], (i - 1.5) * 3, -2, 2.5, 1.6, c[k], .85, c[k] === "dark" ? "alu" : "glow"); go(u, [[(k - 1.5) * 3, 1.1], [(i - 1.5) * 3, -1.1]], c[k] === "dark" ? "dark" : c[k], c[k] === "dark" ? .05 : .09); }); }),
+  interp: () => solo(u => { range(10).forEach(i => { tag(u, (i + 1) * 10, (i - 4.5) * 1.5, 0, 1.4, 1.5, i === 6 ? "green" : "dark", .6, i === 6 ? "glow" : "alu"); txt(u, i, (i - 4.5) * 1.5, -1.3, 0, .5, "alu"); }); txt(u, "70?", -6.7, 3, 0, .9, "green"); u.tube("green", [[-5.6, 3, 0], [-1, 3.2, 0], [1.6, 2.6, 0], [2.25, 1.5, 0]], .08); arrow(u, "green", 2.25, 1.15, 0, false, .24); txt(u, "(70 - 10) × 9 / 90 = 6", 0, -3, 0, .72, "milk"); }),
+  divide: () => solo(u => { const row = (a, x, y, m) => a.forEach((k, i) => tag(u, k, x + (i - (a.length - 1) / 2) * 1.55, y, 1.45, 1.45, m)); row([3, 9, 2, 7], 0, 3.8, "body"); row([3, 9], -3.4, 1, "blue"); row([2, 7], 3.4, 1, "orange"); row([9], -3.4, -1.8, "blue"); row([7], 3.4, -1.8, "orange"); row([9], 0, -4.4, "green"); [[-1.6, 2.9, -3, 1.9, "blue"], [1.6, 2.9, 3, 1.9, "orange"], [-3.4, .1, -3.4, -.9, "blue"], [3.4, .1, 3.4, -.9, "orange"], [-2.5, -2.4, -.95, -4, "green"], [2.5, -2.4, .95, -4, "green"]].forEach(([a, b, c, d, m]) => go(u, [[a, b], [c, d]], m, .08)); }),
+  dp: () => solo(u => { [1, 2, 3, 5, 8, ""].forEach((k, i) => { const x = (i - 2.5) * 2; tag(u, k, x, -.4, 1.8, 1.8, i === 4 ? "green" : i === 2 || i === 3 ? "blue" : "dark", 1, i > 1 && i < 5 ? "glow" : "milk"); txt(u, "f" + (i + 1), x, -2.1, 0, .6, "alu"); }); hop(u, -1, 2.9, .75, 2.2, "blue"); hop(u, 1, 2.75, .75, 1.1, "blue"); txt(u, "3 + 5 = 8", 0, -3.6, 0, .85, "milk"); }),
+  greedy: () => solo(u => { const coin = (k, x, y, m) => { u.cyl(m, 1.05, .4, x, y, 0, "z", 1.05, 56).cyl("chip", .85, .46, x, y, 0, "z", .85, 56); txt(u, k, x, y, .3, .85); }; txt(u, "6 =", -5.6, 1.6, 0, .95, "milk"); [4, 1, 1].forEach((k, i) => coin(k, -2.8 + i * 2.5, 1.6, "orange")); txt(u, "3", 5.6, 1.6, 0, .95, "orange"); txt(u, "6 =", -5.6, -1.6, 0, .95, "milk"); [3, 3].forEach((k, i) => coin(k, -2.8 + i * 2.5, -1.6, "green")); txt(u, "2", 5.6, -1.6, 0, .95, "green"); tick(u, 7.2, -1.5, .5); }),
+  bigO: () => solo(u => { [["3", "red"], ["n²", "green"], ["+ 5n", "red"], ["+ 20", "red"]].forEach(([s, m], i) => { const x = [-4.6, -2.3, 1, 4.6][i], w = [1.6, 2.4, 3.4, 3.2][i]; tag(u, s, x, 1.8, w, 1.8, m === "red" ? "dark" : m, .95, m === "red" ? "alu" : "glow"); if (m === "red") u.bar("red", V(x - w * .36, 1.1, 1), V(x + w * .36, 2.5, 1), .09); }); go(u, [[-2.3, .6], [-2.3, -.4], [0, -.4], [0, -1.2]], "green", .09); tag(u, "O(n²)", 0, -2.4, 5, 2, "green", 1.1); }),
+  // phần học thêm: Mạng máy tính
+  cwnd: () => solo(u => { [1, 2, 4, 8, 9, 10, 11, 12, 6, 7, 8].forEach((v, i) => { const x = (i - 5) * 1.3, h = v * .5; u.box(i === 7 ? "red" : i < 4 ? "green" : "blue", 1.1, h, .6, x, -3.4 + h / 2, 0, .06); txt(u, v, x, -3 + h, 0, .55, "milk"); }); for (let x = -7; x < 7; x += .9) u.box("gold", .5, .07, .1, x, .6, 0); txt(u, "SSTHRESH", -4.8, 1.3, 0, .55, "gold"); go(u, [[-7.2, -3.5], [7.8, -3.5]], "alu", .05); txt(u, "RTT", 8.6, -3.5, 0, .55, "alu"); }),
+  stopwait: () => ladder([["PKT 0", true, "body"], ["ACK 0", false, "green"], ["PKT 1", true, "red", true], ["PKT 1", true, "orange"], ["ACK 1", false, "green"]]),
+  gbn: () => pipelined(false), selrep: () => pipelined(true),
+  vlsm: () => solo(u => { [["/25", "126", 7.8, "blue"], ["/26", "62", 3.9, "green"], ["/27", "30", 1.95, "orange"], ["", "", 1.95, "dark"]].reduce((x, [s, n, w, m], i) => { u.box(m, w - .1, 2.2, .5, x + w / 2, 0, 0, .1); if (m !== "dark") u.box("chip", w - .34, 1.96, .56, x + w / 2, 0, 0, .06); if (s) { txt(u, s, x + w / 2, .4, .3, w < 2 ? .5 : .75); txt(u, n, x + w / 2, -.5, .3, w < 2 ? .5 : .65, m); } txt(u, "." + [0, 128, 192, 224][i], x + .5, -1.7, 0, .55, "alu"); return x + w; }, -7.8); txt(u, "192.168.1.0/24", 0, 2.2, 0, .8, "milk"); }),
+  ospf: () => solo(u => { const at = [["", -5.6, 0], ["", 0, 2.4], ["", 5.6, 0], ["", 0, -2.4]], way = (a, b, w, m) => { const [, x, y] = at[a], [, p, q] = at[b]; L2(u, [x, y], [p, q], m, .1); u.box("chip", 1.3, .9, .5, (x + p) / 2, (y + q) / 2, .1, .1); txt(u, w, (x + p) / 2, (y + q) / 2, .4, .7, m === "green" ? "green" : "alu"); }; way(0, 1, 1, "green"); way(1, 2, 1, "green"); way(0, 3, 10, "dark"); way(3, 2, 1, "dark"); at.forEach(([, x, y], i) => hub3(u, x, y, 1.15, i < 3 ? "green" : "dark")); }),
+  bgp: () => solo(u => { [["AS 10", -6.4, "blue"], ["AS 20", 0, "green"], ["AS 30", 6.4, "orange"]].forEach(([s, x, m], i) => { frame(u, m, x, 0, 4.4, 4.6); txt(u, s, x, 3.1, 0, .75, m); hub3(u, x, -1.2, .6, "dark"); [-1, 1].forEach(d => { if (x + d * 6 > -9 && x + d * 6 < 9) { L2(u, [x, -1.2], [x + d * 1.4, .8], "dark"); hub3(u, x + d * 1.4, .8, .65, m); } }); if (i) go(u, [[x - 4.2, .8], [x - 2.2, .8]], "gold", .1); }); }),
+  vlan: () => solo(u => { u.box("body", 11, 1.6, .8, 0, 2, 0, .15).box("chip", 10.7, 1.3, .86, 0, 2, 0, .08); range(6).forEach(i => { const m = i < 3 ? "blue" : "orange", x = (i - 2.5) * 1.8; u.box(m, 1.2, .8, .1, x, 2, .5, .08); go(u, [[x, 1.1], [x, -.7]], m, .06); mon(u, x, -1.7, .75, m); }); txt(u, "VLAN 10", -2.7, -3.7, 0, .7, "blue"); txt(u, "VLAN 20", 2.7, -3.7, 0, .7, "orange"); }),
+  crc: () => solo(u => { cells(u, "101110000", -1.6, 1.8, i => i < 6 ? "blue" : "dark"); txt(u, "÷", 4.4, 1.8, 0, 1, "alu"); cells(u, "1001", 7.4, 1.8, "orange"); go(u, [[2.2, .9], [2.2, -.8]], "green", .09); cells(u, "101110011", -1.6, -1.8, i => i < 6 ? "blue" : "green"); }),
+  hamming: () => solo(u => { cells(u, "0110011", 0, .8, i => [0, 1, 3].includes(i) ? "gold" : "blue", 1.5); range(7).forEach(i => txt(u, i + 1, (i - 3) * 1.58, -.9, 0, .6, [0, 1, 3].includes(i) ? "gold" : "alu")); txt(u, "1 + 4 = 5", 0, -2.6, 0, .85, "milk"); hop(u, -4.74, 1.2, 1.7, 1.9, "gold"); hop(u, 0, 1.5, 1.7, .9, "gold"); }),
+  aloha: () => solo(u => { const t = ["1.1..", "..1.1", "1...."], hit = [2, 0, 2, 0, 1]; t.forEach((r, i) => { mon(u, -6.8, 2.6 - i * 2.2, .85); [...r].forEach((b, j) => b === "1" ? tag(u, i + 1, -3.6 + j * 2.4, 2.6 - i * 2.2, 2.2, 1.5, hit[j] === 1 ? "green" : "red", .8) : u.box("dark", 2.2, .1, .1, -3.6 + j * 2.4, 2 - i * 2.2, 0)); }); hit.forEach((n, j) => { const x = -3.6 + j * 2.4; if (n === 1) tick(u, x, -3.8, .5); else if (n) cross(u, x, -3.8, .45); }); }),
+  dtrans: () => solo(u => { mon(u, -6, 0, 1.6); u.bar("dark", V(-3.8, -.2, -1), V(7, -.2, -1), .14); range(6).forEach(i => tag(u, i % 2, -2.9 + i * 1.05, -.2, 1, 1.2, "green", .6)); go(u, [[3.4, -.2], [5.2, -.2]], "green", .1); u.box("alu", 6.3, .07, .1, -.3, -1.6, 0); txt(u, "L", -.3, -2.3, 0, .8, "milk"); txt(u, "L / R", 1.5, 2.2, 0, 1.2, "milk"); }),
+  dprop: () => solo(u => { mon(u, -7, 0, 1.3); srv2(u, 7, 0, 1.1); u.bar("dark", V(-5.2, -.2, -1), V(5.4, -.2, -1), .14); travel(u, [[-5, -.2, .3], [5.2, -.2, .3]], .45, p => ball(p, "green", .34, 0, 0, 0), 1.5); go(u, [[-1, -1.7], [-5.2, -1.7]], "alu", .05); go(u, [[1, -1.7], [5.4, -1.7]], "alu", .05); txt(u, "d", 0, -1.7, 0, .8, "milk"); txt(u, "d / s", 0, 2.2, 0, 1.2, "milk"); }),
+  asymm: () => solo(u => { tag(u, "4", -7, 0, 2, 1.9, "body", 1.1); teeth(u, -3.5, 1.7, "green"); go(u, [[-5.7, 0], [-1.7, 0]], "green", .1); tag(u, "16", 0, 0, 2.6, 1.9, "red", 1.1); teeth(u, 3.5, 1.7, "orange"); go(u, [[1.6, 0], [5.7, 0]], "orange", .1); tag(u, "4", 7, 0, 2, 1.9, "body", 1.1); txt(u, "4^7 mod 33", -3.5, -1.5, 0, .6, "green"); txt(u, "16^3 mod 33", 3.5, -1.5, 0, .6, "orange"); }),
+  sign: () => solo(u => { page(u, -6.6, 0); go(u, [[-5, 0], [-3.4, 0]], "alu", .09); tag(u, "#A7F3", -1.2, 0, 4, 1.7, "blue", .85); teeth(u, 2.9, 1.6, "orange"); go(u, [[1.1, 0], [4.3, 0]], "orange", .1); page(u, 6.4, 0); u.cyl("gold", .85, .4, 7.3, -1.4, .3, "z", .85, 48); tick(u, 7.3, -1.35, .42, 1); }),
+  tls: () => ladder([["HELLO", true, "body"], ["CERT", false, "blue"], ["KEY", true, "orange"], ["#7F2A", false, "green"], ["#D31C", true, "green"]]),
   neumann: () => solo(u => {
     u.box("body", 8.4, 2.2, .3, 0, 2.8, 0, .1); [["ADD", "blue"], ["SUB", "blue"], ["5", "green"], ["7", "green"]].forEach(([s, m], i) => tag(u, s, (i - 1.5) * 1.95, 2.8, 1.8, 1.4, m, .6));
     u.box("body", 6.4, 2.8, .3, 0, -1.6, 0, .1); tag(u, "CU", -1.5, -1.6, 2.6, 1.9, "red", .8); tag(u, "ALU", 1.5, -1.6, 2.6, 1.9, "red", .8);
@@ -1573,6 +1648,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "transistor", "A tiny electric switch: a small current at B controls a large one between C and E. One chip holds billions."],
       ["moore", "all", "định luật Moore", "Gordon Moore nhận xét số transistor trên một con chip tăng gấp đôi sau khoảng 2 năm. Hàng số dưới là số năm.",
         "Moore's law", "Gordon Moore observed that the transistors on a chip double about every 2 years. The bottom row counts years."],
+      ["cpi", "all", "CPI", "Số nhịp trung bình cho mỗi lệnh. Càng nhỏ thì cùng xung nhịp càng chạy được nhiều lệnh.",
+        "CPI", "Average clock cycles per instruction. The lower it is, the more instructions run at the same clock rate."],
+      ["amdahl", "all", "định luật Amdahl", "Mức tăng tốc tối đa bị chặn bởi phần không cải tiến được. Giống đi máy bay nhanh gấp đôi mà vẫn kẹt xe ra sân bay.",
+        "Amdahl's law", "The best speedup is capped by the part you cannot improve. Like a plane twice as fast when you still sit in traffic to the airport."],
       ["disk", "track", "track", "Một vòng tròn dữ liệu trên mặt đĩa từ, còn gọi là rãnh. Giống một làn chạy trên sân vận động.",
         "track", "One ring of data on a disk surface. Like one lane of a running track."],
       ["disk", "sector", "sector", "Một đoạn ngắn của track, là đơn vị đọc ghi nhỏ nhất của đĩa, thường 512 byte hoặc 4 KB.",
@@ -1699,6 +1778,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "STUR", "Copies data from a register out to memory, the opposite of LDUR."],
       ["xzr", "all", "XZR", "Thanh ghi X31 của LEGv8, đọc lúc nào cũng ra 0, ghi gì vào cũng bị bỏ qua. Nhờ nó mà chép thanh ghi chỉ cần một lệnh ORR.",
         "XZR", "Register 31 in LEGv8. It always reads as 0 and ignores writes. With it, one ORR copies a register."],
+      ["flags", "all", "cờ trạng thái", "Bốn bit N, Z, C, V ghi lại tính chất của phép tính vừa xong, để lệnh nhảy dựa vào đó.",
+        "condition flags", "Four bits N, Z, C, V that record facts about the last result, for branches to test."],
+      ["modes", "all", "chế độ định địa chỉ", "Các cách một lệnh chỉ ra chỗ lấy dữ liệu: ngay trong lệnh, trong thanh ghi, hay trong bộ nhớ.",
+        "addressing mode", "The ways an instruction says where its data is: inside the instruction, in a register or in memory."],
       ["risc", "all", "RISC", "Tập lệnh ít và đơn giản, các lệnh thường dài bằng nhau nên dễ chạy nhanh. Trong hình, lệnh LEGv8 nào cũng 4 byte. ARM, MIPS và RISC-V đều thuộc nhóm này.",
         "RISC", "A small set of simple instructions, usually of equal length, easy to run fast. Here every LEGv8 instruction is 4 bytes. ARM, MIPS and RISC-V are all RISC."],
       ["cisc", "all", "CISC", "Tập lệnh nhiều và phức tạp, lệnh dài ngắn khác nhau. Trong hình, lệnh x86 dài từ 1 tới 6 byte, và một lệnh ADD vừa đọc, vừa cộng, vừa ghi bộ nhớ.",
@@ -1745,6 +1828,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "text segment", "Holds the program's machine instructions, usually read-only."],
       ["sp", "all", "con trỏ ngăn xếp", "Thanh ghi SP, luôn chỉ vào đỉnh ngăn xếp. Ngăn xếp mọc xuống nên muốn cất thêm thì trừ SP, xong thì cộng trả lại.",
         "stack pointer", "The SP register always points to the top of the stack. The stack grows down, so subtract from SP to store and add back when done."],
+      ["frame", "all", "khung ngăn xếp", "Vùng trên ngăn xếp dành riêng cho một lần gọi hàm. Hàm xong thì cả khung được bỏ.",
+        "stack frame", "The area of the stack reserved for one function call. When the function ends the whole frame goes."],
       ["ra", "all", "địa chỉ trả về", "Lệnh BL cất chỗ cần quay lại vào thanh ghi LR (X30), hết hàm thì BR LR nhảy về đó. Hàm gọi tiếp hàm khác phải cất LR vào ngăn xếp.",
         "return address", "BL saves where to come back in LR (X30), and BR LR jumps back. A function that calls another must keep LR on the stack."],
     ]],
@@ -1781,10 +1866,22 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "write back", "Step 5 (WB): put the result back into a register."],
       ["pipeline", "all", "pipeline", "Kỹ thuật đường ống: lệnh sau bắt đầu khi lệnh trước chưa xong. Giống giặt mẻ hai trong lúc mẻ một đang sấy.",
         "pipeline", "The next instruction starts before the last one ends. Like washing load two while load one dries."],
+      ["hzStruct", "all", "xung đột cấu trúc", "Hai lệnh cùng cần một khối phần cứng trong một nhịp. Giống hai người cùng muốn dùng một máy giặt.",
+        "structural hazard", "Two instructions need the same hardware unit in one cycle. Like two people wanting one washing machine."],
+      ["hzData", "all", "xung đột dữ liệu", "Lệnh sau cần kết quả mà lệnh trước chưa kịp ghi vào thanh ghi.",
+        "data hazard", "A later instruction needs a result that an earlier one has not written to its register yet."],
+      ["forward", "all", "chuyển tiếp", "Đưa kết quả từ giữa pipeline thẳng về ngõ vào ALU, không chờ ghi vào thanh ghi. Còn gọi là bypass.",
+        "forwarding", "Sending a result from mid-pipeline straight back to the ALU input, without waiting for the register write. Also called bypassing."],
+      ["hzCtrl", "all", "xung đột điều khiển", "Gặp lệnh nhảy thì chưa biết ngay lệnh kế nằm ở đâu, nên có thể nạp nhầm. Giống tới ngã rẽ mà chưa kịp xem bản đồ.",
+        "control hazard", "At a branch the next address is not known yet, so the wrong instructions may be fetched. Like reaching a fork before checking the map."],
+      ["predict", "all", "đoán nhánh", "CPU đoán lệnh nhảy có nhảy hay không rồi chạy tiếp luôn. Đoán sai thì xóa phần đã lỡ làm.",
+        "branch prediction", "The CPU guesses whether a branch jumps and keeps going. A wrong guess throws away the work done since."],
     ]],
     ["Phân cấp bộ nhớ", "Memory hierarchy", [
       ["pyramid", "all", "phân cấp bộ nhớ", "Càng lên cao càng nhanh, càng đắt và càng nhỏ. Giống đồ trên bàn, trong ngăn kéo, rồi ngoài kho.",
         "memory hierarchy", "Higher levels are faster, pricier and smaller. Like your desk, your drawer, then the warehouse."],
+      ["local", "all", "tính cục bộ", "Chương trình hay dùng lại thứ vừa dùng, và hay dùng thứ nằm cạnh. Nhờ vậy cache nhỏ mà vẫn hiệu quả.",
+        "locality", "Programs tend to reuse what they just used and to use what sits next to it. That is why a small cache works."],
       ["inside", "cache", "cache", "Bộ nhớ đệm nhanh giữa CPU và RAM, giữ dữ liệu hay dùng.",
         "cache", "Fast memory between the CPU and RAM for data used often."],
       ["hit", "all", "cache hit", "Dữ liệu CPU cần đã nằm sẵn trong cache nên lấy được ngay. Giống mở tủ lạnh thấy có sẵn sữa.",
@@ -1809,6 +1906,18 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "LRU", "When the cache is full, the block unused for the longest time goes out. Like clearing out clothes you stopped wearing."],
       ["lfu", "all", "LFU", "Cache đầy thì bỏ khối được dùng ít lần nhất.",
         "LFU", "When the cache is full, the block used the fewest times goes out."],
+      ["wthrough", "all", "ghi thẳng", "Mỗi lần ghi vào cache thì ghi luôn xuống bộ nhớ. Dữ liệu hai nơi luôn khớp nhau nhưng tốn nhiều lần ghi.",
+        "write-through", "Every write to the cache also goes to memory. Both copies always agree, at the price of many writes."],
+      ["wback", "all", "ghi sau", "Chỉ ghi vào cache, đánh dấu khối là đã sửa. Khi khối bị thay mới chép xuống bộ nhớ.",
+        "write-back", "Write only to the cache and mark the block as changed. Copy it to memory only when it is evicted."],
+      ["amat", "all", "AMAT", "Thời gian truy cập bộ nhớ trung bình, tính cả lần trúng lẫn lần trượt cache.",
+        "AMAT", "Average memory access time, counting both cache hits and misses."],
+      ["vmem", "all", "bộ nhớ ảo", "Mỗi chương trình thấy một vùng địa chỉ riêng rất lớn, còn dữ liệu thật nằm rải rác trong RAM và ổ đĩa.",
+        "virtual memory", "Each program sees its own large address space, while the real data is scattered over RAM and disk."],
+      ["ptable", "all", "bảng trang", "Bảng cho biết mỗi trang ảo đang nằm ở khung nào của RAM. Mỗi chương trình có một bảng riêng.",
+        "page table", "A table telling which RAM frame holds each virtual page. Every program has its own."],
+      ["tlb", "all", "TLB", "Cache nhỏ nằm trong CPU, nhớ các kết quả đổi địa chỉ vừa dùng, để khỏi tra bảng trang trong RAM mỗi lần.",
+        "TLB", "A small cache inside the CPU that remembers recent address translations, so the page table in RAM is not read each time."],
     ]],
     ["Bus và vào ra", "Buses and I/O", [
       ["system", "addr", "bus địa chỉ", "Mang địa chỉ từ CPU tới bộ nhớ hoặc cổng vào ra, đi một chiều.",
@@ -1907,6 +2016,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "2-3-4 tree", "Each node holds 1 to 3 keys, so inner nodes have 2, 3 or 4 children. A close relative of the red-black tree."],
       ["btree", "all", "cây B", "Mỗi nút chứa nhiều khóa và nhiều con, hay dùng cho dữ liệu trên đĩa.",
         "B-tree", "Each node holds many keys and children. Common for data stored on disk."],
+      ["trie", "all", "trie", "Cây lưu các từ theo từng chữ cái, các từ chung phần đầu thì chung đường đi. Dùng để gợi ý khi gõ. Nút vàng là hết một từ.",
+        "trie", "A tree that stores words letter by letter, so words with the same beginning share a path. Used for typing suggestions. Gold nodes end a word."],
       ["heap", "all", "max-heap", "Nút cha luôn lớn hơn hoặc bằng nút con nên số lớn nhất nằm ở gốc. Cất gọn trong mảng: con của ô i là 2i + 1 và 2i + 2.",
         "max-heap", "Every parent is at least as large as its children, so the maximum sits at the root. It fits in an array: the children of i are 2i + 1 and 2i + 2."],
       ["minheap", "all", "min-heap", "Nút cha luôn nhỏ hơn hoặc bằng nút con nên số nhỏ nhất nằm ở gốc. Dijkstra và Prim hay dùng nó làm hàng đợi ưu tiên.",
@@ -1963,8 +2074,18 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "topological sort", "Orders vertices so every arrow points forward, like courses by prerequisites. Impossible if the graph has a cycle."],
       ["short", "all", "đường đi ngắn nhất", "Đường có tổng trọng số nhỏ nhất, ở đây từ A tới F là 12. Thuật toán Dijkstra tìm được khi không có cạnh âm.",
         "shortest path", "The path with the smallest total weight, here 12 from A to F. Dijkstra finds it when no edge is negative."],
+      ["dijkstra", "all", "thuật toán Dijkstra", "Tìm đường ngắn nhất từ một đỉnh: mỗi lần chốt đỉnh gần nhất rồi tính lại các đỉnh kề. Số xanh là khoảng cách đã chốt.",
+        "Dijkstra's algorithm", "Finds the shortest ways from one vertex: fix the nearest one each time, then update its neighbours. Green numbers are fixed distances."],
+      ["bellman", "all", "thuật toán Bellman-Ford", "Tìm đường ngắn nhất kể cả khi có cạnh âm: lặp nhiều lượt, mỗi lượt thử lại mọi cạnh.",
+        "Bellman-Ford algorithm", "Finds shortest paths even with negative edges: make several rounds and retry every edge in each."],
       ["mst", "all", "cây khung nhỏ nhất", "Nối mọi đỉnh với tổng trọng số nhỏ nhất, ở đây là 13. Dùng Prim hoặc Kruskal. Giống kéo dây điện ít tốn dây nhất.",
         "minimum spanning tree", "Connects every vertex with the least total weight, here 13. Use Prim or Kruskal. Like wiring a village with the least cable."],
+      ["prim", "all", "thuật toán Prim", "Dựng cây khung nhỏ nhất bằng cách lan ra từ một đỉnh, mỗi lần thêm cạnh nhẹ nhất nối ra ngoài.",
+        "Prim's algorithm", "Builds a minimum spanning tree by growing from one vertex, always adding the lightest edge to the outside."],
+      ["kruskal", "all", "thuật toán Kruskal", "Dựng cây khung nhỏ nhất bằng cách xét cạnh từ nhẹ tới nặng, bỏ cạnh nào tạo vòng.",
+        "Kruskal's algorithm", "Builds a minimum spanning tree by taking edges from light to heavy and skipping any that close a loop."],
+      ["dsu", "all", "Union-Find", "Quản lý các nhóm rời nhau, trả lời rất nhanh hai phần tử có cùng nhóm không và gộp hai nhóm. Còn gọi là DSU.",
+        "Union-Find", "Keeps separate groups, quickly tells whether two items share one, and merges groups. Also called DSU."],
     ]],
     ["Sắp xếp", "Sorting", [
       ["selection", "all", "sắp xếp chọn", "Mỗi lượt tìm số nhỏ nhất trong phần còn lại rồi đổi lên đầu phần đó. Luôn mất O(n^2).",
@@ -1991,14 +2112,26 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "counting sort", "Counts how often each value appears, then writes them back in order. Very fast when values span a small range."],
       ["inversion", "all", "nghịch thế", "Cặp số mà số đứng trước lại lớn hơn số đứng sau. Dãy đã xếp xong thì không còn cặp nào. Sắp xếp trộn đếm được chúng trong O(n log n).",
         "inversion", "A pair where the earlier number is larger than the later one. A sorted list has none. Merge sort can count them in O(n log n)."],
+      ["stable", "all", "tính ổn định", "Cách sắp xếp giữ nguyên thứ tự ban đầu của các phần tử bằng nhau. Ở đây hai số 5 vẫn giữ thứ tự a rồi b.",
+        "stable sorting", "A sort that keeps equal elements in their original order. Here the two 5s stay in the order a, then b."],
     ]],
     ["Tìm kiếm và độ phức tạp", "Searching and complexity", [
       ["linear", "all", "tìm kiếm tuyến tính", "Xem lần lượt từng ô từ đầu tới khi gặp. Dãy chưa sắp xếp vẫn dùng được, mất O(n).",
         "linear search", "Checks each cell in turn. Works on unsorted data and takes O(n)."],
       ["binSearch", "all", "tìm kiếm nhị phân", "Nhìn vào giữa rồi bỏ đi một nửa, như tra từ điển. Mất O(log n) nhưng dãy phải được sắp xếp.",
         "binary search", "Looks at the middle and discards half, like using a dictionary. O(log n), but the data must be sorted."],
+      ["interp", "all", "tìm kiếm nội suy", "Đoán vị trí dựa vào giá trị, như mở từ điển gần cuối để tìm chữ V. Nhanh khi các số cách đều nhau.",
+        "interpolation search", "Guess the place from the value, like opening a dictionary near the end for V. Fast when the numbers are evenly spread."],
       ["recursion", "all", "đệ quy", "Hàm tự gọi lại chính nó với bài toán nhỏ hơn, tới khi gặp trường hợp dừng. Giống búp bê Nga.",
         "recursion", "A function that calls itself on a smaller problem until it hits a base case. Like Russian dolls."],
+      ["divide", "all", "chia để trị", "Chia bài toán lớn thành các bài nhỏ cùng dạng, giải từng bài rồi ghép lại. Sắp xếp trộn làm theo cách này.",
+        "divide and conquer", "Split a big problem into smaller ones of the same kind, solve each and combine. Merge sort works this way."],
+      ["dp", "all", "quy hoạch động", "Giải mỗi bài toán con đúng một lần rồi ghi vào bảng để dùng lại. Ở đây mỗi ô bằng tổng hai ô trước.",
+        "dynamic programming", "Solve each subproblem once and store it in a table for reuse. Here every cell is the sum of the two before it."],
+      ["greedy", "all", "thuật toán tham lam", "Mỗi bước chọn cái tốt nhất ngay lúc đó và không sửa lại. Nhanh, nhưng không phải bài nào cũng đúng.",
+        "greedy algorithm", "At each step take what looks best now and never change it. Fast, but not right for every problem."],
+      ["bigO", "all", "ký hiệu O lớn", "Cho biết số bước tăng nhanh cỡ nào khi dữ liệu lớn dần, bỏ qua hằng số và phần nhỏ.",
+        "big O notation", "Says how fast the number of steps grows as the data grows, ignoring constants and smaller terms."],
       ["growth", "one", "hằng số", "O(1): dữ liệu nhiều tới đâu số bước vẫn vậy. Ví dụ: đọc a[5].",
         "constant time", "O(1): the same number of steps for any data size. Example: reading a[5]."],
       ["growth", "log", "logarit", "O(log n): dữ liệu gấp đôi chỉ thêm một bước. Ví dụ: tìm kiếm nhị phân.",
@@ -2143,10 +2276,18 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "UDP", "Just sends, with no acknowledgements. Lost data stays lost. Light and fast, good for calls and games."],
       ["congestion", "all", "tắc nghẽn", "Quá nhiều gói tin cùng đổ vào một chỗ hẹp, phải chờ hoặc bị bỏ. Giống kẹt xe đầu cầu. TCP thấy vậy thì gửi chậm lại.",
         "congestion", "Too many packets reach a narrow spot, so they wait or get dropped. Like a traffic jam. TCP slows down when it happens."],
+      ["cwnd", "all", "khởi động chậm", "TCP dò sức chứa của mạng: cửa sổ gấp đôi mỗi vòng, tới ngưỡng thì chỉ tăng thêm 1. Cột đỏ là lúc mất gói.",
+        "slow start", "TCP probes how much the network can take: the window doubles each round, then grows by 1 past the threshold. The red bar is a loss."],
       ["flow", "all", "điều khiển luồng", "Bên nhận báo còn bao nhiêu chỗ chứa để bên gửi không gửi quá nhanh. Giống rót nước nhìn mực ly.",
         "flow control", "The receiver says how much room is left so the sender does not go too fast. Like watching the glass while pouring."],
       ["window", "all", "cửa sổ trượt", "Các đoạn được phép gửi mà chưa cần chờ báo nhận. Nhận báo xong thì khung trượt tới.",
         "sliding window", "The segments that may be sent without waiting for acknowledgement. The frame slides on as acknowledgements arrive."],
+      ["stopwait", "all", "dừng và chờ", "Gửi một gói, chờ báo nhận rồi mới gửi gói sau. Đơn giản nhưng đường truyền rảnh phần lớn thời gian.",
+        "stop-and-wait", "Send one packet, wait for its acknowledgement, then send the next. Simple, but the link sits idle most of the time."],
+      ["gbn", "all", "Go-Back-N", "Gửi liên tiếp nhiều gói. Mất một gói thì gửi lại gói đó và mọi gói sau nó.",
+        "Go-Back-N", "Send many packets in a row. If one is lost, resend it and everything after it."],
+      ["selrep", "all", "Selective Repeat", "Gửi liên tiếp nhiều gói, chỉ gửi lại đúng gói bị mất. Bên nhận cất tạm các gói tới sớm.",
+        "Selective Repeat", "Send many packets in a row and resend only the lost one. The receiver stores early packets."],
       ["resend", "all", "truyền lại", "Chờ quá giờ mà không thấy báo nhận thì gửi đoạn đó thêm lần nữa.",
         "retransmission", "If no acknowledgement arrives before the timer ends, the segment is sent again."],
       ["fast", "all", "truyền lại nhanh", "Nhận ba ACK lặp lại giống nhau thì TCP hiểu là mất gói và gửi lại ngay, không đợi hết giờ.",
@@ -2165,6 +2306,8 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "prefix length", "How many leading bits belong to the network. /24 leaves 8 bits, so 256 addresses with 254 usable."],
       ["subnet", "all", "mạng con", "Chia một mạng lớn thành nhiều mạng nhỏ. Mỗi mạng /26 có 64 địa chỉ, dùng được 62 cho máy.",
         "subnet", "A large network split into smaller ones. Each /26 has 64 addresses, 62 usable for machines."],
+      ["vlsm", "all", "VLSM", "Chia một mạng thành các mạng con to nhỏ khác nhau theo đúng số máy cần, để đỡ phí địa chỉ.",
+        "VLSM", "Split a network into subnets of different sizes that match the hosts needed, so fewer addresses are wasted."],
       ["bcAddr", "all", "địa chỉ quảng bá", "Địa chỉ cuối của mạng, phần host toàn bit 1. Gửi tới đây là mọi máy trong mạng đều nhận.",
         "broadcast address", "The last address of a network, with all host bits set to 1. Everyone in the network receives it."],
       ["priv", "all", "địa chỉ riêng", "Ba dải IP dành cho mạng nội bộ, không đi ra Internet được. Nhà nào cũng dùng lại được nên cần NAT.",
@@ -2181,6 +2324,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "routing table", "A router looks here to decide where a packet goes next. The 0.0.0.0 row is the default route."],
       ["rip", "all", "RIP", "Các router định kỳ gửi bảng định tuyến cho nhau và chọn đường qua ít router nhất. Quá 15 chặng thì coi như không tới được.",
         "RIP", "Routers regularly share their tables and pick the path with the fewest hops. More than 15 hops counts as unreachable."],
+      ["ospf", "all", "OSPF", "Mỗi router biết cả bản đồ mạng rồi tự tính đường rẻ nhất bằng Dijkstra. Số trên đường là giá.",
+        "OSPF", "Every router knows the whole map and works out the cheapest way with Dijkstra. Numbers on the links are costs."],
+      ["bgp", "all", "BGP", "Giao thức định tuyến giữa các nhà mạng và tổ chức lớn. Nhờ nó mà các mạng riêng ghép thành Internet.",
+        "BGP", "The routing protocol between carriers and large organisations. It is what joins separate networks into the internet."],
       ["ping", "all", "ping", "Gửi gói ICMP hỏi máy kia có đó không, rồi đo thời gian đi và về.",
         "ping", "Sends an ICMP packet to ask whether a machine is there, and times the round trip."],
       ["ttl", "all", "TTL", "Số chặng gói tin còn được đi. Qua mỗi router trừ 1, về 0 thì bị bỏ, để không chạy vòng mãi.",
@@ -2193,18 +2340,26 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "MAC address", "A 48-bit address tied to the network card. The first three bytes identify the maker."],
       ["macTable", "all", "bảng MAC", "Switch ghi lại địa chỉ MAC nào nằm ở cổng nào, học dần từ các khung gửi tới. Chưa biết thì gửi ra mọi cổng còn lại.",
         "MAC table", "A switch notes which MAC address is on which port, learning from incoming frames. If unknown, it floods all other ports."],
+      ["vlan", "all", "VLAN", "Chia một switch thành nhiều mạng tách biệt bằng cấu hình, không cần mua thêm thiết bị. Mỗi màu là một mạng.",
+        "VLAN", "Splits one switch into separate networks by settings alone, with no extra hardware. Each colour is one network."],
       ["arp", "all", "ARP", "Hỏi cả mạng \"ai có địa chỉ IP này?\", đúng máy đó trả lời bằng địa chỉ MAC của nó.",
         "ARP", "Asks the whole network \"who has this IP address?\", and that machine replies with its MAC address."],
       ["parity", "parity", "bit chẵn lẻ", "Bit thêm vào để tổng số bit 1 là số chẵn. Nhận được số lẻ là biết có lỗi.",
         "parity bit", "An extra bit that makes the count of 1s even. An odd count means something went wrong."],
       ["checksum", "all", "checksum", "Cộng dữ liệu lại rồi gửi kèm tổng. Bên nhận tự cộng lại, lệch là có lỗi.",
         "checksum", "Adds up the data and sends the total along. The receiver adds again, and a mismatch means an error."],
+      ["crc", "all", "CRC", "Mã phát hiện lỗi: phần dư của phép chia dữ liệu cho một số đã thống nhất, gắn vào cuối. Ethernet và Wi-Fi đều dùng.",
+        "CRC", "An error-detecting code: the remainder of dividing the data by an agreed number, added at the end. Ethernet and Wi-Fi use it."],
+      ["hamming", "all", "mã Hamming", "Thêm vài bit kiểm tra để vừa biết có lỗi, vừa biết đúng bit nào sai mà sửa. Ô vàng là bit kiểm tra.",
+        "Hamming code", "Adds a few check bits that reveal an error and also which bit is wrong, so it can be fixed. Gold cells are check bits."],
       ["tdm", "all", "TDM", "Ghép kênh theo thời gian: mỗi máy lần lượt được dùng cả đường truyền trong một khe ngắn. Giống thay phiên nhau nói.",
         "TDM", "Time-division multiplexing: each machine gets the whole line for a short slot in turn. Like taking turns to speak."],
       ["fdm", "all", "FDM", "Ghép kênh theo tần số: các máy gửi cùng lúc, mỗi máy một dải riêng. Giống các đài radio.",
         "FDM", "Frequency-division multiplexing: machines send together, each on its own band. Like radio stations."],
       ["csma", "all", "CSMA", "Đa truy cập cảm nhận sóng mang: nghe xem đường truyền có rảnh không rồi mới gửi. Giống chờ người khác nói xong.",
         "CSMA", "Carrier-sense multiple access: listen for a free line before sending. Like waiting for others to finish talking."],
+      ["aloha", "all", "ALOHA", "Cách chia sẻ đường truyền đơn giản nhất: có dữ liệu thì gửi, đụng thì chờ ngẫu nhiên rồi gửi lại. Khe đỏ là đụng độ.",
+        "ALOHA", "The simplest way to share a line: send when you have data, and after a collision wait a random time. Red slots are collisions."],
       ["collide", "all", "đụng độ", "Hai máy gửi cùng lúc trên một đường dây nên tín hiệu lẫn vào nhau, phải gửi lại.",
         "collision", "Two machines send at once on a shared line, so the signals mix and must be sent again."],
       ["collisionDomain", "all", "miền đụng độ", "Vùng mà hai máy gửi cùng lúc sẽ đụng nhau. Mỗi cổng của switch hay router là một vùng riêng, ở đây có 6 màu là 6 vùng.",
@@ -2233,6 +2388,10 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "throughput", "The data that really gets through each second, never more than the bandwidth. A wide road with few cars still scores low."],
       ["latency", "all", "độ trễ", "Thời gian để dữ liệu đi từ đầu này tới đầu kia. Cao thì chơi game bị giật.",
         "latency", "The time data takes to get from one end to the other. High values make games lag."],
+      ["dtrans", "all", "trễ truyền", "Thời gian đẩy hết các bit của gói lên đường dây. Gói càng lớn hoặc đường càng chậm thì càng lâu.",
+        "transmission delay", "The time to push all bits of a packet onto the link. Bigger packets or slower links take longer."],
+      ["dprop", "all", "trễ lan truyền", "Thời gian một bit chạy từ đầu này tới đầu kia của đường dây. Chỉ phụ thuộc khoảng cách.",
+        "propagation delay", "The time one bit takes to run from one end of the link to the other. It depends on distance only."],
       ["loss", "all", "mất gói", "Gói tin rơi dọc đường, thường vì router hết chỗ chứa. TCP sẽ gửi lại, UDP thì không.",
         "packet loss", "Packets dropped on the way, often because a router ran out of room. TCP resends them, UDP does not."],
     ]],
@@ -2243,13 +2402,19 @@ const BANK = { // mỗi môn gồm các chương: [tên chương, tên tiếng A
         "DMZ", "A buffer between two firewalls for servers the public can reach. If one is taken over, the inner network still has a wall."],
       ["encrypt", "all", "mã hóa", "Dùng khóa biến nội dung thành thứ không đọc được. Ai có đúng khóa mới mở ra được.",
         "encryption", "Uses a key to make a message unreadable. Only someone with the right key can open it."],
+      ["asymm", "all", "mã hóa khóa công khai", "Mỗi người có hai khóa: khóa công khai để người khác mã hóa, khóa riêng để mình mở. Không cần gửi khóa bí mật cho nhau.",
+        "public-key encryption", "Everyone has two keys: a public one for others to encrypt with and a private one to open. No secret key has to be sent."],
+      ["sign", "all", "chữ ký số", "Chứng minh ai là người gửi và nội dung chưa bị sửa. Ký bằng khóa riêng, ai cũng kiểm tra được bằng khóa công khai.",
+        "digital signature", "Proves who sent a message and that it was not changed. Signed with a private key, checked by anyone with the public key."],
+      ["tls", "all", "TLS", "Lớp bảo mật nằm giữa HTTP và TCP: kiểm tra đúng máy chủ rồi thống nhất một khóa để mã hóa mọi thứ. Trước đây gọi là SSL.",
+        "TLS", "The security layer between HTTP and TCP: it checks the server and agrees on a key to encrypt everything. Formerly called SSL."],
       ["ddos", "all", "DDoS", "Rất nhiều máy cùng gửi yêu cầu để máy chủ quá tải, không phục vụ được người dùng thật.",
         "DDoS", "Many machines flood a server with requests until it cannot serve real users."],
     ]],
   ],
 };
 const TOPICS = Object.fromEntries(Object.entries(BANK).map(([k, v]) => [k, v.flatMap(c => c[2])])), ALL = Object.values(TOPICS).flat();
-const M = {}, FLAT = new Set(TOPICS.dsa.map(q => q[0]));
+const M = {}, SOLID = new Set(["pc", "transistor", "disk", "system", "inside", "lan", "media", "satellite", "tower", "openBox"]), FLAT = new Set(ALL.map(q => q[0]).filter(k => !SOLID.has(k))); // chỉ vật sờ được mới dựng 3D, khái niệm thì vẽ phẳng cho dễ đọc
 function modelOf(k) { // dựng mô hình khi cần tới lần đầu, để trang mở nhanh dù có nhiều câu hỏi
   if (k.svg) return k; if (M[k]) return M[k]; // k.svg: hình có sẵn, như lời giải ở trang kết quả
   if (FLAT.has(k)) { flatNow = true; const m = MAKE[k](); flatNow = false; return M[k] = flatten(m); }
@@ -2304,7 +2469,7 @@ function wear(on) { for (const m of lit) { m.material = on ? m.userData.real : m
 const SAME = { "system:cpu": "pc:cpu", "system:mem": "pc:ram", "system:disk": "pc:hdd", "chain:mem": "pc:ram", "datapath:regs": "inside:regs", "datapath:alu": "inside:alu" }; for (const k of ["denorm", "inf", "nan"]) for (const p of ["sign", "exp", "frac"]) SAME[k + ":" + p] = "float:" + p;
 for (const k of ["and", "or", "xor", "not", "nand", "nor", "xnor"]) SAME["adder:" + k] = SAME["half:" + k] = SAME[k + ":all"] = "gates:" + k; // k:all là tên cũ, còn nằm trong tiến độ đã lưu
 const BY_ID = Object.fromEntries(ALL.map(q => [q[0] + ":" + q[1], q])), askOf = (k, p) => BY_ID[k + ":" + p] ?? BY_ID[SAME[k + ":" + p]];
-const around = q => { const m = modelOf(q[0]); return m.svg ? [] : Object.keys(m.p).map(p => askOf(q[0], p)).filter(x => x && x !== q); }; // những câu hỏi khác bấm tới được từ mô hình này
+const around = q => { const m = modelOf(q[0]); return Object.keys(m.p).map(p => askOf(q[0], p)).filter(x => x && x !== q); }; // những câu hỏi khác bấm tới được từ mô hình này
 const poseOf = (q, whole) => q[0] + ":" + (whole ? "" : q[1]);
 function focus(q, whole) { // whole: cho cả mô hình hiện thật. Thứ cũ mờ đi trước, thứ mới mới hiện lên
   seen = [q, whole]; clearTimeout(swapping); paint(q); const same = cur === modelOf(q[0]);
@@ -2318,7 +2483,7 @@ function put(q, whole) {
   const m = modelOf(q[0]), swap = cur !== m, phone = isPhone(), far = view === "home" || view === "choose" || view === "result" || view === "library" && isStacked(), aspect = view === "library" ? stage().width / innerHeight : camera.aspect;
   if (swap) { if (cur) cur.g.visible = false; cur = m; m.g.visible = true; reveal = calm ? 1 : 0; snap = true; }
   $("flat").hidden = !m.svg; if (m.svg) { // hình phẳng: không cần máy quay, chỉ tô sáng phần đang nói tới
-    part = null; lit = []; fly = null; const p = whole ? null : m.p[q[1]]; m.svg.classList.toggle("part", !!p); if (m.svg.matches(".fig")) for (const g of m.svg.children) g.setAttribute("class", "u" + (p?.on.includes(g) ? " on" : p?.side.includes(g) ? " side" : "")); if (swap) $("flat").replaceChildren(m.svg); return;
+    part = null; lit = []; fly = null; const p = whole ? null : m.p[q[1]]; m.svg.classList.toggle("part", !!p); if (m.fit) m.fit(p); if (m.fit) for (const g of m.svg.children) g.setAttribute("class", "u" + (p?.on.includes(g) ? " on" : (p?.side ?? m.whole).includes(g) ? " side" : "") + (["library", "play"].includes(view) && around(q).length ? " tap" : "")); if (swap) $("flat").replaceChildren(m.svg); return;
   }
   part = whole ? { u: m.units.filter(u => !u.only), out: ZERO } : m.p[q[1]]; const on = [...part.u, ...(part.show ?? [])]; for (const u of m.units) if (u.only) u.g.visible = on.includes(u);
   lit = on.flatMap(u => u.meshes); wear(true);
@@ -2392,9 +2557,9 @@ const TEXT = {
     howTitle: "Gọi tên nó. Tự\u00a0tay chạy nó.", s1: "Gọi tên bộ phận", s1p: "Thứ nhìn thấy ngoài đời, như RAM hay router, thì hiện thành mô hình 3D. Phần nào sáng lên, bạn gõ tên phần đó, có dấu hay không dấu đều được.",
     s2: "Tự tay làm phần còn lại", s2p: "Khái niệm thì phải làm mới hiểu: bật bit, chọn đường cho gói tin, gạt sang hai bên, kéo thẻ vào ô, hoặc bắt bước máy làm sai.", s3: "Đúng thì xong, sai thì gặp lại", s3p: "Câu đúng được lưu và không hỏi lại. Làm sai thì thử lại ngay được, hoặc để lượt sau gặp lại. Không tính giờ, nghỉ lúc nào cũng được.",
     sysText: "Gọi tên linh kiện trên dàn máy thật, rồi làm thay CPU: đổi số, chạy từng lệnh LEGv8, tìm chỗ cho dữ liệu trong cache.", dsaText: "Môn này bạn làm thay cho máy: gạt số quanh chốt, kéo lại con trỏ, bắt bước máy chạy sai. Làm sai thì có ngay lời giải để bạn đọc vì sao.", netText: "Gọi tên thiết bị, rồi đi theo một gói tin: bắt tay TCP, chia mạng con, chọn đường, bắt switch chuyển nhầm.",
-    libTitle: "Muốn soi kỹ, cứ thong thả.", libText: n => `Thư viện có đủ ${n} phần và không tính giờ. Tìm bằng tên tiếng Việt hoặc tiếng Anh, xem hình, rồi đọc ý chính, công thức và chỗ dễ nhầm của từng phần.`, libOpen: "Mở thư viện",
+    libTitle: "Chưa biết thì vào đây học.", libText: n => `Thư viện có ${n} phần. Phần nào cũng có hình, cách hoạt động từng bước, ví dụ tính sẵn, ý cần nhớ và chỗ dễ nhầm. Chương nào cũng có bảng tra nhanh.`, libOpen: "Mở thư viện",
     about: "Tên gọi có thể hơi khác giữa các giáo trình, khi đó cứ theo lớp của bạn. Chế độ đấu 1v1 đang được làm.", toTop: "Lên đầu trang", code: "GitHub",
-    points: "Cần nhớ", trap: "Dễ nhầm", said: "Có nhắc tới trong bài", search: "Tìm tên hoặc ý, ví dụ: cổng 53", none: "Không tìm thấy phần nào. Thử từ ngắn hơn hoặc tên tiếng Anh.", legend: "Chấm xanh là phần bạn đã làm đúng khi chơi.", back: "Danh sách", prev: "Phần trước", next: "Phần sau",
+    works: "Cách hoạt động", sample: "Ví dụ", code_: "Viết bằng mã", near: "Đọc thêm", glance: "Tra nhanh", inside: "Trong chương này", overview: "Tổng quan", drill: "Luyện phần này", drillAll: "Luyện chương này", points: "Cần nhớ", trap: "Dễ nhầm", said: "Có nhắc tới trong bài", search: "Tìm tên hoặc ý", none: "Không tìm thấy phần nào. Thử từ ngắn hơn hoặc tên tiếng Anh.", legend: "Chấm xanh là phần bạn đã làm đúng khi chơi.", back: "Danh sách", prev: "Phần trước", next: "Phần sau",
     quit: "Kết thúc", change: "Đổi môn", ask: "Bạn chơi môn nào?", askText: "Bấm vào một môn là bắt đầu luôn. Câu đúng được lưu lại, câu sai hoặc chưa làm sẽ gặp lại ở lượt sau.",
     byBoth: n => `Gọi tên bộ phận, tự tay làm, ${n} câu`, byHand: n => `Bấm, gạt, bắt lỗi, nối dây, ${n} câu`, some: (n, of) => `Đã đúng ${n}/${of}, còn ${of - n} câu`, full: n => `Đã đúng hết ${n} câu`, chapters: "Chọn chương", wipe: "Làm lại từ đầu", sure: n => `Xóa ${n} câu đã đúng? Bấm lần nữa để xóa`,
     no3d: "Trình duyệt này chưa bật được 3D nên bạn chơi được các câu tự tay làm, chưa có phần gọi tên mô hình. Muốn đủ cả, hãy bật tăng tốc phần cứng trong cài đặt hoặc dùng trình duyệt khác.", sound: "Âm thanh",
@@ -2405,9 +2570,9 @@ const TEXT = {
     howTitle: "Name it. Then\u00a0run it yourself.", s1: "Name the part", s1p: "Things you can see in real life, such as RAM or a router, appear as 3D models. When a part lights up, type its name. Capitals, spaces and hyphens don't matter.",
     s2: "Do the rest by hand", s2p: "Ideas make sense once you do them: switch on bits, choose a packet's route, flick cards to either side, drag them into place, or catch the step the machine gets wrong.", s3: "Right is done, wrong comes back", s3p: "Correct answers are saved and not asked again. Get one wrong and you can try it again at once, or meet it next round. There is no clock, so stop whenever you like.",
     sysText: "Name the parts of a real computer, then do the CPU's job: convert numbers, run LEGv8 instructions, find data a place in the cache.", dsaText: "Here you do the machine's work: flick numbers around a pivot, rewire pointers, catch the step the machine gets wrong. Make a mistake and you see right away why.", netText: "Name the devices, then follow a packet: shake hands over TCP, split subnets, choose routes, catch a switch sending things the wrong way.",
-    libTitle: "Take your time and look closer.", libText: n => `The library holds all ${n} parts, with no clock. Search by English or Vietnamese name, look at the picture, then read the key points, formulas and common mix-ups.`, libOpen: "Open the library",
+    libTitle: "New to it? Learn it here.", libText: n => `The library has ${n} parts. Each one has a picture, how it works step by step, a worked example, key points and common mix-ups. Every chapter has a quick lookup table.`, libOpen: "Open the library",
     about: "Textbooks sometimes use slightly different names. When yours differs, go with your class. A 1v1 mode is in the works.", toTop: "Back to top", code: "GitHub",
-    points: "Key points", trap: "Easy to mix up", said: "Mentioned in the notes", search: "Name or idea, e.g. port 53", none: "Nothing found. Try a shorter word or the Vietnamese name.", legend: "A green dot marks a part you got right in a round.", back: "All parts", prev: "Previous", next: "Next",
+    works: "How it works", sample: "Example", code_: "In code", near: "Related", glance: "At a glance", inside: "In this chapter", overview: "Overview", drill: "Practice this part", drillAll: "Practice this chapter", points: "Key points", trap: "Easy to mix up", said: "Mentioned in the notes", search: "Name or idea", none: "Nothing found. Try a shorter word or the Vietnamese name.", legend: "A green dot marks a part you got right in a round.", back: "All parts", prev: "Previous", next: "Next",
     quit: "Finish", change: "Change subject", ask: "Which subject?", askText: "Select one to begin. Correct answers are saved. Wrong or unanswered ones come back next round.",
     byBoth: n => `Name parts, work by hand, ${n} questions`, byHand: n => `Tap, flick, spot, connect, ${n} questions`, some: (n, of) => `${n}/${of} correct, ${of - n} to go`, full: n => `All ${n} correct`, chapters: "Chapters", wipe: "Start over", sure: n => `Erase ${n} correct ${n === 1 ? "answer" : "answers"}? Select again to erase`,
     no3d: "This browser could not turn on 3D, so you can play the hands-on questions but not the 3D naming ones. For everything, enable hardware acceleration in its settings or use another browser.", sound: "Sound",
@@ -2426,11 +2591,11 @@ function speak(l) {
   $("input").setAttribute("aria-label", T("input")); $("search").placeholder = T("search"); $("search").setAttribute("aria-label", T("search"));
   $("langs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   for (const t in BANK) $(t).querySelector(".chapters").replaceChildren(...BANK[t].map((c, i) => { // mỗi chương dẫn tới đúng chỗ trong thư viện
-    const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", c[2].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", c[2][0]); };
+    const li = el("li"), b = el("button", c[lang === "en" ? 1 : 0]); b.append(el("span", c[2].length)); b.onclick = () => { setTopic(t); $("search").value = ""; visit("#library", CHAPS[t][i], true); };
     b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(focus, 110, c[2][0], true); }; li.append(b); return li; // rê tới chương nào, mô hình của chương đó hiện ra
   }));
   $("names").replaceChildren(...SHELF.map(q => { const b = el("button", nameOf(q)); b.onclick = () => { setTopic(topicOf(q)); $("search").value = ""; visit("#library", q, true); }; b.onpointerenter = b.onfocus = () => { clearTimeout(demo); demo = setTimeout(() => peek(q), 90); }; return b; }));
-  if (view === "library") { drawList(); if (picked) describe(picked); } else if (view === "home") enter(spot); else if (view === "result") result();
+  if (view === "library") { drawList(); if (picked) (picked.rows ? overview : describe)(picked); } else if (view === "home") enter(spot); else if (view === "result") result();
 }
 for (const t in BANK) $(t).querySelector(".chapters").onpointerleave = () => { if (view === "home" && spot === t) { clearTimeout(demo); demo = setTimeout(enter, 260, t); } };
 $("langs").onclick = e => { if (e.target.dataset.lang) speak(e.target.dataset.lang); };
@@ -2463,8 +2628,11 @@ const known = new Set(stored()), keyOf = q => q[0] + ":" + q[1], topicOf = q => 
 function setTopic(t, c) { topic = t; chap = c; } // c: chỉ chơi một chương, bỏ trống là cả môn
 // Bộ câu hỏi để chơi, chia theo chương. Thứ nhìn thấy ngoài đời thì gọi tên trên mô hình 3D, khái niệm trừu tượng thì tự tay làm (thư mục js). Thư viện vẫn giữ đủ mọi phần
 const SEEN = ["pc", "transistor", "disk", "system", "inside", "lan", "hub", "repeater", "media", "star", "ring", "bus", "mesh", "lanHome", "wan", "satellite", "tower"], idOf = x => typeof x === "string" ? "do:" + x : keyOf(x);
-const SETS = Object.fromEntries(Object.entries(BANK).map(([t, cs]) => [t, cs.map(c => c[2].filter(q => !flatland && SEEN.includes(q[0])))])), subjectOf = k => Object.keys(BANK).find(t => Lab.SUBJECTS[t].includes(k));
+const SETS = Object.fromEntries(Object.entries(BANK).map(([t, cs]) => [t, cs.map(c => c[2].filter(q => (!flatland || FLAT.has(q[0])) && SEEN.includes(q[0])))])), subjectOf = k => Object.keys(BANK).find(t => Lab.SUBJECTS[t].includes(k));
+let DRILL; // phần nào có những kiểu câu tự tay làm nào. Một kiểu có thể ứng với vài phần nên phải sinh thử nhiều lần
+const drills = q => { if (!DRILL) { DRILL = {}; for (const k in Lab.KINDS) for (const a of new Set(Array.from({ length: 24 }, () => Lab.make(k).about.join(":")))) (DRILL[a] ??= []).push(k); } return DRILL[keyOf(q)]; };
 for (const k in Lab.KINDS) { const [m, p] = Lab.make(k).about, t = subjectOf(k); SETS[t][BANK[t].findIndex(c => c[2].some(q => q[0] === m && q[1] === p))].push(k); }
+const CHAPS = Object.fromEntries(Object.entries(BANK).map(([t, cs]) => [t, cs.map((name, i) => ({ t, i, name, ...CHAPTERS[t][i] }))])); // trang mở đầu của từng chương, xếp chung hàng với các phần
 const itemsOf = (t, c) => c === undefined ? SETS[t].flat() : SETS[t][c], todo = (t, c) => itemsOf(t, c).filter(x => !known.has(idOf(x))), gained = (t, c) => itemsOf(t, c).length - todo(t, c).length;
 const keep = () => save("known", JSON.stringify([...known]));
 addEventListener("storage", e => { if (e.key !== "known") return; known.clear(); stored().forEach(k => known.add(k)); }); // chơi ở hai tab cùng lúc thì tab này không ghi đè mất câu của tab kia
@@ -2479,12 +2647,13 @@ function mark() { // thanh trên cùng: đang ở mục nào
   $("menu").querySelectorAll("a").forEach(a => a.getAttribute("href") === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   $("top").classList.toggle("solid", view === "library" || view === "choose" && $("choose").scrollTop > 10 || view === "home" && scrollY > 40); $("top").classList.toggle("ask", view === "library" || view === "home" && spot !== "top"); // cả trang chỉ có một nút chơi: ở đầu trang chủ, cuộn đi thì nút nằm trên thanh này
 }
-function visit(hash, ...args) { if (location.hash !== hash) history.pushState(null, "", hash); route(true, ...args); }
+let from; // vào chơi từ trang nào
+function visit(hash, ...args) { if (hash === "#play") from = view; if (location.hash !== hash) history.pushState(null, "", hash); route(true, ...args); }
 let exit;
 function route(smooth, ...args) {
   const id = location.hash.slice(1), to = id === "library" || id === "choose" || id === "play" || id === "result" && last ? id : "home"; clearTimeout(exit);
   const arrive = () => {
-    if (to === "library") return library(...args); if (to === "choose") return choose(); if (to === "play") return start(); if (to === "result") return result();
+    if (to === "library") return library(...args); if (to === "choose") return choose(); if (to === "play") return start(...args); if (to === "result") return result();
     stop(); const fresh = view !== "home"; if (fresh) show("home");
     const y = fresh && !smooth && homeY !== undefined ? homeY : $(id)?.classList.contains("scene") ? $(id).offsetTop : 0; scrollTo({ top: y, behavior: smooth && !fresh && !calm ? "smooth" : "instant" }); if (fresh) sense(true);
   };
@@ -2565,24 +2734,38 @@ for (const li of $("topics").children) {
 
 /* ---------- Thư viện ---------- */
 let picked, shown = [];
-function library(q, open = false) {
-  stop(); show("library"); if (q) picked = q; else if (!picked || !TOPICS[topic].includes(picked)) picked = TOPICS[topic][0];
+function library(q, open = from === "library" && (view === "play" || view === "result")) { // luyện xong quay về thì mở lại đúng bài đang học
+  stop(); show("library"); if (q) picked = q; else if (!picked || (picked.rows ? picked.t !== topic : !TOPICS[topic].includes(picked))) picked = TOPICS[topic][0];
   $("library").classList.toggle("open", open); drawList(); pick(picked, open); $("list").querySelector("[aria-current]")?.scrollIntoView({ block: "center" });
 }
 function drawList() {
   const f = plain($("search").value); shown = [];
   $("tabs").replaceChildren(...Object.keys(BANK).map(t => { const b = el("button", T(t)), n = TOPICS[t].filter(q => known.has(keyOf(q))).length; b.append(el("span", (n ? n + "/" : "") + TOPICS[t].length)); b.setAttribute("aria-pressed", t === topic && !f); b.onclick = () => { setTopic(t); $("search").value = ""; drawList(); $("list").scrollTop = 0; }; return b; }), ...(known.size ? [el("p", T("legend"), "legend")] : []));
-  $("list").replaceChildren(...(f ? Object.values(BANK).flat() : BANK[topic]).flatMap(c => {
-    const hit = c[2].filter(q => !f || plain(q[2]).includes(f) || plain(q[4]).includes(f)); if (!hit.length) return []; shown.push(...hit);
-    return section(c[lang === "en" ? 1 : 0], hit);
+  $("list").replaceChildren(...(f ? Object.values(CHAPS).flat() : CHAPS[topic]).flatMap(c => {
+    const hit = c.name[2].filter(q => !f || plain(q[2]).includes(f) || plain(q[4]).includes(f)); if (!hit.length && !plain(c.name[L()]).includes(f)) return []; shown.push(c, ...hit);
+    return section(c.name[L()], hit, c);
   }));
-  const said = f.length > 2 ? ALL.filter(q => !shown.includes(q) && (q.text ??= plain([q[3], q[5], ...Object.values(NOTES[keyOf(q)] ?? {}).flat()].join(" "))).includes(f)) : []; // tên không khớp nhưng phần kiến thức có nhắc tới
+  const said = f.length > 2 ? ALL.filter(q => !shown.includes(q) && (q.text ??= plain([q[3], q[5], ...Object.values(NOTES[keyOf(q)]).flat(), ...Object.values(LESSONS[keyOf(q)]).flat(2)].join(" "))).includes(f)) : []; // tên không khớp nhưng phần kiến thức có nhắc tới
   if (said.length) { $("list").append(...section(T("said"), said)); shown.push(...said); }
   if (!shown.length) { const p = el("p", T("none")); p.id = "none"; $("list").append(p); }
 }
-const section = (title, qs) => [el("h2", title), ...qs.map(q => { const b = el("button", nameOf(q), known.has(keyOf(q)) ? "known" : ""); if (plain(q[2]) !== plain(q[4])) b.append(el("span", otherOf(q))); b.q = q; if (q === picked) b.setAttribute("aria-current", "true"); b.onclick = () => pick(q, true); return b; })];
+const section = (title, qs, c) => { const h = el("h2", c ? undefined : title); if (c) { const b = el("button", title); b.append(el("span", T("overview"))); b.q = c; if (c === picked) b.setAttribute("aria-current", "true"); b.onclick = () => pick(c, true); h.append(b); } return [h, ...qs.map(q => { const b = el("button", nameOf(q), known.has(keyOf(q)) ? "known" : ""); if (plain(q[2]) !== plain(q[4])) b.append(el("span", otherOf(q))); b.q = q; if (q === picked) b.setAttribute("aria-current", "true"); b.onclick = () => pick(q, true); return b; })]; };
 function describe(q) { $("name").textContent = nameOf(q); $("other").textContent = plain(q[2]) === plain(q[4]) ? "" : otherOf(q); rich($("note"), noteOf(q)); $("touch").textContent = around(q).length ? T("touch") : "";
-  const n = NOTES[keyOf(q)] ?? { vi: [], en: [] }; $("points").replaceChildren(...n[lang].map(s => rich(el("li"), s, true))); $("trapBox").hidden = !n.trap; if (n.trap) rich($("trap"), n.trap[lang === "en" ? 1 : 0]);
+  const n = NOTES[keyOf(q)], d = LESSONS[keyOf(q)], t = topicOf(q), at = BANK[t].findIndex(c => c[2].includes(q)), kinds = drills(q), more = mentioned(q); $("intro").hidden = true; $("lesson").hidden = false;
+  $("works").replaceChildren(...d.how[L()].map(s => rich(el("li"), s))); rich($("sample"), d.ex[L()]); $("codeBox").hidden = !d.code; $("code").textContent = d.code ?? "";
+  $("nearBox").hidden = !more.length; $("near").replaceChildren(...more.map(x => { const b = el("button", nameOf(x), "link"); b.onclick = () => pick(x, true); return b; }));
+  $("drill").textContent = T(kinds ? "drill" : "drillAll"); $("drill").onclick = () => { setTopic(t, at); visit("#play", kinds); };
+  $("points").replaceChildren(...n[lang].map(s => rich(el("li"), s, true))); $("trapBox").hidden = !n.trap; if (n.trap) rich($("trap"), n.trap[lang === "en" ? 1 : 0]);
+}
+function mentioned(q) { // những phần khác cùng môn được nhắc tên trong bài, cái nào nhắc trước đứng trước
+  const words = s => ` ${s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `, k = keyOf(q), body = words([noteOf(q), ...LESSONS[k].how[L()], LESSONS[k].ex[L()], ...NOTES[k][lang], NOTES[k].trap?.[L()] ?? ""].join(" ")), own = words(nameOf(q)), got = new Set();
+  return TOPICS[topicOf(q)].map(x => [x, words(nameOf(x))]).filter(([x, w]) => x !== q && !own.includes(w) && body.includes(w) && !got.has(w) && got.add(w)).sort((a, b) => body.indexOf(a[1]) - body.indexOf(b[1])).slice(0, 5).map(a => a[0]);
+}
+function overview(c) { // trang mở đầu của một chương: chương nói gì, bảng tra nhanh, rồi mọi phần kèm một câu giải thích
+  const cell = (tag, s) => rich(el(tag), s), [head, ...body] = c.rows[L()], table = el("table", undefined, head.length > 4 ? "many" : ""), thead = el("thead"), tbody = el("tbody"), wide = el("div", undefined, "wide"), index = el("div", undefined, "index"), go = el("button", T("drillAll"), "play drill");
+  const top = el("tr"); top.append(...head.map(s => cell("th", s))); thead.append(top); tbody.append(...body.map(r => { const tr = el("tr"); tr.append(...r.map((s, i) => cell(i ? "td" : "th", s))); return tr; })); table.append(thead, tbody); wide.append(table);
+  index.append(...c.name[2].map(q => { const b = el("button", nameOf(q)); b.append(rich(el("span"), noteOf(q))); b.onclick = () => pick(q, true); return b; })); go.onclick = () => { setTopic(c.t, c.i); visit("#play"); };
+  $("intro").replaceChildren(el("h2", c.name[L()]), ...c.intro[L()].map(s => rich(el("p"), s)), el("h3", T("glance")), wide, go, el("h3", T("inside")), index); $("intro").hidden = false; $("lesson").hidden = true;
 }
 function rich(box, s, head) { // số mũ viết nhỏ lên trên, cụm mở đầu trước dấu hai chấm thì in đậm cho dễ lướt
   const cut = head ? s.match(/^[^:.=]{2,38}(?=: )/)?.[0].length ?? 0 : 0, put = (to, t) => t.split(/\^(\([^()]*\)|\w+)/).forEach((x, i) => { if (x) to.append(i % 2 ? el("sup", x.replace(/^\(|\)$/g, "")) : x); });
@@ -2590,7 +2773,8 @@ function rich(box, s, head) { // số mũ viết nhỏ lên trên, cụm mở đ
 }
 function pick(q, open) {
   if (!calm && q !== picked) $("read").animate({ opacity: [0, 1] }, { duration: 350, easing: "ease-out" });
-  if (q !== picked) $("read").scrollTop = 0; picked = q; describe(q); if (open) $("library").classList.add("open"); focus(q);
+  if (q !== picked) $("read").scrollTop = 0; picked = q; $("library").classList.toggle("over", !!q.rows); if (open) $("library").classList.add("open");
+  if (q.rows) { overview(q); clearTimeout(swapping); leaving = "all"; part = null; document.documentElement.dataset.world = world = q.t; } else { describe(q); focus(q); }
   $("list").querySelectorAll("button").forEach(b => { if (b.q === q) { b.setAttribute("aria-current", "true"); b.scrollIntoView({ block: "nearest" }); } else b.removeAttribute("aria-current"); });
 }
 const turnTo = d => { if (shown.length) pick(shown[(shown.indexOf(picked) + d + shown.length) % shown.length]); };
@@ -2637,15 +2821,15 @@ function settle(ok, k) {
   if (q.about) { if (ok) wait = setTimeout(next, q.mode === "watch" ? 1500 : 900); else explain(k); return; }
   slots($("slots"), nameOf(q), "", ok ? "right" : "skip"); wait = setTimeout(next, ok ? 750 : 1300);
 }
-function tally() { const n = gained(topic, chap), all = itemsOf(topic, chap).length; $("points").textContent = T("got")(n, all); $("fill").style.transform = `scaleX(${n / all})`; }
+function tally() { const n = gained(topic, chap), all = itemsOf(topic, chap).length; $("right").textContent = T("got")(n, all); $("fill").style.transform = `scaleX(${n / all})`; }
 let loud = saved("sound") !== "off", air;
 function chime(...notes) { // vài nốt ngắn, tự tổng hợp nên không phải tải tệp âm thanh nào
   if (!loud || !window.AudioContext) return; air ??= new AudioContext(); air.resume();
   notes.forEach((f, i) => { const o = air.createOscillator(), g = air.createGain(), t = air.currentTime + i * .09; o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .012); g.gain.exponentialRampToValueAtTime(.0005, t + .32); o.connect(g).connect(air.destination); o.start(t); o.stop(t + .34); });
 }
 $("sound").setAttribute("aria-pressed", loud); $("sound").onclick = () => { loud = !loud; save("sound", loud ? "on" : "off"); $("sound").setAttribute("aria-pressed", loud); chime(660, 880); if (!q.about) $("input").focus(); };
-function start() {
-  const left = todo(topic, chap); stop(); score = 0; passed = []; total = left.length;
+function start(only) { // only: luyện riêng một phần từ thư viện, đã đúng rồi vẫn làm lại được, ít nhất 3 đề nếu đề đổi số được
+  const left = only?.flatMap(k => Array(new Set([0, 1, 2].map(() => Lab.make(k).why[0])).size > 2 ? Math.ceil(3 / only.length) : 1).fill(k)) ?? todo(topic, chap); /* kiểu nào đổi số được thì cho vài đề */ stop(); score = 0; passed = []; total = left.length;
   if (!total) { const n = itemsOf(topic, chap).length; last = { missed: [], score: n, rest: 0, total: n, t: topic, c: chap }; history.replaceState(null, "", "#result"); return result(); } // làm đúng hết rồi thì mời làm lại từ đầu
   deck = Lab.weave(shuffle(left.filter(x => typeof x !== "string")), Lab.deal(left.filter(x => typeof x === "string"))); $("subject").textContent = chap === undefined ? T(topic) : BANK[topic][chap][lang === "en" ? 1 : 0]; tally(); $("of").textContent = "/ " + total;
   show("play"); next();
@@ -2653,7 +2837,7 @@ function start() {
 function stop() { clearTimeout(demo); clearTimeout(wait); clearTimeout(beat); locked = true; }
 let last; // kết quả lượt gần nhất, để đổi ngôn ngữ hay bấm quay lại vẫn xem được
 function finish() {
-  const rest = deck.length + !locked; stop(); if (rest === total) return visit("#choose"); // chưa làm câu nào thì không có gì để xem
+  const rest = deck.length + !locked; stop(); if (rest === total) return visit(from === "library" ? "#library" : "#choose"); // chưa làm câu nào thì không có gì để xem
   last = { missed: passed, score, rest, total, q: latest, t: topic, c: chap }; if (!passed.length) chime(523, 659, 784); history.replaceState(null, "", "#result"); route(false);
 }
 function result() {
@@ -2680,12 +2864,16 @@ $("input").onkeydown = e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDef
 // Trong thư viện thì mở bộ phận vừa bấm. Khi đang chơi thì đổi sang hỏi bộ phận đó, câu đang dở quay lại bộ câu hỏi.
 const ray = new THREE.Raycaster(), hot = xray(2.6), hover = new Set(), cv = renderer.domElement; let press0, looked = 0;
 function partAt(e) { // bộ phận nằm dưới con trỏ: to là câu hỏi đổi sang được, còn không đổi được thì why nói lý do
-  if (view !== "library" && (view !== "play" || locked || q.about) || leaving || !cur || cur.svg) return;
-  const now = view === "play" ? q : picked, k = now[0], names = Object.keys(cur.p).filter(p => cur.p[p].u.length < cur.units.length && askOf(k, p)).sort((a, b) => cur.p[a].u.length - cur.p[b].u.length);
-  const own = p => [...cur.p[p].u, ...cur.p[p].tap ?? []]; // tap: khối đứng thay cho một bộ phận đang ẩn
-  ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
-  const hits = ray.intersectObjects(cur.units.filter(u => u.g.visible).flatMap(u => u.meshes), false); if (!hits.length) return;
-  let p; for (const { object } of hits) if (p = names.find(n => own(n).some(u => u.meshes.includes(object)))) break; // dây nối, tấm nền không có câu hỏi thì nhìn xuyên qua
+  if (view !== "library" && (view !== "play" || locked || q.about) || leaving || view === "library" && picked.rows || !cur || cur.svg && !cur.svg.matches(".fig")) return;
+  const now = view === "play" ? q : picked, k = now[0], flat = !!cur.svg, size = p => flat ? cur.p[p].on.length : cur.p[p].u.length;
+  const names = Object.keys(cur.p).filter(p => cur.p[p] && (flat || size(p) < cur.units.length) && askOf(k, p)).sort((a, b) => size(a) - size(b));
+  const own = p => flat ? [] : [...cur.p[p].u, ...cur.p[p].tap ?? []]; let p; // tap: khối đứng thay cho một bộ phận đang ẩn
+  if (flat) { const g = e.target.closest?.(".u"); if (!g) return; p = names.find(n => cur.p[n].tap.includes(g)); }
+  else {
+    ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
+    const hits = ray.intersectObjects(cur.units.filter(u => u.g.visible).flatMap(u => u.meshes), false); if (!hits.length) return;
+    for (const { object } of hits) if (p = names.find(n => own(n).some(u => u.meshes.includes(object)))) break; // dây nối, tấm nền không có câu hỏi thì nhìn xuyên qua
+  }
   const fan = p === "fan" && askOf(k, p); if (fan && (fan === now || view === "play" && !deck.includes(fan))) p = "cpu"; // quạt che gần kín CPU, nên hết việc với quạt thì bấm vào nó là tới CPU
   const to = p ? askOf(k, p) : askOf(k, "all"); if (!to) return { why: "tapNone" }; if (to === now) return;
   if (view === "library" || deck.includes(to)) return { to, units: p ? own(p) : cur.units };
@@ -2698,12 +2886,13 @@ function warmTo(at) { // bộ phận bấm được thì sáng lên khi rê chu�
 cv.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || e.buttons || e.timeStamp - looked < 40) return; looked = e.timeStamp; warmTo(partAt(e)); });
 cv.addEventListener("pointerleave", () => warmTo());
 cv.addEventListener("pointerdown", e => { press0 = e.isPrimary && !e.button ? [e.clientX, e.clientY] : undefined; });
-cv.addEventListener("pointerup", e => {
-  const at = press0 && Math.hypot(e.clientX - press0[0], e.clientY - press0[1]) < 7 && partAt(e) || {}, { to, why } = at; press0 = undefined; // kéo để xoay thì không tính là bấm
+cv.addEventListener("pointerup", e => { const at = press0 && Math.hypot(e.clientX - press0[0], e.clientY - press0[1]) < 7 && partAt(e) || {}; press0 = undefined; tapOn(at); }); // kéo để xoay thì không tính là bấm
+$("flat").addEventListener("click", e => tapOn(partAt(e) ?? {}));
+function tapOn({ to, why }) {
   if (to) { warmTo(); if (view === "library") pick(to, true); else { deck[deck.indexOf(to)] = q; q = to; ask(); } }
   if (why) { const t = $(view === "library" ? "touch" : "tip"); t.textContent = T(why); if (!calm) t.animate({ color: ["#ffcb47", getComputedStyle(t).color] }, 1600); } // bấm mà không đổi được thì nói lý do, không im lặng
   if (view === "play" && !q.about) $("input").focus();
-});
+}
 if (["#play", "#result"].includes(location.hash)) history.replaceState(null, "", "#top"); // tải lại trang thì không tự vào trận
 history.scrollRestoration = "manual"; ["pc", "redBlack", "lan", "osi", "openBox"].forEach(warm); view = ""; speak(lang); route(false); window.ready = true;
 setTimeout(() => requestAnimationFrame(() => $("boot").classList.add("gone")), 120); // vài khung hình đầu luôn nặng, để màn chờ che đi
